@@ -1081,7 +1081,145 @@
         sub: '専門チームが迅速に対応いたします。',
         cta: '相談する'
       }
-    }
+    },
+
+
+    // ── CHINESE (中文) ──────────────────────────────────────────────────
+    zh: {
+      meta: {
+        title: '阮福全 – 解决方案顾问 (Sales Engineer)',
+        og_title: '阮福全 – 解决方案顾问 (Sales Engineer)',
+        description: '代表拥有15年以上经验的知名科技公司，专注为B2B企业提供网站、主机、域名、企业邮箱、管理软件的技术咨询与演示。'
+      },
+      nav: {
+        home: '首页',
+        about: '关于我',
+        skills: '专业技能',
+        services: '服务方案',
+        portfolio: '项目案例',
+        blog: '技术博客',
+        testimonial: '客户评价',
+        pricing: '合作流程',
+        contact: '联系我们',
+        lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> 语言:'
+      },
+      banner: {
+        designation: '解决方案顾问 (Sales Engineer)',
+        typed_strings: [
+          '解决方案顾问',
+          'Sales Engineer',
+          'IT架构顾问',
+          '数字化转型专家'
+        ],
+        tagline: '搭建技术团队与企业客户之间的坚实桥梁，为您量身定制最具商业价值的技术解决方案。',
+        cta_portfolio: '浏览项目',
+        cta_contact: '咨询方案'
+      },
+      promo: {
+        heading: '代表在IT解决方案领域拥有<span class="bold">15年以上专业经验</span>的知名企业<span class="black">.</span>',
+        sub: '专注B2B定制网站开发、云主机、域名注册、企业邮局及管理系统研发。'
+      },
+      about: {
+        heading: '关于我',
+        p1: '我是阮福全 – 一名代表胡志明市拥有15年以上行业经验知名科技公司的解决方案销售专家。我的使命是连接技术团队与企业客户，将复杂的业务诉求转化为切实可行的高效技术方案。',
+        h4: '工作理念:',
+        p3: '"倾听客户真实痛点，提供务实落地的方案。绝不推销客户不需要的产品，只推荐能真正带来商业回报的方案。"'
+      },
+      skill: {
+        heading: '技能与专长',
+        p: '深厚的技术功底与丰富的销售实战相结合，无论是向高管层汇报还是与研发团队沟通，都能清晰呈现复杂IT方案的价值。',
+        item1_title: '技术架构与系统集成',
+        item1_p: 'API对接集成、云主机部署、SQL数据管理、POC环境搭建及企业邮局架构设计。',
+        item2_title: '产品与解决方案',
+        item2_p: '深度解析产品体系、竞品对比分析、招标文件(RFP)起草与定制化方案设计。',
+        item3_title: '技术宣讲与顾问咨询',
+        item3_p: '面向C-level决策层的技术路演、商务谈判支持，全程护航客户决策与落地。'
+      },
+      service: {
+        heading: '核心服务',
+        sub: '携手赋能，提升品牌与商业价值',
+        flip_hint: '查看详情',
+        cta: '立即咨询',
+        item1_title: '网站定制设计',
+        item1_short: '现代UI/UX & 极速响应',
+        item1_f1: '专属定制现代UI/UX',
+        item1_f2: 'SEO与加载速度深度优化',
+        item1_f3: '100% 移动端完美适配',
+        item1_f4: '无缝对接第三方API',
+        item2_title: '高速云主机',
+        item2_short: '极速NVMe & 99.9% 在线率',
+        item2_f1: '99.9% 高可用性SLA保证',
+        item2_f2: '全NVMe高速固态存储',
+        item2_f3: '免费SSL证书与防火墙防护',
+        item2_f4: '每日自动备份与7x24小时运维',
+        item3_title: '企业域名注册',
+        item3_short: '安全数字品牌资产',
+        item3_f1: '支持全球与各国顶级域名',
+        item3_f2: '5分钟极速解析开通',
+        item3_f3: '灵活智能的DNS解析管理',
+        item3_f4: '全方位保护品牌数字资产',
+        item4_title: '企业专属邮箱',
+        item4_short: '企业专属自定义邮箱',
+        item4_f1: '企业专属自定义域名后缀',
+        item4_f2: '99.9% 极高收信投递率',
+        item4_f3: '智能反垃圾与病毒拦截',
+        item4_f4: '企业级全链路加密传输',
+        item5_title: '软件定制外包',
+        item5_short: '定制软件 & 专属研发团队',
+        item5_f1: '定制Web应用与移动端App',
+        item5_f2: '敏捷开发与专属工程师配置',
+        item5_f3: '金融级安全规范与整洁架构',
+        item5_f4: '长期维护保障与24/7 SLA服务'
+      },
+      portfolio: {
+        heading: '精选案例与实战项目',
+        sub: '聚焦B2B真实业务挑战，呈现技术架构与可衡量的商业投资回报。',
+        tab_all: '全部案例',
+        tab_commerce: '零售与餐饮',
+        tab_operations: '运营与物流',
+        tab_enterprise: '制造与地产',
+        swipe_hint: '滑动浏览解决方案',
+        btn_detail: '查看案例',
+        btn_consult: '咨询该方案',
+        btn_live_demo: '访问实际网站 ↗',
+        status_deployed: '已上线稳定运行',
+        label_problem: '痛点:',
+        label_solution: '方案:',
+        label_result: '成效:',
+        modal_challenge_heading: '业务背景与痛点诉求',
+        modal_solution_heading: '技术架构与落地方案',
+        modal_impact_heading: '商业成效与可量化ROI',
+        modal_tech_heading: '技术栈与基础设施',
+        modal_btn_close: '关闭窗口',
+        modal_btn_consult: '咨询同类项目',
+        modal_btn_live: '打开实际网站 ↗'
+      },
+      pricing: {
+        heading: '合作流程',
+        sub: '透明、高效、稳健的四步合作规划'
+      },
+      contact: {
+        heading: '联系我们',
+        sub: '告诉我们您的业务痛点，我们将为您定制最优的技术方案。',
+        name_label: '姓名 / 联系人 *',
+        email_label: '电子邮箱 *',
+        phone_label: '联系电话 *',
+        company_label: '公司名称',
+        message_label: '项目需求描述 *',
+        send_btn: '提交咨询需求',
+        contact_info_heading: '联系方式'
+      },
+      footer: {
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        online_label: '当前在线',
+        views_label: '总访问量'
+      },
+      toast: {
+        title: '需要技术方案咨询？',
+        sub: '我们的专家团队随时为您服务。',
+        cta: '立即沟通'
+      }
+    },
 
   }; // end translations
 
@@ -1091,7 +1229,8 @@
     vi: { code: 'VI', name: 'Tiếng Việt', flag: 'assets/svg/Flag_of_Vietnam.svg' },
     en: { code: 'EN', name: 'English', flag: 'assets/svg/Flag_of_America.svg' },
     ko: { code: 'KO', name: '한국어', flag: 'assets/svg/Flag_of_South_Korea.svg' },
-    ja: { code: 'JA', name: '日本語', flag: 'assets/svg/Flag_of_Japan.svg' }
+    ja: { code: 'JA', name: '日本語', flag: 'assets/svg/Flag_of_Japan.svg' },
+    zh: { code: 'ZH', name: '中文', flag: 'assets/svg/Flag_of_China.svg' }
   };
 
   // ═══════════════════════════════════════════════════════════════════════════

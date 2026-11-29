@@ -67,7 +67,7 @@
     }
 
     var dateObj = new Date(post.publishedAt || Date.now());
-    var localeMap = { 'vi': 'vi-VN', 'ko': 'ko-KR', 'ja': 'ja-JP', 'en': 'en-US' };
+    var localeMap = { 'vi': 'vi-VN', 'ko': 'ko-KR', 'ja': 'ja-JP', 'zh': 'zh-CN', 'en': 'en-US' };
     var formattedDate = dateObj.toLocaleDateString(localeMap[currentLang] || 'en-US', {
       year: 'numeric',
       month: 'short',

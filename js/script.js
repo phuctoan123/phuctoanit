@@ -1016,14 +1016,14 @@ if (document.readyState === 'loading') {
       var serviceName = (currentLang === 'vi' ? serviceInfo.name_vi : serviceInfo.name_en) || '';
 
       var dateObj = new Date(post.publishedAt || Date.now());
-      var localeMap = { 'vi': 'vi-VN', 'ko': 'ko-KR', 'ja': 'ja-JP', 'en': 'en-US' };
+      var localeMap = { 'vi': 'vi-VN', 'ko': 'ko-KR', 'ja': 'ja-JP', 'zh': 'zh-CN', 'en': 'en-US' };
       var formattedDate = dateObj.toLocaleDateString(localeMap[currentLang] || 'en-US', {
         year: 'numeric',
         month: 'short',
         day: 'numeric'
       });
 
-      var readMoreMap = { 'vi': 'Đọc tiếp', 'ko': '더 보기', 'ja': '続きを読む', 'en': 'Read more' };
+      var readMoreMap = { 'vi': 'Đọc tiếp', 'ko': '더 보기', 'ja': '続きを読む', 'zh': '阅读更多', 'en': 'Read more' };
       var readMoreText = readMoreMap[currentLang] || 'Read more';
 
       return [
