@@ -31,7 +31,7 @@
         portfolio: 'Projects',
         blog: 'News',
         testimonial: 'Testimonial',
-        pricing: 'Collaboration',
+        pricing: 'Process',
         contact: 'Contact',
         lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> Language:'
       },
@@ -300,41 +300,21 @@
         item4_author: '— Ms.Hoa, <cite>Colleague</cite>'
       },
       pricing: {
-        heading: 'Collaboration Options',
-        sub: 'Flexible to match your business needs and scale – from initial technical feasibility to complete delivery and long-term partnership.',
-        audience_label: 'Best suited for:',
-        benefits_label: 'Key benefits:',
-
-        // Model 1: End-to-End Turnkey Project
-        item1_badge: 'A - Z Delivery',
-        item1_title: 'End-to-End Project',
-        item1_tagline: 'Custom design & development for websites and web apps from initial concept to full operational handover.',
-        item1_audience: 'SMEs, business owners, and startups looking to build or revamp their website, sales portal, or service platform.',
-        item1_b1: 'Direct single point of contact: straightforward tech & business discussions without middle layers.',
-        item1_b2: 'Complete A-Z handover: custom UX/UI design, SEO-optimized, 100% source code ownership.',
-        item1_b3: 'Committed timeline & budget: transparent pricing from day one with zero hidden costs.',
-        item1_cta: 'Get Project Quote',
-
-        // Model 2: Solution Consulting & Demo / POC (Featured)
-        featured_ribbon: 'Most Popular',
-        item2_badge: 'Validate Before Investing',
-        item2_title: 'Solution Consulting & POC Demo',
-        item2_tagline: 'Technical problem analysis, architecture consulting, and building a live working prototype (POC) before major commitment.',
-        item2_audience: 'Enterprises with complex workflows (retail chains, F&B, logistics) or digital transformation projects testing feasibility and budget.',
-        item2_b1: 'Real-world experience before spending: test and interact with a prototype modeled on your actual operations.',
-        item2_b2: 'Budget optimization: objective build vs. buy analysis to prevent wasted capital on redundant features.',
-        item2_b3: 'Clear technology roadmap: detailed architecture and proposal documentation with concrete comparisons.',
-        item2_cta: 'Book Consulting & Demo',
-
-        // Model 3: Maintenance & Dedicated Partnership
-        item3_badge: 'Dedicated & Long-term',
-        item3_title: 'Maintenance & Partnership',
-        item3_tagline: 'Long-term technical support, system security, daily backups, and ongoing feature updates for your web infrastructure.',
-        item3_audience: 'Businesses that already own websites, hosting, or software but lack in-house IT, needing a reliable "in-house engineer".',
-        item3_b1: '24/7 continuous operation: uptime monitoring, malware scanning, SSL renewals, and automated backups.',
-        item3_b2: 'Priority incident resolution: fast emergency response via Hotline/Zalo within 30-60 minutes.',
-        item3_b3: 'Flexible scalability: regular speed optimization, security patching, and new feature additions as you grow.',
-        item3_cta: 'Join Maintenance Partnership'
+        eyebrow: 'STANDARD B2B ENGAGEMENT PROCESS',
+        heading: 'Working Process',
+        sub: 'Transparent from discovery to production rollout – helping businesses validate real-world impact before committing capital.',
+        step1_title: 'Discovery & Problem Scoping',
+        step1_desc: 'Engaging directly with business & technical teams to understand current workflows, bottlenecks, and expectations.',
+        step2_title: 'Solution Architecture & Proposal',
+        step2_desc: 'Designing the solution flow, integration/infrastructure approach, cost estimates, and a roadmap tailored to the problem.',
+        step3_tag: 'Real-World Proof',
+        step3_title: 'Demo / POC Build',
+        step3_desc: 'Building a working prototype on realistic scenarios to validate technical feasibility before any commitment.',
+        step4_title: 'Deployment & Integration Support',
+        step4_desc: 'Collaborating on technical specs, configuration, integration, or rollout within the agreed scope.',
+        step5_title: 'Handover & Continuous Optimization',
+        step5_desc: 'Delivering full documentation, training end-users, and providing ongoing tuning support in live production.',
+        cta_btn: 'Schedule Consultation & Demo'
       },
       contact: {
         heading: 'Get in Touch',
@@ -427,7 +407,7 @@
         portfolio: 'Dự án',
         blog: 'Bài viết',
         testimonial: 'Nhận xét',
-        pricing: 'Hợp tác',
+        pricing: 'Quy trình',
         contact: 'Liên hệ',
         lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> Ngôn ngữ:'
       },
@@ -696,41 +676,21 @@
         item4_author: '— Chú Hòa, <cite>Đồng nghiệp</cite>'
       },
       pricing: {
-        heading: 'Hình thức hợp tác',
-        sub: 'Linh hoạt theo nhu cầu và quy mô thực tế của doanh nghiệp – từ khảo sát bài toán ban đầu đến triển khai và đồng hành dài hạn.',
-        audience_label: 'Phù hợp nhất với:',
-        benefits_label: 'Giá trị nhận được:',
-
-        // Model 1: Dự án trọn gói
-        item1_badge: 'Triển khai A - Z',
-        item1_title: 'Dự án trọn gói',
-        item1_tagline: 'Thiết kế & phát triển website, ứng dụng chuẩn chỉnh từ ý tưởng sơ khởi đến khi bàn giao vận hành thực tế.',
-        item1_audience: 'Doanh nghiệp SME, chủ kinh doanh, startup cần xây mới hoặc nâng cấp toàn diện website, phần mềm bán hàng hay cổng dịch vụ.',
-        item1_b1: 'Làm việc trực tiếp 1 đầu mối: trao đổi kỹ thuật & kinh doanh thẳng thắn, không qua trung gian.',
-        item1_b2: 'Bàn giao trọn gói A-Z: giao diện độc quyền chuẩn UX/UI, tối ưu SEO, bàn giao 100% mã nguồn.',
-        item1_b3: 'Cam kết tiến độ & ngân sách: báo giá minh bạch ngay từ đầu, không phát sinh chi phí ẩn.',
-        item1_cta: 'Nhận báo giá dự án',
-
-        // Model 2: Tư vấn giải pháp & Dựng Demo / POC (Nổi bật)
-        featured_ribbon: 'Được chọn nhiều nhất',
-        item2_badge: 'Kiểm chứng trước khi đầu tư',
-        item2_title: 'Tư vấn giải pháp & Dựng Demo / POC',
-        item2_tagline: 'Khảo sát bài toán kỹ thuật, tư vấn kiến trúc và dựng môi trường chạy thử nghiệm (POC) trước khi ra quyết định đầu tư lớn.',
-        item2_audience: 'Doanh nghiệp có bài toán quản lý, chuỗi bán lẻ, F&B, logistics hoặc chuyển đổi số cần kiểm chứng tính khả thi và chi phí.',
-        item2_b1: 'Trải nghiệm thực tế trước khi chi tiền: thao tác thử trên hệ thống mẫu sát với luồng vận hành thực.',
-        item2_b2: 'Tối ưu hóa ngân sách: tư vấn phương án nên tự xây hay mua sẵn, tránh lãng phí vào tính năng thừa.',
-        item2_b3: 'Lộ trình triển khai rõ ràng: tài liệu đề xuất giải pháp (Architecture & Proposal) chi tiết, minh bạch.',
-        item2_cta: 'Đặt lịch tư vấn giải pháp',
-
-        // Model 3: Hợp tác đồng hành & Bảo trì hệ thống
-        item3_badge: 'Dài hạn & Vững tâm',
-        item3_title: 'Đồng hành & Bảo trì hệ thống',
-        item3_tagline: 'Hỗ trợ kỹ thuật dài hạn, bảo mật, sao lưu định kỳ và nâng cấp tính năng liên tục cho website & hạ tầng của bạn.',
-        item3_audience: 'Doanh nghiệp đã có website, hosting, mail server hoặc phần mềm nhưng không có đội IT nội bộ, cần một "Kỹ sư công nghệ ruột".',
-        item3_b1: 'Vận hành liên tục 24/7: giám sát Uptime, quét mã độc, gia hạn tên miền/SSL và sao lưu dữ liệu tự động.',
-        item3_b2: 'Xử lý sự cố ưu tiên: hỗ trợ kỹ thuật trực tiếp qua Hotline/Zalo, cam kết phản hồi và xử lý nhanh chóng.',
-        item3_b3: 'Nâng cấp linh hoạt: tối ưu tốc độ tải trang, cập nhật bảo mật và bổ sung tính năng theo đà tăng trưởng.',
-        item3_cta: 'Đăng ký bảo trì & Đồng hành'
+        eyebrow: 'QUY TRÌNH HỢP TÁC CHUẨN B2B',
+        heading: 'Quy trình làm việc',
+        sub: 'Minh bạch từ khâu khảo sát bài toán đến khi vận hành thực tế – giúp doanh nghiệp kiểm chứng hiệu quả trước khi đầu tư lớn.',
+        step1_title: 'Khám phá bài toán',
+        step1_desc: 'Trao đổi trực tiếp với team kinh doanh & kỹ thuật để hiểu quy trình hiện tại, điểm nghẽn và kỳ vọng.',
+        step2_title: 'Kiến trúc & Đề xuất giải pháp',
+        step2_desc: 'Thiết kế luồng giải pháp, phương án tích hợp/hạ tầng, ước lượng chi phí và lộ trình phù hợp bài toán.',
+        step3_tag: 'Kiểm chứng thực tế',
+        step3_title: 'Dựng Demo',
+        step3_desc: 'Làm bản mẫu/thử nghiệm trên kịch bản sát thực tế để kiểm chứng tính khả thi trước khi quyết định.',
+        step4_title: 'Đồng hành triển khai & Tích hợp',
+        step4_desc: 'Phối hợp làm rõ kỹ thuật, cấu hình/tích hợp hoặc triển khai theo phạm vi đã thống nhất.',
+        step5_title: 'Chuyển giao & Tối ưu tiếp nối',
+        step5_desc: 'Bàn giao tài liệu/hệ thống, đào tạo sử dụng và hỗ trợ tinh chỉnh khi vận hành thực tế.',
+        cta_btn: 'Đặt lịch tư vấn & Dựng Demo'
       },
       contact: {
         heading: 'Liên hệ trao đổi',
@@ -824,7 +784,7 @@
         portfolio: '프로젝트',
         blog: '블로그',
         testimonial: '고객 후기',
-        pricing: '협력 안내',
+        pricing: '프로세스',
         contact: '문의하기',
         lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> 언어:'
       },
@@ -920,8 +880,21 @@
         modal_btn_live: '실제 웹사이트 열기 ↗'
       },
       pricing: {
-        heading: '협력 프로세스',
-        sub: '투명하고 효율적인 4단계 파트너십 로드맵'
+        eyebrow: 'B2B 표준 협업 프로세스',
+        heading: '업무 프로세스',
+        sub: '문제 진단부터 실제 운영까지 전 과정의 투명성 – 대규모 투자 전 실질적인 효과를 직접 검증합니다.',
+        step1_title: '비즈니스 문제 발굴',
+        step1_desc: '영업·기술 팀과 직접 협의하여 현재 프로세스, 병목 지점, 기대 목표를 명확히 파악합니다.',
+        step2_title: '솔루션 아키텍처 & 제안',
+        step2_desc: '솔루션 흐름, 통합/인프라 방안, 비용 견적 및 문제에 맞는 로드맵을 설계합니다.',
+        step3_tag: '사전 실전 검증',
+        step3_title: '데모 환경 & POC 구축',
+        step3_desc: '실제 시나리오에 근접한 프로토타입을 제작하여 의사결정 전 기술 타당성을 검증합니다.',
+        step4_title: '구축 동행 & 시스템 통합',
+        step4_desc: '합의된 범위 내에서 기술 사항 명확화, 구성·통합 또는 배포를 함께 진행합니다.',
+        step5_title: '인수인계 & 지속 최적화',
+        step5_desc: '문서 및 시스템 인도, 사용자 교육, 실운영 환경에서의 지속적 개선 지원을 제공합니다.',
+        cta_btn: '컨설팅 & 데모 구축 예약'
       },
       contact: {
         heading: '문의하기',
@@ -961,7 +934,7 @@
         portfolio: 'プロジェクト',
         blog: 'ブログ',
         testimonial: 'お客様の声',
-        pricing: '協業のご案内',
+        pricing: 'プロセス',
         contact: 'お問い合わせ',
         lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> 言語:'
       },
@@ -1057,8 +1030,21 @@
         modal_btn_live: '実際のサイトを開く ↗'
       },
       pricing: {
-        heading: '協業プロセス',
-        sub: '透明性と信頼性を重視した4つのステップ'
+        eyebrow: 'B2B標準コラボレーションプロセス',
+        heading: '業務プロセス',
+        sub: '課題のヒアリングから実運用まで透明性を徹底 – 大規模な投資前に実効性を検証いただけます。',
+        step1_title: 'ビジネス課題の発掘',
+        step1_desc: '営業・技術チームと直接対話し、現状フロー、ボトルネック、期待値を明確に把握します。',
+        step2_title: 'ソリューション設計 & 提案',
+        step2_desc: 'ソリューションフロー、統合/インフラ方針、コスト見積、課題に合ったロードマップを設計します。',
+        step3_tag: '実機での事前検証',
+        step3_title: 'デモ環境・POC構築',
+        step3_desc: '実際のシナリオに近いプロトタイプを作成し、意思決定前に技術的実現可能性を検証します。',
+        step4_title: '構築支援 & システム統合',
+        step4_desc: '合意したスコープに基づき、技術仕様の明確化、設定・統合、またはロールアウトを伴走支援します。',
+        step5_title: '引き渡し & 継続最適化',
+        step5_desc: 'ドキュメント・システム引き渡し、ユーザー研修、本番稼働後の継続的な改善サポートを提供します。',
+        cta_btn: '相談＆デモ構築を予約する'
       },
       contact: {
         heading: 'お問い合わせ',
@@ -1195,8 +1181,21 @@
         modal_btn_live: '打开实际网站 ↗'
       },
       pricing: {
+        eyebrow: 'B2B标准服务流程',
         heading: '合作流程',
-        sub: '透明、高效、稳健的四步合作规划'
+        sub: '从前期调研到正式落地全程透明 – 协助企业在大额投入前实操验证，规避决策风险。',
+        step1_title: '业务问题探索',
+        step1_desc: '与商务及技术团队直接沟通，深入了解现有流程、瓶颈痛点与核心期望。',
+        step2_title: '方案架构 & 解决方案提案',
+        step2_desc: '设计解决方案流程、集成/基础设施方案、成本估算及契合问题的落地路线图。',
+        step3_tag: '实境效果验证',
+        step3_title: 'Demo演示与POC试运行',
+        step3_desc: '在贴近实际业务场景的基础上搭建原型，在正式决策前验证技术可行性。',
+        step4_title: '协同部署 & 系统集成',
+        step4_desc: '在既定范围内协作推进技术规格确认、系统配置/集成或部署上线。',
+        step5_title: '交付移交 & 持续优化',
+        step5_desc: '交付完整文档与系统，提供用户培训，并在实际运营阶段持续提供优化支持。',
+        cta_btn: '预约方案咨询与Demo搭建'
       },
       contact: {
         heading: '联系我们',
