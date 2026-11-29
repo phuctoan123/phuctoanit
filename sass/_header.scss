@@ -286,49 +286,204 @@
   }
 }
 
-// ── Language Switcher (Header Bar) ──────────────────────────────────────────
+// ── Language Switcher (Header Dropdown) ──────────────────────────────────────
 .lang-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   position: absolute;
   top: 13px;
   right: 65px;
-  z-index: 105;
+  z-index: 1005;
 
   @media screen and (min-width: 768px) {
-    top: 20px;
+    top: 18px;
     right: 80px;
   }
 
   @media screen and (min-width: 1250px) {
-    position: static;
+    position: relative;
+    top: auto;
+    right: auto;
     order: 3;
     margin-left: 15px;
     padding-left: 15px;
     border-left: 2px solid #e2d9f3;
   }
 
-  .lang-icon {
-    font-size: 15px;
-    line-height: 1;
+  // Trigger Button
+  .lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1.5px solid #7f53ac;
+    border-radius: 20px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #7f53ac;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(127, 83, 172, 0.12);
+    transition: all 0.2s ease;
     user-select: none;
+    box-sizing: border-box;
+    line-height: 1.2;
+
+    &:hover,
+    &:focus-visible {
+      background: #f4ecfc;
+      border-color: #6a3e99;
+      color: #5d358a;
+      box-shadow: 0 3px 10px rgba(127, 83, 172, 0.22);
+      outline: none;
+    }
+
+    .lang-flag-current {
+      width: 22px;
+      height: 15px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .lang-code-current {
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .lang-chevron {
+      font-size: 10px;
+      color: #7f53ac;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-left: 1px;
+    }
   }
 
-  .lang-sep {
-    color: #a598b9;
-    font-size: 13px;
-    user-select: none;
+  // Dropdown Open State
+  &.lang-switcher--open {
+    .lang-trigger {
+      background: #7f53ac;
+      color: #ffffff;
+      border-color: #7f53ac;
+      box-shadow: 0 3px 12px rgba(127, 83, 172, 0.35);
+
+      .lang-chevron {
+        color: #ffffff;
+        transform: rotate(180deg);
+      }
+    }
+
+    .lang-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+  }
+
+  // Dropdown Menu List
+  .lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 165px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e9e2f5;
+    box-shadow: 0 10px 30px rgba(127, 83, 172, 0.2), 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 6px;
+    margin: 0;
+    list-style: none;
+    z-index: 1010;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.22s;
+
+    li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      color: #333333;
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      box-sizing: border-box;
+
+      .lang-flag {
+        width: 22px;
+        height: 15px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        flex-shrink: 0;
+        display: inline-block;
+      }
+
+      .lang-name {
+        flex: 1;
+        white-space: nowrap;
+      }
+
+      .lang-check {
+        font-size: 11px;
+        color: #7f53ac;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: all 0.18s ease;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: #f4ecfc;
+        color: #7f53ac;
+        outline: none;
+      }
+
+      &--active {
+        background: #efe0ff;
+        color: #5d358a;
+        font-weight: 700;
+
+        .lang-check {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        &:hover {
+          background: #e6d1fb;
+        }
+      }
+    }
   }
 }
 
-// ── Shared Language Button Style ────────────────────────────────────────────
+// ── Shared Language Button Style (Compatibility) ────────────────────────────
 .lang-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: static;
-  max-width: none;
   background: transparent;
   border: 1.5px solid #7f53ac;
   border-radius: 4px;
@@ -365,25 +520,77 @@
 // ── Mobile Drawer Language Switcher ─────────────────────────────────────────
 .lang-switcher-mobile {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 15px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 16px 20px;
   border-top: 1px solid #c9e2f8;
-  background-color: #d2e8fb;
+  background-color: #dbeafe;
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity 0.25s ease, transform 0.25s ease;
 
-  .lang-label {
-    font-size: 15px;
+  .lang-mobile-title {
+    font-size: 14px;
     font-weight: 700;
-    color: #555;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    i {
+      color: #7f53ac;
+    }
   }
 
-  .lang-btn {
+  .lang-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .lang-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #7f53ac;
+    border-radius: 8px;
+    color: #7f53ac;
+    cursor: pointer;
+    font-family: 'Roboto Condensed', sans-serif;
     font-size: 13px;
-    padding: 6px 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+
+    .lang-flag {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    &:hover {
+      background: #efe0ff;
+      color: #5d358a;
+    }
+
+    &--active {
+      background: #7f53ac !important;
+      color: #ffffff !important;
+      border-color: #7f53ac !important;
+      box-shadow: 0 2px 6px rgba(127, 83, 172, 0.35);
+
+      .lang-flag {
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+    }
   }
 
   @media screen and (min-width: 1250px) {

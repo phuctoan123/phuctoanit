@@ -39,12 +39,43 @@
     <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
       <img src="assets/images/menu.png" alt="menu toggle icon">
     </button>
-    <!-- Language Switcher — Header Topbar -->
-    <div class="lang-switcher" role="group" aria-label="Language selector">
-      <span class="lang-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
-      <span class="lang-sep" aria-hidden="true">|</span>
-      <button type="button" class="lang-btn lang-btn--active" data-lang="vi" aria-pressed="true" title="Tiếng Việt">VI</button>
+    <!-- Language Switcher — Header Topbar Dropdown -->
+    <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language selector">
+      <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="true" aria-expanded="false" title="Chọn ngôn ngữ / Select Language">
+        <img src="assets/svg/Flag_of_Vietnam.svg" alt="Tiếng Việt" class="lang-flag-current">
+        <span class="lang-code-current">VI</span>
+        <i class="fa-solid fa-chevron-down lang-chevron" aria-hidden="true"></i>
+      </button>
+      <ul class="lang-dropdown" id="langDropdown" role="menu" aria-labelledby="langTrigger">
+        <li role="none">
+          <button type="button" class="lang-option lang-option--active" role="menuitem" data-lang="vi">
+            <img src="assets/svg/Flag_of_Vietnam.svg" alt="" class="lang-flag" aria-hidden="true">
+            <span class="lang-name">Tiếng Việt</span>
+            <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="lang-option" role="menuitem" data-lang="en">
+            <img src="assets/svg/Flag_of_America.svg" alt="" class="lang-flag" aria-hidden="true">
+            <span class="lang-name">English</span>
+            <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="lang-option" role="menuitem" data-lang="ko">
+            <img src="assets/svg/Flag_of_South_Korea.svg" alt="" class="lang-flag" aria-hidden="true">
+            <span class="lang-name">한국어</span>
+            <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="lang-option" role="menuitem" data-lang="ja">
+            <img src="assets/svg/Flag_of_Japan.svg" alt="" class="lang-flag" aria-hidden="true">
+            <span class="lang-name">日本語</span>
+            <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+          </button>
+        </li>
+      </ul>
     </div>
     <div class="nav-links">
       <ul>
@@ -60,9 +91,23 @@
       </ul>
       <!-- Language Switcher for Mobile Drawer -->
       <div class="lang-switcher-mobile" role="group" aria-label="Mobile Language selector">
-        <span class="lang-label" data-i18n-html="nav.lang_label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Ngôn ngữ:</span>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" class="lang-btn lang-btn--active" data-lang="vi" aria-pressed="true">VI</button>
+        <div class="lang-mobile-title" data-i18n-html="nav.lang_label">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i> Ngôn ngữ:
+        </div>
+        <div class="lang-mobile-grid">
+          <button type="button" class="lang-mobile-btn lang-option--active" data-lang="vi">
+            <img src="assets/svg/Flag_of_Vietnam.svg" alt="" class="lang-flag" aria-hidden="true"> VI
+          </button>
+          <button type="button" class="lang-mobile-btn" data-lang="en">
+            <img src="assets/svg/Flag_of_America.svg" alt="" class="lang-flag" aria-hidden="true"> EN
+          </button>
+          <button type="button" class="lang-mobile-btn" data-lang="ko">
+            <img src="assets/svg/Flag_of_South_Korea.svg" alt="" class="lang-flag" aria-hidden="true"> KO
+          </button>
+          <button type="button" class="lang-mobile-btn" data-lang="ja">
+            <img src="assets/svg/Flag_of_Japan.svg" alt="" class="lang-flag" aria-hidden="true"> JA
+          </button>
+        </div>
       </div>
     </div>
   </nav><!-- .site-header -->

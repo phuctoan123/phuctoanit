@@ -65,13 +65,15 @@
       var serviceName = (currentLang === 'vi' ? serviceInfo.name_vi : serviceInfo.name_en) || '';
 
       var dateObj = new Date(post.publishedAt || Date.now());
-      var formattedDate = dateObj.toLocaleDateString(currentLang === 'vi' ? 'vi-VN' : 'en-US', {
+      var localeMap = { 'vi': 'vi-VN', 'ko': 'ko-KR', 'ja': 'ja-JP', 'en': 'en-US' };
+      var formattedDate = dateObj.toLocaleDateString(localeMap[currentLang] || 'en-US', {
         year: 'numeric',
         month: 'short',
         day: 'numeric'
       });
 
-      var readMoreText = currentLang === 'vi' ? 'Đọc tiếp' : 'Read more';
+      var readMoreMap = { 'vi': 'Đọc tiếp', 'ko': '더 보기', 'ja': '続きを読む', 'en': 'Read more' };
+      var readMoreText = readMoreMap[currentLang] || 'Read more';
 
       return [
         '<article class="blog-card" data-aos="fade-up" data-aos-duration="600">',

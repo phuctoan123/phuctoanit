@@ -806,9 +806,293 @@
         sub: 'Đội ngũ của chúng tôi sẵn sàng hỗ trợ bạn.',
         cta: 'Kết nối'
       }
+    },
+
+
+    // ── KOREAN (한국어) ──────────────────────────────────────────────────
+    ko: {
+      meta: {
+        title: 'Nguyen Phuc Toan – 솔루션 컨설턴트 (Sales Engineer)',
+        og_title: 'Nguyen Phuc Toan – 솔루션 컨설턴트 (Sales Engineer)',
+        description: 'B2B 기업을 위한 웹사이트, 호스팅, 도메인, 메일 서버, 기업용 소프트웨어 데모 및 기술 솔루션 컨설팅 전문 15년 이상의 경험.'
+      },
+      nav: {
+        home: '홈',
+        about: '소개',
+        skills: '역량 및 기술',
+        services: '서비스',
+        portfolio: '프로젝트',
+        blog: '블로그',
+        testimonial: '고객 후기',
+        pricing: '협력 안내',
+        contact: '문의하기',
+        lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> 언어:'
+      },
+      banner: {
+        designation: '솔루션 컨설턴트 (Sales Engineer)',
+        typed_strings: [
+          '솔루션 컨설턴트',
+          'Sales Engineer',
+          'IT 솔루션 아키텍트',
+          '디지털 전환 파트너'
+        ],
+        tagline: '기술 팀과 기업 고객을 잇는 가교로서, 실질적인 비즈니스 가치를 창출하는 IT 솔루션을 컨설팅합니다.',
+        cta_portfolio: '프로젝트 보기',
+        cta_contact: '컨설팅 문의'
+      },
+      promo: {
+        heading: 'IT 솔루션 분야 <span class="bold">15년 이상의 전문성</span>을 갖춘 신뢰할 수 있는 파트너<span class="black">.</span>',
+        sub: 'B2B를 위한 맞춤형 웹 개발, 호스팅, 도메인, 메일 서버 및 기업 관리 소프트웨어 전문.'
+      },
+      about: {
+        heading: '소개',
+        p1: '호치민시에서 15년 이상의 업계 경험을 보유한 평판 높은 기술 기업을 대표하는 세일즈 스페셜리스트 Nguyen Phuc Toan입니다. 기술 팀과 기업 고객 간의 간극을 좁히고, 비즈니스 요구사항을 최적의 기술 솔루션으로 구현합니다.',
+        h4: '업무 철학:',
+        p3: '"고객의 문제를 경청하고 실용적인 솔루션을 제안합니다. 고객에게 진정으로 가치를 창출하는 것만 추천합니다."'
+      },
+      skill: {
+        heading: '역량 및 전문성',
+        p: '탄탄한 기술 기반과 실전 비즈니스 경험을 바탕으로, 경영진과 기술 팀 모두에게 명확하고 이해하기 쉬운 솔루션을 제시합니다.',
+        item1_title: '기술 및 시스템 통합',
+        item1_p: 'API 연동, 클라우드 호스팅, SQL, 맞춤형 데모/POC 환경 구축 및 메일 서버 구성.',
+        item2_title: '제품 및 솔루션',
+        item2_p: '제품 포트폴리오 분석, 경쟁사 비교 및 고객 맞춤형 제안서(RFP) 작성.',
+        item3_title: '프레젠테이션 & 컨설팅',
+        item3_p: 'C레벨 임원진 대상 기술 프레젠테이션, 솔루션 협상 및 의사결정 프로세스 전반 지원.'
+      },
+      service: {
+        heading: '제공 서비스',
+        sub: '브랜드 가치를 높이는 IT 파트너',
+        flip_hint: '상세보기',
+        cta: '문의하기',
+        item1_title: '웹사이트 제작',
+        item1_short: '모던 UX/UI & 빠른 속도',
+        item1_f1: '맞춤형 모던 UX/UI',
+        item1_f2: 'SEO 및 로딩 속도 최적화',
+        item1_f3: '100% 모바일 반응형',
+        item1_f4: '원활한 API 연동',
+        item2_title: '웹 호스팅',
+        item2_short: '초고속 & 99.9% Uptime',
+        item2_f1: '99.9% 가동률 보장',
+        item2_f2: '초고속 NVMe 스토리지',
+        item2_f3: '무료 SSL 및 방화벽',
+        item2_f4: '일일 백업 및 24/7 지원',
+        item3_title: '도메인 등록',
+        item3_short: '안전한 디지털 브랜드',
+        item3_f1: '국가 및 글로벌 TLD 지원',
+        item3_f2: '5분 내 즉시 활성화',
+        item3_f3: '유연한 DNS 관리',
+        item3_f4: '브랜드 아이덴티티 보호',
+        item4_title: '비즈니스 메일',
+        item4_short: '기업용 맞춤 이메일',
+        item4_f1: '기업 도메인 이메일',
+        item4_f2: '높은 수신함 도달률 (99.9%)',
+        item4_f3: '스마트 스팸 & 바이러스 필터',
+        item4_f4: '엔터프라이즈 데이터 암호화',
+        item5_title: '소프트웨어 아웃소싱',
+        item5_short: '맞춤형 소프트웨어 개발',
+        item5_f1: '맞춤형 웹 & 모바일 앱',
+        item5_f2: '애자일 프로세스 및 전담 엔지니어',
+        item5_f3: '보안 강화 & 클린 아키텍처',
+        item5_f4: '장기 유지보수 및 24/7 SLA'
+      },
+      portfolio: {
+        heading: '주요 프로젝트 & 케이스 스터디',
+        sub: 'B2B 기업을 위한 실제 비즈니스 과제 해결, 기술 아키텍처 및 측정 가능한 성과.',
+        tab_all: '전체 솔루션',
+        tab_commerce: '리테일 & F&B',
+        tab_operations: '운영 & 물류',
+        tab_enterprise: '부동산 & 제조',
+        swipe_hint: '드래그하여 솔루션 둘러보기',
+        btn_detail: '사례 보기',
+        btn_consult: '솔루션 문의',
+        btn_live_demo: '실제 웹사이트 방문 ↗',
+        status_deployed: '배포 및 운영 중',
+        label_problem: '과제:',
+        label_solution: '솔루션:',
+        label_result: '성과:',
+        modal_challenge_heading: '비즈니스 배경 및 당면 과제',
+        modal_solution_heading: '기술 아키텍처 및 솔루션',
+        modal_impact_heading: '비즈니스 성과 및 측정 가능한 ROI',
+        modal_tech_heading: '기술 스택 및 인프라',
+        modal_btn_close: '창 닫기',
+        modal_btn_consult: '유사 프로젝트 컨설팅',
+        modal_btn_live: '실제 웹사이트 열기 ↗'
+      },
+      pricing: {
+        heading: '협력 프로세스',
+        sub: '투명하고 효율적인 4단계 파트너십 로드맵'
+      },
+      contact: {
+        heading: '문의하기',
+        sub: '비즈니스 과제를 들려주시면 최적의 기술 솔루션을 제안해 드립니다.',
+        name_label: '성함 / 담당자 *',
+        email_label: '이메일 *',
+        phone_label: '연락처 *',
+        company_label: '회사명',
+        message_label: '프로젝트 요구사항 *',
+        send_btn: '문의 요청 보내기',
+        contact_info_heading: '연락처 정보'
+      },
+      footer: {
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        online_label: '접속 중',
+        views_label: '총 방문 수'
+      },
+      toast: {
+        title: '기술 솔루션 컨설팅이 필요하신가요?',
+        sub: '언제든 신속하게 지원해 드립니다.',
+        cta: '상담하기'
+      }
+    },
+
+    // ── JAPANESE (日本語) ────────────────────────────────────────────────
+    ja: {
+      meta: {
+        title: 'Nguyen Phuc Toan – ソリューションコンサルタント (Sales Engineer)',
+        og_title: 'Nguyen Phuc Toan – ソリューションコンサルタント (Sales Engineer)',
+        description: 'B2B企業向けWebサイト、ホスティング、ドメイン、メールサーバー、基幹ソフトウェアのデモ・技術コンサルティング専門 15年以上の実績。'
+      },
+      nav: {
+        home: 'ホーム',
+        about: '私について',
+        skills: 'スキル・技術',
+        services: 'サービス',
+        portfolio: 'プロジェクト',
+        blog: 'ブログ',
+        testimonial: 'お客様の声',
+        pricing: '協業のご案内',
+        contact: 'お問い合わせ',
+        lang_label: '<i class="fa-solid fa-globe" aria-hidden="true"></i> 言語:'
+      },
+      banner: {
+        designation: 'ソリューションコンサルタント',
+        typed_strings: [
+          'ソリューションコンサルタント',
+          'Sales Engineer',
+          'ITアーキテクト',
+          'DX推進パートナー'
+        ],
+        tagline: '技術チームと企業クライアントをつなぐ架け橋として、ビジネスに真の価値をもたらすITソリューションをご提案します。',
+        cta_portfolio: '事例を見る',
+        cta_contact: 'お問い合わせ'
+      },
+      promo: {
+        heading: 'ITソリューション分野で<span class="bold">15年以上の実績</span>を誇る信頼のパートナー<span class="black">.</span>',
+        sub: 'B2B向けカスタムWeb開発、ホスティング、ドメイン、メールサーバー、業務管理ソフトウェア専門。'
+      },
+      about: {
+        heading: '私について',
+        p1: 'ホーチミン市で15年以上の実績を持つIT企業のセールスエンジニア、Nguyen Phuc Toanです。技術部門と経営陣・クライアントの間に立ち、業務課題を具体的で効果的なテクノロジーへ落とし込みます。',
+        h4: '仕事の哲学:',
+        p3: '"お客様の課題に真摯に耳を傾け、不要なものは売らず、真に事業価値を生むソリューションのみをご提案します。"'
+      },
+      skill: {
+        heading: 'スキルと専門性',
+        p: '確かな技術基盤と豊富な営業経験を融合し、経営層から開発者までわかりやすく実践的なソリューションを提示します。',
+        item1_title: '技術・システム連携',
+        item1_p: 'API連携、クラウドホスティング、SQL、デモ・POC環境構築、メールサーバー設計。',
+        item2_title: 'プロダクト・ソリューション',
+        item2_p: '製品ポートフォリオの深い理解、競合比較分析、提案書・RFP作成。',
+        item3_title: 'プレゼンテーション・提案',
+        item3_p: '役員向け技術プレゼン、要件定義、導入決定プロセスの包括的サポート。'
+      },
+      service: {
+        heading: '提供サービス',
+        sub: 'ブランド価値を高めるITパートナー',
+        flip_hint: '詳細を見る',
+        cta: 'お問い合わせ',
+        item1_title: 'Webサイト制作',
+        item1_short: 'モダンUI/UX・高速表示',
+        item1_f1: '独自かつモダンなUI/UX',
+        item1_f2: 'SEOと表示速度の最適化',
+        item1_f3: '100% モバイルレスポンシブ',
+        item1_f4: 'スムーズなAPI連携',
+        item2_title: 'Webホスティング',
+        item2_short: '高速NVMe・稼働率99.9%',
+        item2_f1: '稼働率99.9%保証',
+        item2_f2: '高速NVMeストレージ',
+        item2_f3: '無料SSL・WAF防御',
+        item2_f4: '日次バックアップ・24時間対応',
+        item3_title: 'ドメイン取得',
+        item3_short: '安全なデジタルブランド',
+        item3_f1: '各国・国際TLD対応',
+        item3_f2: '最短5分で即時開通',
+        item3_f3: '柔軟なDNS設定・管理',
+        item3_f4: 'ブランド価値の保護',
+        item4_title: '法人メールサーバー',
+        item4_short: '企業専用カスタムメール',
+        item4_f1: '自社ドメイン専用メール',
+        item4_f2: '高い受信トレイ到達率 (99.9%)',
+        item4_f3: 'スマート迷惑メール・ウイルス遮断',
+        item4_f4: '企業データ暗号化通信',
+        item5_title: 'ソフトウェア開発',
+        item5_short: 'カスタム開発・専任チーム',
+        item5_f1: 'Web・モバイルアプリ受託開発',
+        item5_f2: 'アジャイル開発・専任エンジニア',
+        item5_f3: '堅牢なセキュリティ・設計',
+        item5_f4: '長期保守運用・24/7 SLA'
+      },
+      portfolio: {
+        heading: '主要プロジェクト＆事例紹介',
+        sub: 'B2B企業における実際の課題、技術構成、測定可能なビジネス成果。',
+        tab_all: '全ソリューション',
+        tab_commerce: '小売・飲食',
+        tab_operations: '物流・オペレーション',
+        tab_enterprise: '製造・不動産',
+        swipe_hint: 'スワイプして事例を閲覧',
+        btn_detail: '事例詳細を見る',
+        btn_consult: 'この事例について相談',
+        btn_live_demo: '公開サイトを見る ↗',
+        status_deployed: '稼働中・運用中',
+        label_problem: '課題:',
+        label_solution: '解決策:',
+        label_result: '成果:',
+        modal_challenge_heading: '事業背景および課題',
+        modal_solution_heading: '技術構成およびソリューション',
+        modal_impact_heading: '導入効果および測定可能ROI',
+        modal_tech_heading: '技術スタック・インフラ',
+        modal_btn_close: '閉じる',
+        modal_btn_consult: '類似プロジェクトの相談',
+        modal_btn_live: '実際のサイトを開く ↗'
+      },
+      pricing: {
+        heading: '協業プロセス',
+        sub: '透明性と信頼性を重視した4つのステップ'
+      },
+      contact: {
+        heading: 'お問い合わせ',
+        sub: '貴社の課題をお聞かせください。最適な技術提案をいたします。',
+        name_label: 'お名前・ご担当者名 *',
+        email_label: 'メールアドレス *',
+        phone_label: 'お電話番号 *',
+        company_label: '会社名',
+        message_label: 'ご相談内容 *',
+        send_btn: '相談リクエストを送信',
+        contact_info_heading: '連絡先情報'
+      },
+      footer: {
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        online_label: '閲覧中',
+        views_label: '累計アクセス'
+      },
+      toast: {
+        title: 'ソリューションのご相談ですか？',
+        sub: '専門チームが迅速に対応いたします。',
+        cta: '相談する'
+      }
     }
 
   }; // end translations
+
+
+  // Cấu hình ngôn ngữ hỗ trợ
+  var LANG_CONFIG = {
+    vi: { code: 'VI', name: 'Tiếng Việt', flag: 'assets/svg/Flag_of_Vietnam.svg' },
+    en: { code: 'EN', name: 'English', flag: 'assets/svg/Flag_of_America.svg' },
+    ko: { code: 'KO', name: '한국어', flag: 'assets/svg/Flag_of_South_Korea.svg' },
+    ja: { code: 'JA', name: '日本語', flag: 'assets/svg/Flag_of_Japan.svg' }
+  };
 
   // ═══════════════════════════════════════════════════════════════════════════
   // HELPERS (HÀM BỔ TRỢ)
@@ -826,6 +1110,18 @@
     return curr !== undefined ? curr : null;
   }
 
+
+  /** Resolve a path from dict with fallback to fallbackDict if missing. */
+  function getWithFallback(dict, path, fallbackDict) {
+    var val = get(dict, path);
+    if (val !== null && val !== undefined) return val;
+    if (fallbackDict) {
+      val = get(fallbackDict, path);
+      if (val !== null && val !== undefined) return val;
+    }
+    return null;
+  }
+
   /** Update a <meta> tag by attribute selector. */
   function setMeta(attr, value, content) {
     var el = document.querySelector('meta[' + attr + '="' + value + '"]');
@@ -841,13 +1137,14 @@
       console.warn('i18n: unknown language "' + lang + '"');
       return;
     }
+    var fallbackDict = translations['en'] || translations['vi'];
 
     // 1. Plain text nodes  →  data-i18n="key.path"
     var textNodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < textNodes.length; i++) {
       var el = textNodes[i];
       var key = el.getAttribute('data-i18n');
-      var val = get(dict, key);
+      var val = getWithFallback(dict, key, fallbackDict);
       if (val !== null) el.textContent = val;
     }
 
@@ -856,7 +1153,7 @@
     for (var j = 0; j < htmlNodes.length; j++) {
       var hEl = htmlNodes[j];
       var hKey = hEl.getAttribute('data-i18n-html');
-      var hVal = get(dict, hKey);
+      var hVal = getWithFallback(dict, hKey, fallbackDict);
       if (hVal !== null) hEl.innerHTML = hVal;
     }
 
@@ -865,7 +1162,7 @@
     for (var p = 0; p < phNodes.length; p++) {
       var phEl = phNodes[p];
       var phKey = phEl.getAttribute('data-i18n-placeholder');
-      var phVal = get(dict, phKey);
+      var phVal = getWithFallback(dict, phKey, fallbackDict);
       if (phVal !== null) phEl.setAttribute('placeholder', phVal);
     }
 
@@ -874,7 +1171,7 @@
     for (var o = 0; o < optNodes.length; o++) {
       var optEl = optNodes[o];
       var optKey = optEl.getAttribute('data-i18n');
-      var optVal = get(dict, optKey);
+      var optVal = getWithFallback(dict, optKey, fallbackDict);
       if (optVal !== null) optEl.textContent = optVal;
     }
 
@@ -894,13 +1191,28 @@
       }
     }
 
-    // 7. Mark active state on ALL switcher buttons (both header and drawer)
-    var buttons = document.querySelectorAll('.lang-btn');
-    for (var k = 0; k < buttons.length; k++) {
-      var btn = buttons[k];
-      var isActive = (btn.getAttribute('data-lang') === lang);
-      btn.classList.toggle('lang-btn--active', isActive);
-      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    // 7. Update Trigger button UI & Mark active state on options
+    var cfg = LANG_CONFIG[lang] || LANG_CONFIG['vi'];
+    var triggers = document.querySelectorAll('.lang-trigger');
+    for (var t = 0; t < triggers.length; t++) {
+      var flagImg = triggers[t].querySelector('.lang-flag-current');
+      var codeSpan = triggers[t].querySelector('.lang-code-current');
+      if (flagImg) {
+        flagImg.src = cfg.flag;
+        flagImg.alt = cfg.name;
+      }
+      if (codeSpan) {
+        codeSpan.textContent = cfg.code;
+      }
+    }
+
+    var allOptions = document.querySelectorAll('.lang-option, .lang-mobile-btn, .lang-btn');
+    for (var k = 0; k < allOptions.length; k++) {
+      var opt = allOptions[k];
+      var isActive = (opt.getAttribute('data-lang') === lang);
+      opt.classList.toggle('lang-option--active', isActive);
+      opt.classList.toggle('lang-btn--active', isActive);
+      opt.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     }
 
     // 8. Persist to localStorage
@@ -934,6 +1246,29 @@
     return get(dict, path);
   };
 
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // DROPDOWN INTERACTION
+  // ═══════════════════════════════════════════════════════════════════════════
+  function closeAllDropdowns() {
+    var switchers = document.querySelectorAll('.lang-switcher');
+    for (var i = 0; i < switchers.length; i++) {
+      switchers[i].classList.remove('lang-switcher--open');
+      var trigger = switchers[i].querySelector('.lang-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function toggleDropdown(switcher) {
+    var isOpen = switcher.classList.contains('lang-switcher--open');
+    closeAllDropdowns();
+    if (!isOpen) {
+      switcher.classList.add('lang-switcher--open');
+      var trigger = switcher.querySelector('.lang-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    }
+  }
+
   // ═══════════════════════════════════════════════════════════════════════════
   // INIT & GLOBAL CLICK DELEGATION
   // ═══════════════════════════════════════════════════════════════════════════
@@ -948,29 +1283,39 @@
 
     applyTranslations(initial);
 
-    // Event delegation: intercepts clicks on any .lang-btn reliably
+    // 1. Toggle dropdown on trigger click
     document.addEventListener('click', function (e) {
-      var target = e.target;
-      var btn = null;
-      if (target.closest) {
-        btn = target.closest('.lang-btn');
-      } else {
-        var el = target;
-        while (el && el !== document) {
-          if (el.classList && el.classList.contains('lang-btn')) {
-            btn = el;
-            break;
-          }
-          el = el.parentNode;
-        }
+      var trigger = e.target.closest ? e.target.closest('.lang-trigger') : null;
+      if (trigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        var switcher = trigger.closest('.lang-switcher');
+        if (switcher) toggleDropdown(switcher);
+        return;
       }
 
-      if (btn) {
+      // 2. Select language from option (.lang-option, .lang-mobile-btn, or .lang-btn)
+      var opt = e.target.closest ? e.target.closest('.lang-option, .lang-mobile-btn, .lang-btn') : null;
+      if (opt) {
         e.preventDefault();
-        var targetLang = btn.getAttribute('data-lang');
+        var targetLang = opt.getAttribute('data-lang');
         if (targetLang && translations[targetLang]) {
           applyTranslations(targetLang);
         }
+        closeAllDropdowns();
+        return;
+      }
+
+      // 3. Click outside dropdown -> close
+      if (!e.target.closest || !e.target.closest('.lang-switcher')) {
+        closeAllDropdowns();
+      }
+    });
+
+    // 4. Keyboard ESC to close dropdown
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        closeAllDropdowns();
       }
     });
   }

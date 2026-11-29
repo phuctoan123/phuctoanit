@@ -77,14 +77,14 @@ if (hamburger && mobileNavs) {
 // Formspree Contact Form — Multi-Step B2B Wizard + Chips + Validation + AJAX
 // ─────────────────────────────────────────────────────────────────────────────
 (function initContactForm() {
-  var form        = document.getElementById('contactForm');
-  var successBox  = document.getElementById('formSuccess');
-  var submitBtn   = document.getElementById('formSubmitBtn');
-  var resetBtn    = document.getElementById('btnResetForm');
+  var form = document.getElementById('contactForm');
+  var successBox = document.getElementById('formSuccess');
+  var submitBtn = document.getElementById('formSubmitBtn');
+  var resetBtn = document.getElementById('btnResetForm');
   if (!form || !successBox || !submitBtn) return;
 
   var currentStep = 1;
-  var totalSteps  = 3;
+  var totalSteps = 3;
 
   var progressBar = document.getElementById('wizardProgressBar');
   var stepIndicators = form.querySelectorAll('.wizard-step');
@@ -98,11 +98,11 @@ if (hamburger && mobileNavs) {
   var recapList = document.getElementById('servicesRecapList');
 
   var phoneInput = document.getElementById('cf-phone');
-  var nameInput  = document.getElementById('cf-name');
+  var nameInput = document.getElementById('cf-name');
   var emailInput = document.getElementById('cf-email');
-  var msgInput   = document.getElementById('cf-message');
+  var msgInput = document.getElementById('cf-message');
   var VN_PHONE_RE = /^(0[3-9][0-9]{8})$/;
-  var syncSelectedServices = function() {};
+  var syncSelectedServices = function () { };
 
   // ── Audio notification for successful submission ──
   var audioEl = document.getElementById('formSuccessAudio');
@@ -116,7 +116,7 @@ if (hamburger && mobileNavs) {
       successAudio.currentTime = 0;
       var playPromise = successAudio.play();
       if (playPromise !== undefined) {
-        playPromise.catch(function(err) {
+        playPromise.catch(function (err) {
           console.warn('[Audio] Playback prevented by browser policy:', err);
         });
       }
@@ -127,11 +127,11 @@ if (hamburger && mobileNavs) {
 
   // ── 1. Mark field as "touched" on blur
   var interactiveFields = form.querySelectorAll('input, textarea');
-  interactiveFields.forEach(function(field) {
-    field.addEventListener('blur', function() {
+  interactiveFields.forEach(function (field) {
+    field.addEventListener('blur', function () {
       field.classList.add('touched');
     });
-    field.addEventListener('input', function() {
+    field.addEventListener('input', function () {
       if (field.validity.valid) field.classList.remove('touched');
     });
   });
@@ -140,9 +140,9 @@ if (hamburger && mobileNavs) {
   if (chipsWrapper && hiddenServiceInput) {
     var chips = chipsWrapper.querySelectorAll('.service-chip');
 
-    syncSelectedServices = function() {
+    syncSelectedServices = function () {
       var selected = [];
-      chips.forEach(function(chip) {
+      chips.forEach(function (chip) {
         if (chip.classList.contains('active')) {
           var labelEl = chip.querySelector('.chip-text');
           var textVal = labelEl ? labelEl.textContent.trim() : chip.getAttribute('data-value');
@@ -162,7 +162,7 @@ if (hamburger && mobileNavs) {
         } else {
           var ul = document.createElement('ul');
           ul.className = 'recap-items';
-          selected.forEach(function(item) {
+          selected.forEach(function (item) {
             var li = document.createElement('li');
             li.className = 'recap-item';
 
@@ -189,8 +189,8 @@ if (hamburger && mobileNavs) {
       }
     }
 
-    chips.forEach(function(chip) {
-      chip.addEventListener('click', function(e) {
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function (e) {
         e.preventDefault();
         var isActive = chip.classList.toggle('active');
         chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
@@ -200,7 +200,7 @@ if (hamburger && mobileNavs) {
           if (isActive) {
             conditionalSoftwareField.hidden = false;
             var inputDetail = conditionalSoftwareField.querySelector('input');
-            if (inputDetail) setTimeout(function() { inputDetail.focus(); }, 100);
+            if (inputDetail) setTimeout(function () { inputDetail.focus(); }, 100);
           } else {
             conditionalSoftwareField.hidden = true;
             var inputToClear = conditionalSoftwareField.querySelector('input');
@@ -224,15 +224,8 @@ if (hamburger && mobileNavs) {
     return true;
   }
 
-  // ── 4. Multi-Step Wizard Navigation with Smooth Slide Transition
-  var isWizardAnimating = false;
-
-  function goToStep(step, immediate) {
-    if (step === currentStep && !immediate) return;
-    if (isWizardAnimating && !immediate) return;
-
-    var prevStep = currentStep;
-    var isForward = step > prevStep;
+  // ── 4. Multi-Step Wizard Navigation
+  function goToStep(step) {
     currentStep = step;
 
     // Progress bar width
@@ -244,7 +237,7 @@ if (hamburger && mobileNavs) {
     }
 
     // Step indicators state
-    stepIndicators.forEach(function(indicator) {
+    stepIndicators.forEach(function (indicator) {
       var s = parseInt(indicator.getAttribute('data-step'), 10);
       indicator.classList.remove('is-active', 'is-completed');
       if (s === step) {
@@ -254,49 +247,15 @@ if (hamburger && mobileNavs) {
       }
     });
 
-    var currentPanel = form.querySelector('.wizard-panel[data-panel="' + prevStep + '"]');
-    var targetPanel = form.querySelector('.wizard-panel[data-panel="' + step + '"]');
-
-    if (immediate || !currentPanel || !targetPanel || prevStep === step) {
-      panels.forEach(function(panel) {
-        panel.classList.remove('slide-in-right', 'slide-out-left', 'slide-in-left', 'slide-out-right');
-        var p = parseInt(panel.getAttribute('data-panel'), 10);
-        if (p === step) {
-          panel.classList.add('is-active');
-        } else {
-          panel.classList.remove('is-active');
-        }
-      });
-      isWizardAnimating = false;
-    } else {
-      isWizardAnimating = true;
-
-      // Reset animation classes first
-      panels.forEach(function(p) {
-        p.classList.remove('slide-in-right', 'slide-out-left', 'slide-in-left', 'slide-out-right');
-      });
-
-      if (isForward) {
-        currentPanel.classList.add('slide-out-left');
-        targetPanel.classList.add('slide-in-right');
+    // Panels visibility
+    panels.forEach(function (panel) {
+      var p = parseInt(panel.getAttribute('data-panel'), 10);
+      if (p === step) {
+        panel.classList.add('is-active');
       } else {
-        currentPanel.classList.add('slide-out-right');
-        targetPanel.classList.add('slide-in-left');
+        panel.classList.remove('is-active');
       }
-
-      setTimeout(function() {
-        panels.forEach(function(panel) {
-          panel.classList.remove('slide-in-right', 'slide-out-left', 'slide-in-left', 'slide-out-right');
-          var p = parseInt(panel.getAttribute('data-panel'), 10);
-          if (p === step) {
-            panel.classList.add('is-active');
-          } else {
-            panel.classList.remove('is-active');
-          }
-        });
-        isWizardAnimating = false;
-      }, 650);
-    }
+    });
 
     // Smooth scroll to form header if scrolled past
     var formTop = form.getBoundingClientRect().top + window.pageYOffset - 100;
@@ -307,8 +266,8 @@ if (hamburger && mobileNavs) {
 
   // Next buttons
   var nextBtns = form.querySelectorAll('.wizard-btn--next');
-  nextBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
+  nextBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
       var targetStep = parseInt(btn.getAttribute('data-next'), 10);
 
       if (currentStep === 1) {
@@ -324,7 +283,7 @@ if (hamburger && mobileNavs) {
       } else if (currentStep === 2) {
         // Validation Step 2: Họ tên, Email, SĐT
         var step2Valid = true;
-        [nameInput, phoneInput, emailInput].forEach(function(f) {
+        [nameInput, phoneInput, emailInput].forEach(function (f) {
           if (f) {
             f.classList.add('touched');
             if (!f.checkValidity()) step2Valid = false;
@@ -350,8 +309,8 @@ if (hamburger && mobileNavs) {
 
   // Back buttons
   var backBtns = form.querySelectorAll('.wizard-btn--back');
-  backBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
+  backBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
       var targetStep = parseInt(btn.getAttribute('data-back'), 10);
       goToStep(targetStep);
     });
@@ -371,11 +330,11 @@ if (hamburger && mobileNavs) {
     }
     toast.querySelector('span').textContent = msg;
     toast.classList.add('show');
-    setTimeout(function() { toast.classList.remove('show'); }, 5000);
+    setTimeout(function () { toast.classList.remove('show'); }, 5000);
   }
 
   // ── 6. AJAX Submit (Step 3)
-  form.addEventListener('submit', function(e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
 
     // Check textarea
@@ -391,7 +350,7 @@ if (hamburger && mobileNavs) {
     if (successAudio) {
       try {
         successAudio.load();
-      } catch (err) {}
+      } catch (err) { }
     }
 
     // Loading state
@@ -412,7 +371,7 @@ if (hamburger && mobileNavs) {
     var supabaseAnonKey = 'sb_publishable_BJVKtPhE6IbpEf5fdyGhUQ_NgjIH9fA';
 
     var servicesList = payload.dich_vu_quan_tam
-      ? payload.dich_vu_quan_tam.split(',').map(function(s) { return s.trim(); }).filter(Boolean)
+      ? payload.dich_vu_quan_tam.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
       : ['Chung / Khác'];
 
     var supabasePayload = {
@@ -437,7 +396,7 @@ if (hamburger && mobileNavs) {
           'Prefer': 'return=minimal'
         },
         body: JSON.stringify(supabasePayload)
-      }).then(function(sRes) {
+      }).then(function (sRes) {
         if (!sRes.ok && sRes.status !== 201) throw new Error('Supabase direct insert failed');
         return { success: true };
       });
@@ -449,75 +408,75 @@ if (hamburger && mobileNavs) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     })
-    .then(function(res) {
-      if (res.ok) return res.json();
-      return sendDirectToSupabase();
-    })
-    .then(function() {
-      // Gửi Formspree chạy ngầm làm kênh dự phòng email
-      try {
-        var formData = new FormData(form);
-        fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } }).catch(function(){});
-      } catch (err) {}
-
-      form.hidden = true;
-      successBox.hidden = false;
-      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      // Play celebration / success sound
-      playSuccessSound();
-
-      var lang = document.documentElement.lang || 'vi';
-      var msg = (lang === 'vi')
-        ? 'Cảm ơn bạn đã kết nối! Kỹ sư Phúc Toàn sẽ phản hồi trong 30 phút làm việc.'
-        : 'Thank you for reaching out! Sales Engineer Phuc Toan will respond within 30 working minutes.';
-      showToast(msg);
-    })
-    .catch(function(err) {
-      console.warn('[ContactForm] Supabase/API failed, attempting Formspree fallback:', err);
-      // Fallback cuối cùng: gửi qua Formspree nếu cả 2 phương thức trên gặp sự cố mạng
-      var formData = new FormData(form);
-      fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
+      .then(function (res) {
+        if (res.ok) return res.json();
+        return sendDirectToSupabase();
       })
-      .then(function(fRes) {
-        if (fRes.ok) {
-          form.hidden = true;
-          successBox.hidden = false;
-          successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          playSuccessSound();
-          var lang = document.documentElement.lang || 'vi';
-          showToast((lang === 'vi')
-            ? 'Cảm ơn bạn đã kết nối! Kỹ sư Phúc Toàn sẽ phản hồi trong 30 phút làm việc.'
-            : 'Thank you for reaching out! Sales Engineer Phuc Toan will respond within 30 working minutes.');
-        } else {
-          throw new Error('All submission channels failed');
-        }
-      })
-      .catch(function(finalErr) {
-        console.error('[ContactForm] Final error:', finalErr);
+      .then(function () {
+        // Gửi Formspree chạy ngầm làm kênh dự phòng email
+        try {
+          var formData = new FormData(form);
+          fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } }).catch(function () { });
+        } catch (err) { }
+
+        form.hidden = true;
+        successBox.hidden = false;
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Play celebration / success sound
+        playSuccessSound();
+
         var lang = document.documentElement.lang || 'vi';
-        var errMsg = (lang === 'vi')
-          ? 'Gửi thất bại. Bạn có thể chat Zalo trực tiếp ngay qua nút bên dưới.'
-          : 'Submission failed. You can chat directly via Zalo using the button below.';
-        showToast(errMsg);
+        var msg = (lang === 'vi')
+          ? 'Cảm ơn bạn đã kết nối! Kỹ sư Phúc Toàn sẽ phản hồi trong 30 phút làm việc.'
+          : 'Thank you for reaching out! Sales Engineer Phuc Toan will respond within 30 working minutes.';
+        showToast(msg);
+      })
+      .catch(function (err) {
+        console.warn('[ContactForm] Supabase/API failed, attempting Formspree fallback:', err);
+        // Fallback cuối cùng: gửi qua Formspree nếu cả 2 phương thức trên gặp sự cố mạng
+        var formData = new FormData(form);
+        fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (fRes) {
+            if (fRes.ok) {
+              form.hidden = true;
+              successBox.hidden = false;
+              successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              playSuccessSound();
+              var lang = document.documentElement.lang || 'vi';
+              showToast((lang === 'vi')
+                ? 'Cảm ơn bạn đã kết nối! Kỹ sư Phúc Toàn sẽ phản hồi trong 30 phút làm việc.'
+                : 'Thank you for reaching out! Sales Engineer Phuc Toan will respond within 30 working minutes.');
+            } else {
+              throw new Error('All submission channels failed');
+            }
+          })
+          .catch(function (finalErr) {
+            console.error('[ContactForm] Final error:', finalErr);
+            var lang = document.documentElement.lang || 'vi';
+            var errMsg = (lang === 'vi')
+              ? 'Gửi thất bại. Bạn có thể chat Zalo trực tiếp ngay qua nút bên dưới.'
+              : 'Submission failed. You can chat directly via Zalo using the button below.';
+            showToast(errMsg);
 
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('is-loading');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('is-loading');
+          });
       });
-    });
   });
 
   // ── 7. Reset form ("Gửi thêm yêu cầu khác")
   if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
+    resetBtn.addEventListener('click', function () {
       form.reset();
-      interactiveFields.forEach(function(f) { f.classList.remove('touched'); });
+      interactiveFields.forEach(function (f) { f.classList.remove('touched'); });
       if (chipsWrapper) {
         var allChips = chipsWrapper.querySelectorAll('.service-chip');
-        allChips.forEach(function(c) {
+        allChips.forEach(function (c) {
           c.classList.remove('active');
           c.setAttribute('aria-pressed', 'false');
         });
@@ -579,7 +538,7 @@ if (hamburger && mobileNavs) {
    FLOATING DOCK — Collapse/Expand (desktop) + FAB toggle (mobile)
    ════════════════════════════════════════════════════════════════════════════ */
 (function initFloatingDock() {
-  const wrapper    = document.getElementById('floatingDock');
+  const wrapper = document.getElementById('floatingDock');
   const dockToggle = document.getElementById('dockToggle');   // desktop tab
   const fabTrigger = document.getElementById('fabTrigger');   // mobile FAB
   if (!wrapper) return;
@@ -631,16 +590,16 @@ if (hamburger && mobileNavs) {
    ════════════════════════════════════════════════════════════════════════════ */
 function initCtaToast() {
   var INTERVAL_MS = 7000;  // 7 giây lặp lại 1 lần
-  var DISPLAY_MS  = 4500;  // Hiển thị trong 4.5 giây rồi tự động ẩn
+  var DISPLAY_MS = 4500;  // Hiển thị trong 4.5 giây rồi tự động ẩn
 
   // Dọn dẹp key session cũ nếu có
   try {
     sessionStorage.removeItem('ctaToastShown');
-  } catch (err) {}
+  } catch (err) { }
 
-  var toast      = document.getElementById('ctaToast');
-  var closeBtn   = document.getElementById('ctaToastClose');
-  var ctaBtn     = document.getElementById('ctaToastBtn');
+  var toast = document.getElementById('ctaToast');
+  var closeBtn = document.getElementById('ctaToastClose');
+  var ctaBtn = document.getElementById('ctaToastBtn');
   if (!toast) return;
 
   var autoHideTimer = null;
@@ -746,16 +705,16 @@ if (document.readyState === 'loading') {
    */
   function smoothScrollTo(target, offset, onDone) {
     offset = offset || 0;
-    var startY  = window.pageYOffset;
+    var startY = window.pageYOffset;
     var targetY = target.getBoundingClientRect().top + startY + offset;
-    var diff    = targetY - startY;
+    var diff = targetY - startY;
     var startTime = null;
 
     function step(timestamp) {
       if (!startTime) startTime = timestamp;
-      var elapsed  = timestamp - startTime;
+      var elapsed = timestamp - startTime;
       var progress = Math.min(elapsed / DURATION, 1);
-      var eased    = easeInOutCubic(progress);
+      var eased = easeInOutCubic(progress);
 
       window.scrollTo(0, startY + diff * eased);
 
@@ -946,30 +905,30 @@ if (document.readyState === 'loading') {
 
       var statusTag = item.demo_url
         ? '<a href="' + item.demo_url + '" target="_blank" rel="noopener noreferrer" class="project-status-tag project-status-tag--live" title="Xem demo">' +
-            '<span class="live-dot"></span> LIVE DEMO ↗' +
-          '</a>'
+        '<span class="live-dot"></span> LIVE DEMO ↗' +
+        '</a>'
         : '<span class="project-status-tag">' +
-            '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đã triển khai thực tế' +
-          '</span>';
+        '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đã triển khai thực tế' +
+        '</span>';
 
       return (
         '<div class="swiper-slide project-card-slide" data-category="' + cat + '" data-project-id="' + item.id + '">' +
-          '<article class="project-card">' +
-            '<div class="project-card__header">' +
-              '<span class="project-badge project-badge--live">' +
-                '<i class="fa-solid fa-layer-group" aria-hidden="true"></i> ' +
-                '<span>' + industry + '</span>' +
-              '</span>' +
-              statusTag +
-            '</div>' +
-            '<div class="project-card__media">' +
-              '<img src="' + img + '" alt="' + title + '" loading="lazy" onerror="this.src=\'assets/images/project-one.jpg\'">' +
-            '</div>' +
-            '<div class="project-card__body">' +
-              '<h3 class="project-card__title">' + title + '</h3>' +
-              '<p class="project-card__desc">' + desc + '</p>' +
-            '</div>' +
-          '</article>' +
+        '<article class="project-card">' +
+        '<div class="project-card__header">' +
+        '<span class="project-badge project-badge--live">' +
+        '<i class="fa-solid fa-layer-group" aria-hidden="true"></i> ' +
+        '<span>' + industry + '</span>' +
+        '</span>' +
+        statusTag +
+        '</div>' +
+        '<div class="project-card__media">' +
+        '<img src="' + img + '" alt="' + title + '" loading="lazy" onerror="this.src=\'assets/images/project-one.jpg\'">' +
+        '</div>' +
+        '<div class="project-card__body">' +
+        '<h3 class="project-card__title">' + title + '</h3>' +
+        '<p class="project-card__desc">' + desc + '</p>' +
+        '</div>' +
+        '</article>' +
         '</div>'
       );
     }).join('');
@@ -980,7 +939,7 @@ if (document.readyState === 'loading') {
       try {
         projectsSwiper.update();
         projectsSwiper.slideTo(0, 0);
-      } catch (e) {}
+      } catch (e) { }
     }
     initFilterTabs();
   }
@@ -995,19 +954,19 @@ if (document.readyState === 'loading') {
         'Authorization': 'Bearer ' + supabaseAnonKey
       }
     })
-    .then(function (res) {
-      if (!res.ok) throw new Error('Supabase fetch failed');
-      return res.json();
-    })
-    .then(function (data) {
-      if (Array.isArray(data) && data.length > 0) {
-        cachedStudies = data;
-        renderDynamicProjects(data);
-      }
-    })
-    .catch(function (err) {
-      console.warn('[Portfolio Sync] Using fallback static projects:', err);
-    });
+      .then(function (res) {
+        if (!res.ok) throw new Error('Supabase fetch failed');
+        return res.json();
+      })
+      .then(function (data) {
+        if (Array.isArray(data) && data.length > 0) {
+          cachedStudies = data;
+          renderDynamicProjects(data);
+        }
+      })
+      .catch(function (err) {
+        console.warn('[Portfolio Sync] Using fallback static projects:', err);
+      });
   }
 
   document.addEventListener('languageChanged', function () {
@@ -1049,7 +1008,7 @@ if (document.readyState === 'loading') {
       var title = (currentLang === 'vi' ? post.title_vi : post.title_en) || post.title_vi;
       var excerpt = (currentLang === 'vi' ? post.excerpt_vi : post.excerpt_en) || post.excerpt_vi;
       var readTime = (currentLang === 'vi' ? post.readTime_vi : post.readTime_en) || post.readTime_vi || '5 phút đọc';
-      
+
       var catInfo = (window.BLOG_CATEGORIES && window.BLOG_CATEGORIES[post.category]) || {};
       var catName = (currentLang === 'vi' ? catInfo.vi : catInfo.en) || post.category;
 
@@ -1057,13 +1016,15 @@ if (document.readyState === 'loading') {
       var serviceName = (currentLang === 'vi' ? serviceInfo.name_vi : serviceInfo.name_en) || '';
 
       var dateObj = new Date(post.publishedAt || Date.now());
-      var formattedDate = dateObj.toLocaleDateString(currentLang === 'vi' ? 'vi-VN' : 'en-US', {
+      var localeMap = { 'vi': 'vi-VN', 'ko': 'ko-KR', 'ja': 'ja-JP', 'en': 'en-US' };
+      var formattedDate = dateObj.toLocaleDateString(localeMap[currentLang] || 'en-US', {
         year: 'numeric',
         month: 'short',
         day: 'numeric'
       });
 
-      var readMoreText = currentLang === 'vi' ? 'Đọc tiếp' : 'Read more';
+      var readMoreMap = { 'vi': 'Đọc tiếp', 'ko': '더 보기', 'ja': '続きを読む', 'en': 'Read more' };
+      var readMoreText = readMoreMap[currentLang] || 'Read more';
 
       return [
         '<article class="blog-card" data-aos="fade-up" data-aos-duration="700">',
@@ -1118,44 +1079,44 @@ if (document.readyState === 'loading') {
           'Authorization': 'Bearer ' + supabaseAnonKey
         }
       })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Supabase posts fetch failed');
-        return res.json();
-      })
-      .then(function (data) {
-        if (Array.isArray(data) && data.length > 0) {
-          // Normalize Supabase fields to match client format
-          var mapped = data.map(function(item) {
-            return {
-              id: item.id,
-              slug: item.slug,
-              category: item.category,
-              thumbnail: item.thumbnail,
-              readTime_vi: item.read_time_vi,
-              readTime_en: item.read_time_en,
-              publishedAt: item.published_at,
-              relatedService: item.related_service,
-              title_vi: item.title_vi,
-              title_en: item.title_en,
-              excerpt_vi: item.excerpt_vi,
-              excerpt_en: item.excerpt_en,
-              keyTakeaways_vi: item.key_takeaways_vi,
-              keyTakeaways_en: item.key_takeaways_en,
-              content_vi: item.content_vi,
-              content_en: item.content_en
-            };
-          });
-          cachedPosts = mapped;
-          renderHomepageBlog(cachedPosts);
-        }
-      })
-      .catch(function () {
-        // Fallback to static seed data
-        if (window.BLOG_POSTS) {
-          cachedPosts = window.BLOG_POSTS;
-          renderHomepageBlog(cachedPosts);
-        }
-      });
+        .then(function (res) {
+          if (!res.ok) throw new Error('Supabase posts fetch failed');
+          return res.json();
+        })
+        .then(function (data) {
+          if (Array.isArray(data) && data.length > 0) {
+            // Normalize Supabase fields to match client format
+            var mapped = data.map(function (item) {
+              return {
+                id: item.id,
+                slug: item.slug,
+                category: item.category,
+                thumbnail: item.thumbnail,
+                readTime_vi: item.read_time_vi,
+                readTime_en: item.read_time_en,
+                publishedAt: item.published_at,
+                relatedService: item.related_service,
+                title_vi: item.title_vi,
+                title_en: item.title_en,
+                excerpt_vi: item.excerpt_vi,
+                excerpt_en: item.excerpt_en,
+                keyTakeaways_vi: item.key_takeaways_vi,
+                keyTakeaways_en: item.key_takeaways_en,
+                content_vi: item.content_vi,
+                content_en: item.content_en
+              };
+            });
+            cachedPosts = mapped;
+            renderHomepageBlog(cachedPosts);
+          }
+        })
+        .catch(function () {
+          // Fallback to static seed data
+          if (window.BLOG_POSTS) {
+            cachedPosts = window.BLOG_POSTS;
+            renderHomepageBlog(cachedPosts);
+          }
+        });
     }
   }
 
