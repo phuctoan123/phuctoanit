@@ -55,7 +55,13 @@
 
     var html = filtered.map(function (post) {
       var title = (currentLang === 'vi' ? post.title_vi : post.title_en) || post.title_vi;
-      var excerpt = (currentLang === 'vi' ? post.excerpt_vi : post.excerpt_en) || post.excerpt_vi;
+      var rawExcerpt = (currentLang === 'vi' ? post.excerpt_vi : post.excerpt_en) || post.excerpt_vi || '';
+      var excerpt = rawExcerpt;
+      if (post.slug) {
+        var escapedSlug = post.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        excerpt = excerpt.replace(new RegExp('[\\r\\n\\s]*' + escapedSlug + '\\s*$', 'g'), '');
+      }
+      excerpt = excerpt.replace(/[\r\n]+[a-z0-9]+(?:-[a-z0-9]+){2,}\s*$/i, '').trim();
       var readTime = (currentLang === 'vi' ? post.readTime_vi : post.readTime_en) || post.readTime_vi || '5 phút đọc';
 
       var catInfo = (window.BLOG_CATEGORIES && window.BLOG_CATEGORIES[post.category]) || {};

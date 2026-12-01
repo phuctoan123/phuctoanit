@@ -35,7 +35,13 @@
 
     var currentLang = getCurrentLang();
     var title = (currentLang === 'vi' ? post.title_vi : post.title_en) || post.title_vi;
-    var excerpt = (currentLang === 'vi' ? post.excerpt_vi : post.excerpt_en) || post.excerpt_vi;
+    var rawExcerpt = (currentLang === 'vi' ? post.excerpt_vi : post.excerpt_en) || post.excerpt_vi || '';
+    var excerpt = rawExcerpt;
+    if (post.slug) {
+      var escapedSlug = post.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      excerpt = excerpt.replace(new RegExp('[\\r\\n\\s]*' + escapedSlug + '\\s*$', 'g'), '');
+    }
+    excerpt = excerpt.replace(/[\r\n]+[a-z0-9]+(?:-[a-z0-9]+){2,}\s*$/i, '').trim();
     var content = (currentLang === 'vi' ? post.content_vi : post.content_en) || post.content_vi;
     var readTime = (currentLang === 'vi' ? post.readTime_vi : post.readTime_en) || post.readTime_vi || '5 phút đọc';
     var takeaways = (currentLang === 'vi' ? post.keyTakeaways_vi : post.keyTakeaways_en) || post.keyTakeaways_vi || [];
@@ -44,16 +50,31 @@
     var catName = (currentLang === 'vi' ? catInfo.vi : catInfo.en) || post.category;
 
     // 1. Meta & Document Title for SEO
+    var canonicalUrl = 'https://www.phuctoanit.id.vn/blog-detail.html' + (post.slug ? '?slug=' + encodeURIComponent(post.slug) : '');
     var pageTitleEl = document.getElementById('pageTitle');
     if (pageTitleEl) pageTitleEl.textContent = title + ' – Nguyễn Phúc Toàn';
     document.title = title + ' – Nguyễn Phúc Toàn (Sales Engineer)';
 
+    var canonicalEl = document.getElementById('canonicalLink');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
     var metaDesc = document.getElementById('metaDescription');
     if (metaDesc) metaDesc.setAttribute('content', excerpt);
     var ogTitle = document.getElementById('ogTitle');
-    if (ogTitle) ogTitle.setAttribute('content', title);
+    if (ogTitle) ogTitle.setAttribute('content', title + ' – Nguyễn Phúc Toàn');
     var ogDesc = document.getElementById('ogDesc');
     if (ogDesc) ogDesc.setAttribute('content', excerpt);
+    var ogUrl = document.getElementById('ogUrl');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+    var ogImage = document.getElementById('ogImage');
+    if (ogImage && post.thumbnail) ogImage.setAttribute('content', post.thumbnail);
+
+    var twitterTitle = document.getElementById('twitterTitle');
+    if (twitterTitle) twitterTitle.setAttribute('content', title + ' – Nguyễn Phúc Toàn');
+    var twitterDesc = document.getElementById('twitterDesc');
+    if (twitterDesc) twitterDesc.setAttribute('content', excerpt);
+    var twitterImage = document.getElementById('twitterImage');
+    if (twitterImage && post.thumbnail) twitterImage.setAttribute('content', post.thumbnail);
 
     // 2. Breadcrumbs
     var breadcrumbCat = document.getElementById('breadcrumbCategory');

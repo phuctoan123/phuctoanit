@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /blog-detail.html?slug=
+Disallow: /admin
+Disallow: /admin-portal/
+Disallow: /api/
+Disallow: /*?*
+
+Sitemap: https://www.phuctoanit.id.vn/sitemap.xml

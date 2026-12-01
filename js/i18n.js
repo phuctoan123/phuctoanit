@@ -37,6 +37,7 @@
       },
       banner: {
         designation: 'Sales Engineer',
+        h1: 'Enterprise Technology & Custom Software Solutions Consulting',
         typed_strings: [
           'Sales Engineer',
           'Solution Consultant',
@@ -361,7 +362,7 @@
         btn_next: 'Continue',
         btn_back: 'Back',
         btn_zalo_quick: 'Direct Zalo Chat (0913.365.842)',
-        btn_whatsapp_quick: 'Direct WhatsApp Chat (+84 0913.365.842)',
+        btn_whatsapp_quick: 'Direct WhatsApp Chat (+84 913.365.842)',
         success_whatsapp: 'Direct WhatsApp',
         trust_commitment: 'Absolute Data Privacy • Guaranteed Technical Response within 30 Working Minutes.',
         success_title: 'Consultation Request Recorded Successfully!',
@@ -381,7 +382,7 @@
       },
       footer: {
         desc: 'Sales Specialist representing a reputable technology company with 15+ years of experience consulting and demoing technology solutions for B2B enterprises in Ho Chi Minh City and nationwide. Specializing in: Custom Website Design, Hosting, Domain, Mail Server, Multi-industry Management Software.',
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
         online_label: 'online',
         views_label: 'total accesses'
       },
@@ -395,9 +396,9 @@
     // ── VIETNAMESE (TIẾNG VIỆT) ──────────────────────────────────────────────
     vi: {
       meta: {
-        title: 'Nguyễn Phúc Toàn – Tư vấn Giải pháp',
-        og_title: 'Nguyễn Phúc Toàn – Tư vấn Giải pháp',
-        description: 'Sales Specialist đại diện công ty công nghệ uy tín có 15+ năm kinh nghiệm hỗ trợ demo, tư vấn giải pháp công nghệ – Website, Hosting, Domain, Mail Server, Phần mềm quản lý – cho doanh nghiệp B2B tại TP.HCM và toàn quốc.'
+        title: 'Nguyễn Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
+        og_title: 'Nguyễn Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
+        description: 'Sales Engineer tư vấn giải pháp công nghệ cho doanh nghiệp SME: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý theo yêu cầu.'
       },
       nav: {
         home: 'Trang chủ',
@@ -413,13 +414,15 @@
       },
       banner: {
         designation: 'Tư vấn Giải pháp',
+        h1: 'Tư vấn Giải pháp Công nghệ & Phần mềm Doanh nghiệp',
         typed_strings: [
           'Tư vấn Giải pháp',
           'Ứng dụng CNTT',
           'Marketing online',
-          'Hỗ trợ chuyển đổi số'
+          'Hỗ trợ chuyển đổi số',
+          'Bán hàng đa kênh'
         ],
-        tagline: 'Tư vấn & đề xuất giải pháp công nghệ – cầu nối giữa đội kỹ thuật và khách hàng doanh nghiệp.',
+        tagline: 'Cầu nối giữa đội kỹ thuật và khách hàng doanh nghiệp.',
         cta_portfolio: 'Xem dự án',
         cta_contact: 'Gửi yêu cầu tư vấn'
       },
@@ -684,7 +687,7 @@
         step2_title: 'Kiến trúc & Đề xuất giải pháp',
         step2_desc: 'Thiết kế luồng giải pháp, phương án tích hợp/hạ tầng, ước lượng chi phí và lộ trình phù hợp bài toán.',
         step3_tag: 'Kiểm chứng thực tế',
-        step3_title: 'Dựng Demo',
+        step3_title: 'Dựng Demo / POC',
         step3_desc: 'Làm bản mẫu/thử nghiệm trên kịch bản sát thực tế để kiểm chứng tính khả thi trước khi quyết định.',
         step4_title: 'Đồng hành triển khai & Tích hợp',
         step4_desc: 'Phối hợp làm rõ kỹ thuật, cấu hình/tích hợp hoặc triển khai theo phạm vi đã thống nhất.',
@@ -737,7 +740,7 @@
         btn_next: 'Tiếp tục',
         btn_back: 'Quay lại',
         btn_zalo_quick: 'Chat Zalo trực tiếp ngay (0913.365.842)',
-        btn_whatsapp_quick: 'Chat WhatsApp trực tiếp ngay (+84 0913.365.842)',
+        btn_whatsapp_quick: 'Chat WhatsApp trực tiếp ngay (+84 913.365.842)',
         success_whatsapp: 'Nhắn WhatsApp ngay',
         trust_commitment: 'Bảo mật thông tin tuyệt đối • Cam kết phản hồi tư vấn kỹ thuật trong vòng 30 phút làm việc.',
         success_title: 'Yêu cầu tư vấn đã được ghi nhận thành công!',
@@ -757,7 +760,7 @@
       },
       footer: {
         desc: 'Sales Specialist đại diện cho công ty công nghệ uy tín có hơn 15 năm kinh nghiệm tư vấn và demo giải pháp công nghệ cho doanh nghiệp B2B tại TP. Hồ Chí Minh và toàn quốc. Thiết kế Website theo yêu cầu, Hosting, Domain, Mail Server, Phần mềm quản lý đa ngành nghề.',
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
         online_label: 'đang xem',
         views_label: 'lượt truy cập'
       },
@@ -790,6 +793,7 @@
       },
       banner: {
         designation: '솔루션 컨설턴트 (Sales Engineer)',
+        h1: '기업용 IT 솔루션 & 맞춤형 소프트웨어 컨설팅',
         typed_strings: [
           '솔루션 컨설턴트',
           'Sales Engineer',
@@ -908,7 +912,7 @@
         contact_info_heading: '연락처 정보'
       },
       footer: {
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
         online_label: '접속 중',
         views_label: '총 방문 수'
       },
@@ -940,6 +944,7 @@
       },
       banner: {
         designation: 'ソリューションコンサルタント',
+        h1: '企業向けITソリューション＆カスタムソフトウェア導入支援',
         typed_strings: [
           'ソリューションコンサルタント',
           'Sales Engineer',
@@ -1058,7 +1063,7 @@
         contact_info_heading: '連絡先情報'
       },
       footer: {
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
         online_label: '閲覧中',
         views_label: '累計アクセス'
       },
@@ -1091,6 +1096,7 @@
       },
       banner: {
         designation: '解决方案顾问 (Sales Engineer)',
+        h1: '企业级IT技术方案与定制软件咨询服务',
         typed_strings: [
           '解决方案顾问',
           'Sales Engineer',
@@ -1209,7 +1215,7 @@
         contact_info_heading: '联系方式'
       },
       footer: {
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.facebook.com/phuctoanit.id.vn" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
         online_label: '当前在线',
         views_label: '总访问量'
       },
@@ -1316,14 +1322,15 @@
     // 5. <html lang="…">
     document.documentElement.setAttribute('lang', lang);
 
-    // 6. <title> and meta tags
-    if (dict.meta) {
+    // 6. <title> and meta tags (only on homepage, preserve blog/article dedicated SEO meta)
+    if (dict.meta && !document.getElementById('blogPostsGrid') && !document.getElementById('articleTitle')) {
       if (dict.meta.title) document.title = dict.meta.title;
       if (dict.meta.og_title) {
         setMeta('property', 'og:title', dict.meta.og_title);
         setMeta('name', 'twitter:title', dict.meta.og_title);
       }
       if (dict.meta.description) {
+        setMeta('name', 'description', dict.meta.description);
         setMeta('property', 'og:description', dict.meta.description);
         setMeta('name', 'twitter:description', dict.meta.description);
       }
