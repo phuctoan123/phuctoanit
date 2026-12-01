@@ -324,6 +324,7 @@
         phone_label: 'Phone / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
         address: 'Ho Chi Minh City, Vietnam',
+        phone_note: '(Priority fast support when calling directly by phone)',
         address_note: '(Nationwide support, priority in HCMC area)',
         /* ── Contact Form ── */
         form_name_label: 'Full Name',
@@ -702,7 +703,8 @@
         phone_label: 'Điện thoại / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
         address: 'TP. Hồ Chí Minh, Việt Nam',
-        address_note: '(Hỗ trợ toàn quốc, ưu tiên khu vực TP.HCM)',
+        phone_note: '(Ưu tiên hỗ trợ nhanh khi gọi trực tiếp qua điện thoại)',
+        address_note: '(Hỗ trợ Toàn Quốc, ưu tiên hơn với khu vực TP.HCM)',
         /* ── Biểu mẫu liên hệ ── */
         form_name_label: 'Họ và tên',
         form_name_ph: 'Tên của Anh/Chị....',
