@@ -3292,6 +3292,66 @@ blockquote p::after {
   text-decoration: underline;
 }
 
+.contact-info .contact-link.contact-copy-btn {
+  cursor: pointer;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 5px;
+  word-break: normal;
+}
+
+.contact-info .contact-link.contact-copy-btn .contact-copy-icon {
+  font-size: 0.8em;
+  opacity: 0.55;
+  -webkit-transition: opacity 0.2s ease, -webkit-transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-info .contact-link.contact-copy-btn:hover .contact-copy-icon {
+  opacity: 1;
+  -webkit-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  transform: scale(1.1);
+}
+
+.contact-info .copy-toast-badge {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #059669;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 9999px;
+  vertical-align: middle;
+  opacity: 0;
+  -webkit-transform: translateY(2px) scale(0.92);
+  -ms-transform: translateY(2px) scale(0.92);
+  transform: translateY(2px) scale(0.92);
+  pointer-events: none;
+  -webkit-transition: opacity 0.2s ease, -webkit-transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-info .copy-toast-badge.is-copied {
+  opacity: 1;
+  -webkit-transform: translateY(0) scale(1);
+  -ms-transform: translateY(0) scale(1);
+  transform: translateY(0) scale(1);
+}
+
 .contact-info .contact-label-block {
   display: block;
   font-weight: 600;

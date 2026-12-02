@@ -1138,3 +1138,68 @@ if (document.readyState === 'loading') {
     initBlog();
   }
 })();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CLICK-TO-COPY CONTACT INFO (Email & Phone)
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  function copyText(text, onSuccess) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+        fallbackCopy(text, onSuccess);
+      });
+    } else {
+      fallbackCopy(text, onSuccess);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      onSuccess();
+    } catch (e) {}
+    document.body.removeChild(textarea);
+  }
+
+  function initCopyButtons() {
+    var buttons = document.querySelectorAll('.contact-copy-btn');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var value = btn.getAttribute('data-copy');
+        if (!value) return;
+
+        copyText(value, function () {
+          var parent = btn.parentElement;
+          var badge = parent ? parent.querySelector('.copy-toast-badge') : null;
+          if (!badge) return;
+
+          badge.textContent = 'Đã copy';
+          badge.classList.add('is-copied');
+
+          if (badge._copyTimer) {
+            clearTimeout(badge._copyTimer);
+          }
+          badge._copyTimer = setTimeout(function () {
+            badge.classList.remove('is-copied');
+          }, 2000);
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCopyButtons);
+  } else {
+    initCopyButtons();
+  }
+})();

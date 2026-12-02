@@ -79,6 +79,50 @@
       color: #7b15be;
       text-decoration: underline;
     }
+
+    &.contact-copy-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      word-break: normal;
+
+      .contact-copy-icon {
+        font-size: 0.8em;
+        opacity: 0.55;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      &:hover .contact-copy-icon {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .copy-toast-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 9999px;
+    vertical-align: middle;
+    opacity: 0;
+    transform: translateY(2px) scale(0.92);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &.is-copied {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 
   .contact-label-block {
