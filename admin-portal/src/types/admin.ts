@@ -15,6 +15,7 @@ export interface Lead {
   internal_notes?: string
   poc_url?: string
   source: string
+  visitor_location?: string
   notified_at?: string
 }
 

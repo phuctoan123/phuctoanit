@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, Phone, Copy, ExternalLink, AlertCircle } from 'lucide-react'
+import { ArrowLeft, Phone, Copy, ExternalLink, AlertCircle, MapPin } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../components/admin/ui/Button'
 import { StatusBadge } from '../components/admin/ui/Badge'
@@ -155,6 +155,13 @@ export function LeadDetailPage() {
               <div>
                 <div className="text-xs text-[#6A6A6A] mb-0.5">Ngày tiếp nhận</div>
                 <div className="text-[#1F1F1F]">{formatDate(lead.created_at)}</div>
+              </div>
+              <div className="col-span-2">
+                <div className="text-xs text-[#6A6A6A] mb-0.5">Vị trí (IP)</div>
+                <div className="flex items-center gap-1.5 text-[#1F1F1F]">
+                  <MapPin size={13} className="text-[#FA520F] shrink-0" />
+                  <span>{lead.visitor_location || '—'}</span>
+                </div>
               </div>
             </div>
             <div className="mt-4 pt-4 border-t border-[#EDEDED]">
