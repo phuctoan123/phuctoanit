@@ -43,6 +43,19 @@ export default async function handler(req, res) {
       services = body.dich_vu_quan_tam.split(',').map(s => s.trim()).filter(Boolean);
     }
 
+    // Lấy vị trí khách truy cập từ form hoặc fallback từ Vercel Headers
+    let visitorLocation = typeof body.visitor_location === 'string' ? body.visitor_location.trim() : '';
+    if (!visitorLocation) {
+      const vCity = req.headers['x-vercel-ip-city'];
+      const vCountry = req.headers['x-vercel-ip-country'];
+      const vIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      if (vCity || vCountry) {
+        const decodedCity = vCity ? decodeURIComponent(vCity) : '';
+        const locParts = [decodedCity, vCountry].filter(Boolean).join(', ');
+        visitorLocation = vIp ? `${locParts} (IP: ${vIp})` : locParts;
+      }
+    }
+
     // Insert into Supabase `leads` table
     const insertPayload = {
       name: String(name).trim(),
@@ -56,7 +69,11 @@ export default async function handler(req, res) {
       status: 'new'
     };
 
-    const supabaseRes = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+    if (visitorLocation) {
+      insertPayload.visitor_location = visitorLocation;
+    }
+
+    const postLead = (payload) => fetch(`${SUPABASE_URL}/rest/v1/leads`, {
       method: 'POST',
       headers: {
         'apikey': SUPABASE_ANON_KEY,
@@ -64,8 +81,27 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify(insertPayload)
+      body: JSON.stringify(payload)
     });
+
+    let supabaseRes = await postLead(insertPayload);
+
+    // Fallback an toàn nếu bảng `leads` chưa chạy migration thêm cột `visitor_location`
+    if (!supabaseRes.ok && supabaseRes.status !== 201 && visitorLocation) {
+      const errPreview = await supabaseRes.text();
+      if (errPreview.includes('visitor_location')) {
+        const fallbackPayload = { ...insertPayload };
+        delete fallbackPayload.visitor_location;
+        fallbackPayload.internal_notes = `[Vị trí]: ${visitorLocation}`;
+        supabaseRes = await postLead(fallbackPayload);
+      } else {
+        console.error('[API Lead] Supabase insert failed:', errPreview);
+        return res.status(500).json({
+          success: false,
+          error: 'Lỗi ghi dữ liệu vào cơ sở dữ liệu: ' + errPreview
+        });
+      }
+    }
 
     if (!supabaseRes.ok && supabaseRes.status !== 201) {
       const errText = await supabaseRes.text();

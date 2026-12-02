@@ -948,7 +948,7 @@
                 trực tiếp gọi qua điện thoại)</span>
             </div>
           </div>
-            <!-- <div class="contact-info-item">
+          <!-- <div class="contact-info-item">
             <i class="fa-brands fa-linkedin contact-icon" aria-hidden="true"></i>
             <div class="contact-info-text">
               <span class="contact-label" data-i18n="contact.linkedin_label">LinkedIn:</span>
@@ -956,22 +956,22 @@
                 class="contact-link">linkedin.com/in/phuc-toan-0729732a2</a>
             </div>
           </div> -->
-            <div class="contact-info-item">
-              <i class="fa-solid fa-briefcase contact-icon" aria-hidden="true"></i>
-              <div class="contact-info-text">
-                <span class="contact-label">Website:</span>
-                <a href="https://phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer"
-                  class="contact-link">phuctoanit.id.vn</a>
-              </div>
+          <div class="contact-info-item">
+            <i class="fa-solid fa-briefcase contact-icon" aria-hidden="true"></i>
+            <div class="contact-info-text">
+              <span class="contact-label">Website:</span>
+              <a href="https://phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer"
+                class="contact-link">phuctoanit.id.vn</a>
             </div>
             <div class="contact-info-item">
               <i class="fa-solid fa-location-dot contact-icon" aria-hidden="true"></i>
               <div class="contact-info-text">
                 <span class="contact-label-block" data-i18n="contact.address">Ho Chi Minh City, Vietnam</span>
-                <span class="contact-note contact-note--shimmer" data-i18n="contact.address_note">(Hỗ trợ toàn quốc, ưu
+                <span class="contact-note contact-note--shimmer" id="geoSupportNote" data-i18n="contact.address_note">(Hỗ trợ toàn quốc, ưu
                   tiên khu vực TP.HCM)</span>
               </div>
             </div>
+          </div>
         </address>
 
         <!-- Right: Formspree Contact Form — Multi-Step B2B Wizard -->
@@ -1043,6 +1043,7 @@
 
             <!-- Hidden input bound to Formspree -->
             <input type="hidden" name="dich_vu_quan_tam" id="selectedService" value="">
+            <input type="hidden" name="visitor_location" id="visitorLocation" value="">
 
             <!-- ── WIZARD PANELS VIEWPORT (SLIDE TRANSITION) ── -->
             <div class="wizard-panels-viewport">
@@ -1467,6 +1468,7 @@
   <script src="js/script.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/site-stats.js"></script>
+  <script src="js/geo.js"></script>
   <!-- aos -->
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script>

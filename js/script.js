@@ -364,7 +364,8 @@ if (hamburger && mobileNavs) {
       email: (form.querySelector('[name="email"]') || {}).value || '',
       message: (form.querySelector('[name="message"]') || {}).value || '',
       dich_vu_quan_tam: (form.querySelector('#selectedService') || {}).value || '',
-      nganh_nghe_quy_mo: (form.querySelector('[name="nganh_nghe_quy_mo"]') || {}).value || ''
+      nganh_nghe_quy_mo: (form.querySelector('[name="nganh_nghe_quy_mo"]') || {}).value || '',
+      visitor_location: (form.querySelector('[name="visitor_location"]') || {}).value || ''
     };
 
     var supabaseUrl = 'https://zsyiznoqbxyezejllqos.supabase.co';
@@ -382,6 +383,9 @@ if (hamburger && mobileNavs) {
       services: servicesList,
       other_industry: payload.nganh_nghe_quy_mo.trim() || null,
       message: payload.message.trim(),
+      internal_notes: payload.visitor_location.trim()
+        ? '[Vị trí]: ' + payload.visitor_location.trim()
+        : null,
       source: 'website',
       status: 'new'
     };
