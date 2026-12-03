@@ -9,6 +9,7 @@ import { cn } from '../lib/utils'
 import { useSiteAbout } from '../hooks/useCms'
 import { useToast } from '../hooks/useToast'
 import { CaseStudiesManager } from '../components/admin/cms/CaseStudiesManager'
+import { SkillsManager } from '../components/admin/cms/SkillsManager'
 import { PostsManager } from '../components/admin/cms/PostsManager'
 
 function ContentSidebar() {
@@ -276,14 +277,22 @@ function SimpleListContent({ title, fields }: { title: string; fields: { label: 
 }
 
 export function SkillsContentPage() {
-  return <SimpleListContent title="Năng lực" fields={[
-    { label: 'Tiêu đề kỹ năng 1', placeholder: 'Tên kỹ năng...' },
-    { label: 'Mô tả kỹ năng 1', placeholder: 'Mô tả...', type: 'textarea' },
-    { label: 'Tiêu đề kỹ năng 2', placeholder: 'Tên kỹ năng...' },
-    { label: 'Mô tả kỹ năng 2', placeholder: 'Mô tả...', type: 'textarea' },
-    { label: 'Tiêu đề kỹ năng 3', placeholder: 'Tên kỹ năng...' },
-    { label: 'Mô tả kỹ năng 3', placeholder: 'Mô tả...', type: 'textarea' },
-  ]} />
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-xl font-bold text-[#1F1F1F]">Kỹ năng &amp; Chuyên môn</h1>
+        <p className="text-sm text-[#6A6A6A] mt-0.5">
+          Quản lý các kỹ năng, từ khóa và Lottie animation hiển thị trên 3D Carousel trang chủ
+        </p>
+      </div>
+      <div className="flex flex-col lg:flex-row gap-5">
+        <ContentSidebar />
+        <div className="flex-1 bg-white rounded-xl border border-[#EDEDED] p-5">
+          <SkillsManager />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function ServicesContentPage() {
