@@ -1313,6 +1313,21 @@ if (document.readyState === 'loading') {
       return skill[fieldPrefix + '_en'] || skill[fieldPrefix + '_vi'] || '';
     }
 
+    function resolveLottieSrc(iconValue, idx) {
+      var defaults = [
+        'assets/lottie/Window%20layout.lottie',
+        'assets/lottie/Ai-powered%20marketing%20tools%20abstract.lottie',
+        'assets/lottie/Support.lottie',
+      ];
+      if (typeof iconValue === 'string') {
+        var trimmed = iconValue.trim();
+        if (/\.lottie($|\?)/i.test(trimmed) || /\.json($|\?)/i.test(trimmed) || /^https?:\/\//i.test(trimmed)) {
+          return trimmed;
+        }
+      }
+      return defaults[idx % defaults.length];
+    }
+
     function renderSkillsFromData(skillsList) {
       var wrapper = swiperEl.querySelector('.swiper-wrapper');
       if (!wrapper || !skillsList.length) return;
@@ -1330,7 +1345,7 @@ if (document.readyState === 'loading') {
         lottieWrap.className = 'skill-lottie-wrap';
 
         var player = document.createElement('dotlottie-player');
-        player.setAttribute('src', skill.icon || 'assets/lottie/Window%20layout.lottie');
+        player.setAttribute('src', resolveLottieSrc(skill.icon, idx));
         player.setAttribute('background', 'transparent');
         player.setAttribute('speed', '1');
         player.setAttribute('loop', '');
