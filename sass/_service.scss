@@ -55,8 +55,8 @@
     }
 
     @media screen and (min-width: 1250px) {
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
     }
   }
 
@@ -334,6 +334,27 @@
         @media screen and (max-width: 767px) {
           gap: 6px;
           margin-bottom: 10px;
+        }
+
+        &.service-features--compact {
+          gap: 8px;
+          overflow-y: auto;
+          padding-right: 4px;
+          scrollbar-width: thin;
+
+          li {
+            font-size: 0.84rem;
+            line-height: 1.4;
+          }
+
+          @media screen and (max-width: 767px) {
+            gap: 5px;
+
+            li {
+              font-size: 0.72rem;
+              line-height: 1.3;
+            }
+          }
         }
 
         li {

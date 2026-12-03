@@ -112,7 +112,15 @@
         item5_f1: 'Custom Web App & Mobile App',
         item5_f2: 'Agile process & dedicated engineers',
         item5_f3: 'High security & clean architecture',
-        item5_f4: 'Long-term maintenance & 24/7 SLA'
+        item5_f4: 'Long-term maintenance & 24/7 SLA',
+
+        item6_title: 'Application Software',
+        item6_short: 'Industry Management & Interactive Tools',
+        item6_f1: '<strong>Sales & Chain (POS / Retail / F&B):</strong> Retail, supermarket, grocery, fashion, cosmetics, electronics, pharmacy, restaurant, cafe/milk tea, karaoke/billiards, bar/pub/club, canteen.',
+        item6_f2: '<strong>Hospitality & Booking (PMS / Booking):</strong> Hotels/motels and homestays/villas/resorts.',
+        item6_f3: '<strong>Clinics, Centers & Specialized Services:</strong> Veterinary & dermatology clinics, language centers, spa/salon, fitness & yoga.',
+        item6_f4: '<strong>Transport & Logistics:</strong> International express & domestic freight.',
+        item6_f5: '<strong>Communication & Engagement (Chat / Chatbot):</strong> ChatBox & Internal Team Chat.'
       },
       portfolio: {
         heading: 'Featured Projects & Case Studies',
@@ -491,7 +499,15 @@
         item5_f1: 'Phát triển Web App & Mobile App',
         item5_f2: 'Đội ngũ chuyên nghiệp, chuẩn Agile',
         item5_f3: 'Bảo mật cao & Mã nguồn tối ưu',
-        item5_f4: 'Bảo hành & Hỗ trợ kỹ thuật lâu dài'
+        item5_f4: 'Bảo hành & Hỗ trợ kỹ thuật lâu dài',
+
+        item6_title: 'Phần mềm ứng dụng',
+        item6_short: 'Giải pháp quản lý đa ngành & tương tác',
+        item6_f1: '<strong>Bán hàng & chuỗi (POS / Retail / F&B):</strong> Bán lẻ, siêu thị, tạp hóa, thời trang, mỹ phẩm, điện máy, nhà thuốc, quán ăn, cafe/trà sữa, karaoke/bida, bar/pub/club, căng tin.',
+        item6_f2: '<strong>Lưu trú & đặt chỗ (PMS / Booking):</strong> Khách sạn/nhà nghỉ và homestay/villa/resort.',
+        item6_f3: '<strong>Phòng khám, trung tâm & dịch vụ chuyên ngành:</strong> Phòng khám thú y, phòng khám da liễu, trung tâm ngoại ngữ, spa/salon, fitness & yoga.',
+        item6_f4: '<strong>Vận tải & giao nhận:</strong> Chuyển phát quốc tế và vận tải nội địa.',
+        item6_f5: '<strong>Giao tiếp & hỗ trợ tương tác (Chat / Chatbot):</strong> ChatBox và Chat Nhóm Nội Bộ.'
       },
       portfolio: {
         heading: 'Dự án tiêu biểu',
@@ -860,7 +876,15 @@
         item5_f1: '맞춤형 웹 & 모바일 앱',
         item5_f2: '애자일 프로세스 및 전담 엔지니어',
         item5_f3: '보안 강화 & 클린 아키텍처',
-        item5_f4: '장기 유지보수 및 24/7 SLA'
+        item5_f4: '장기 유지보수 및 24/7 SLA',
+
+        item6_title: '응용 소프트웨어',
+        item6_short: '산업별 관리 및 소통 솔루션',
+        item6_f1: '<strong>매장 및 체인 관리 (POS / Retail / F&B):</strong> 소매, 마트, 잡화, 패션, 화장품, 가전, 약국, 식당, 카페/밀크티, 노래방/당구장, 바/펍/클럽, 구내식당.',
+        item6_f2: '<strong>숙박 및 예약 관리 (PMS / Booking):</strong> 호텔/모텔 및 홈스테이/빌라/리조트.',
+        item6_f3: '<strong>병원, 학원 및 전문 서비스:</strong> 동물병원, 피부과, 어학원, 스파/살롱, 피트니스 & 요가.',
+        item6_f4: '<strong>운송 및 물류 관리:</strong> 국제 특송 및 국내 화물 운송.',
+        item6_f5: '<strong>소통 및 상호작용 도구 (Chat / Chatbot):</strong> 챗박스(ChatBox) 및 사내 그룹 채팅.'
       },
       portfolio: {
         heading: '주요 프로젝트 & 케이스 스터디',
@@ -1011,7 +1035,15 @@
         item5_f1: 'Web・モバイルアプリ受託開発',
         item5_f2: 'アジャイル開発・専任エンジニア',
         item5_f3: '堅牢なセキュリティ・設計',
-        item5_f4: '長期保守運用・24/7 SLA'
+        item5_f4: '長期保守運用・24/7 SLA',
+
+        item6_title: '業務アプリケーション',
+        item6_short: '業種別管理・コミュニケーションツール',
+        item6_f1: '<strong>販売・店舗チェーン管理 (POS / Retail / F&B):</strong> 小売、スーパー、雑貨、ファッション、コスメ、家電、薬局、飲食店、カフェ、カラオケ/ビリヤード、バー/クラブ、社員食堂。',
+        item6_f2: '<strong>宿泊・予約管理 (PMS / Booking):</strong> ホテル・旅館、民泊・ヴィラ・リゾート。',
+        item6_f3: '<strong>クリニック・スクール・専門サービス:</strong> 動物病院、皮膚科クリニック、語学教室、スパ/サロン、フィットネス＆ヨガ。',
+        item6_f4: '<strong>輸送・配送管理:</strong> 国際宅配便および国内貨物輸送。',
+        item6_f5: '<strong>コミュニケーション支援 (Chat / Chatbot):</strong> チャットボックスおよび社内グループチャット。'
       },
       portfolio: {
         heading: '主要プロジェクト＆事例紹介',
@@ -1163,7 +1195,15 @@
         item5_f1: '定制Web应用与移动端App',
         item5_f2: '敏捷开发与专属工程师配置',
         item5_f3: '金融级安全规范与整洁架构',
-        item5_f4: '长期维护保障与24/7 SLA服务'
+        item5_f4: '长期维护保障与24/7 SLA服务',
+
+        item6_title: '应用软件系统',
+        item6_short: '多行业管理软件与互动工具',
+        item6_f1: '<strong>销售与连锁门店管理 (POS / Retail / F&B):</strong> 零售、超市、杂货、服装、美妆、家电、药店、餐饮、咖啡/奶茶、KTV/台球、酒吧/夜店、食堂。',
+        item6_f2: '<strong>住宿与预订管理 (PMS / Booking):</strong> 酒店/旅馆以及民宿/别墅/度假村。',
+        item6_f3: '<strong>诊所、培训中心及专业服务:</strong> 宠物医院、皮肤科诊所、外语培训中心、SPA/美业、健身与瑜伽。',
+        item6_f4: '<strong>运输与物流配送管理:</strong> 国际快递与国内货运。',
+        item6_f5: '<strong>沟通与互动工具 (Chat / Chatbot):</strong> ChatBox 在线客服与内部群聊。'
       },
       portfolio: {
         heading: '精选案例与实战项目',
