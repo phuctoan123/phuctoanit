@@ -2,7 +2,7 @@
  * CMS + Settings query functions — kết nối Supabase thật
  */
 import { supabase } from './supabase'
-import type { CaseStudy, Post } from '../types/admin'
+import type { CaseStudy, Post, Skill } from '../types/admin'
 
 // ── SITE SETTINGS ──────────────────────────────────────────
 
@@ -124,6 +124,52 @@ export async function updateCaseStudy(id: string, patch: Partial<CaseStudy>) {
 export async function deleteCaseStudy(id: string) {
   const { error } = await supabase
     .from('case_studies')
+    .delete()
+    .eq('id', id)
+  if (error) return { success: false, error: error.message }
+  return { success: true, error: null }
+}
+
+// ── SKILLS ──────────────────────────────────────────────────
+
+export async function getSkills() {
+  const { data, error } = await supabase
+    .from('skills')
+    .select('*')
+    .order('sort_order', { ascending: true })
+  if (error) return { data: null, error: error.message }
+  return { data: data as Skill[], error: null }
+}
+
+export async function upsertSkill(skill: Partial<Skill>) {
+  const payload = {
+    ...skill,
+    title_vi: skill.title_vi?.trim() || 'Kỹ năng mới',
+    title_en: skill.title_en?.trim() || skill.title_vi?.trim() || 'New Skill',
+  }
+  const { data, error } = await supabase
+    .from('skills')
+    .upsert(payload)
+    .select()
+    .single()
+  if (error) return { data: null, error: error.message }
+  return { data: data as Skill, error: null }
+}
+
+export async function updateSkill(id: string, patch: Partial<Skill>) {
+  const { data, error } = await supabase
+    .from('skills')
+    .update(patch)
+    .eq('id', id)
+    .select()
+    .single()
+  if (error) return { data: null, error: error.message }
+  return { data: data as Skill, error: null }
+}
+
+export async function deleteSkill(id: string) {
+  const { error } = await supabase
+    .from('skills')
     .delete()
     .eq('id', id)
   if (error) return { success: false, error: error.message }

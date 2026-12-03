@@ -64,6 +64,17 @@ export interface ToastData {
   type: 'success' | 'error' | 'info' | 'warning'
 }
 
+export interface Skill {
+  id: string
+  icon?: string | null
+  title_vi: string
+  title_en: string
+  desc_vi?: string | null
+  desc_en?: string | null
+  sort_order: number
+  is_active: boolean
+}
+
 export interface CaseStudy {
   id: string
   title_vi?: string | null

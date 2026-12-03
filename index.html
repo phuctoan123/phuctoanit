@@ -308,32 +308,64 @@
   </section><!-- #about -->
 
   <section id="skill">
-    <div class="content skill--content">
-      <div class="left">
-        <h2 data-i18n="skill.heading">My Skills &amp; Expertise</h2>
-        <p data-i18n="skill.p">With a solid technical foundation combined with hands-on sales experience, I confidently
-          advise on and demo complex technology solutions in a clear, understandable way for both technical teams and
-          executive decision-makers.</p>
-      </div>
-      <div class="right">
-        <div class="item" data-aos="flip-left" data-aos-duration="1000">
-          <div class="feature-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
-          <h3 data-i18n="skill.item1_title">Technical &amp; Integration</h3>
-          <p data-i18n="skill.item1_p">API/Integration, Cloud hosting, SQL, building demo/POC environments, Mail Server
-            configuration, and web infrastructure setup on demand.</p>
+    <div class="skill-container">
+      <h2 class="skill-heading" data-i18n="skill.heading" data-aos="fade-up" data-aos-duration="700">Kỹ năng &amp; chuyên môn</h2>
+
+      <div class="swiper skills-swiper" data-aos="fade-up" data-aos-duration="800">
+        <div class="swiper-wrapper">
+          <!-- Slide 1: Kỹ thuật & Tích hợp -->
+          <div class="swiper-slide">
+            <div class="skill-col">
+              <div class="skill-lottie-wrap">
+                <dotlottie-player
+                  src="assets/lottie/Window%20layout.lottie"
+                  background="transparent"
+                  speed="1"
+                  loop
+                  autoplay
+                ></dotlottie-player>
+              </div>
+              <h3 class="skill-col-title" data-i18n="skill.item1_title">Kỹ thuật &amp; Tích hợp</h3>
+              <p class="skill-col-keywords">REST API &bull; Cloud Hosting &bull; SQL</p>
+            </div>
+          </div>
+
+          <!-- Slide 2: Sản phẩm & Giải pháp -->
+          <div class="swiper-slide">
+            <div class="skill-col">
+              <div class="skill-lottie-wrap">
+                <dotlottie-player
+                  src="assets/lottie/Ai-powered%20marketing%20tools%20abstract.lottie"
+                  background="transparent"
+                  speed="1"
+                  loop
+                  autoplay
+                ></dotlottie-player>
+              </div>
+              <h3 class="skill-col-title" data-i18n="skill.item2_title">Sản phẩm &amp; Giải pháp</h3>
+              <p class="skill-col-keywords">Kiến trúc hệ thống &bull; POC / Demo &bull; RFP</p>
+            </div>
+          </div>
+
+          <!-- Slide 3: Thuyết trình & Tư vấn -->
+          <div class="swiper-slide">
+            <div class="skill-col">
+              <div class="skill-lottie-wrap">
+                <dotlottie-player
+                  src="assets/lottie/Support.lottie"
+                  background="transparent"
+                  speed="1"
+                  loop
+                  autoplay
+                ></dotlottie-player>
+              </div>
+              <h3 class="skill-col-title" data-i18n="skill.item3_title">Thuyết trình &amp; Tư vấn</h3>
+              <p class="skill-col-keywords">Tư vấn B2B &bull; Demo kỹ thuật &bull; C-Level Pitch</p>
+            </div>
+          </div>
         </div>
-        <div class="item" data-aos="flip-right" data-aos-duration="2000">
-          <div class="feature-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
-          <h3 data-i18n="skill.item2_title">Product &amp; Solutions</h3>
-          <p data-i18n="skill.item2_p">In-depth knowledge of the product portfolio, competitive analysis, writing
-            RFPs/proposals, and comparing competitor solutions for each client's specific problem.</p>
-        </div>
-        <div class="item" data-aos="flip-left" data-aos-duration="1500">
-          <div class="feature-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div>
-          <h3 data-i18n="skill.item3_title">Presentation &amp; Consulting</h3>
-          <p data-i18n="skill.item3_p">Technical presentations for C-level executives, solution negotiation, consulting
-            based on real client challenges, and guiding clients through the entire decision-making process.</p>
-        </div>
+
+        <div class="swiper-pagination skills-pagination"></div>
       </div>
     </div>
   </section><!-- #skill -->
@@ -1565,6 +1597,7 @@
 
 
   <!-- Scripts -->
+  <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/banner.js"></script>

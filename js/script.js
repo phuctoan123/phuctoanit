@@ -1207,3 +1207,221 @@ if (document.readyState === 'loading') {
     initCopyButtons();
   }
 })();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Skills Section — 3D Orbital Coverflow Carousel (Swiper.js + Lottie Sync)
+// ─────────────────────────────────────────────────────────────────────────────
+(function () {
+  'use strict';
+
+  function setPlayerAction(player, action, speedValue) {
+    if (!player) return;
+    var run = function () {
+      try {
+        if (typeof speedValue === 'number' && typeof player.setSpeed === 'function') {
+          player.setSpeed(speedValue);
+        }
+        if (action === 'play' && typeof player.play === 'function') {
+          player.play();
+        } else if (action === 'pause' && typeof player.pause === 'function') {
+          player.pause();
+        }
+      } catch (e) { }
+    };
+
+    if (typeof player.play === 'function') {
+      run();
+    } else {
+      player.addEventListener('ready', run, { once: true });
+    }
+  }
+
+  function initSkillsOrbitalCarousel() {
+    var skillSection = document.getElementById('skill');
+    var swiperEl = skillSection ? skillSection.querySelector('.skills-swiper') : null;
+    if (!skillSection || !swiperEl || typeof Swiper === 'undefined') return;
+
+    var isVisible = true;
+    var skillsSwiper = null;
+    var syncedSkills = null;
+
+    function syncLottieSlides(swiperInstance) {
+      if (!swiperInstance || !swiperInstance.slides) return;
+      swiperInstance.slides.forEach(function (slide) {
+        var player = slide.querySelector('dotlottie-player');
+        if (!player) return;
+        var isActive = slide.classList.contains('swiper-slide-active');
+        if (!isVisible) {
+          setPlayerAction(player, 'pause');
+        } else {
+          setPlayerAction(player, 'play', isActive ? 1 : 0.25);
+        }
+      });
+    }
+
+    function createSwiper(count) {
+      if (skillsSwiper && typeof skillsSwiper.destroy === 'function') {
+        skillsSwiper.destroy(true, true);
+      }
+
+      var canLoop = count >= 4;
+      skillsSwiper = new Swiper(swiperEl, {
+        effect: 'coverflow',
+        loop: canLoop,
+        rewind: !canLoop,
+        initialSlide: count === 3 ? 1 : 0,
+        centeredSlides: true,
+        slidesPerView: 'auto',
+        grabCursor: true,
+        slideToClickedSlide: true,
+        speed: 650,
+        coverflowEffect: {
+          rotate: 28,
+          stretch: -30,
+          depth: 220,
+          modifier: 1.15,
+          slideShadows: false,
+        },
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+        keyboard: {
+          enabled: true,
+        },
+        pagination: {
+          el: '.skills-pagination',
+          clickable: true,
+        },
+        on: {
+          init: function (sw) {
+            syncLottieSlides(sw);
+          },
+          slideChangeTransitionEnd: function (sw) {
+            syncLottieSlides(sw);
+          },
+        },
+      });
+    }
+
+    function getLocalizedField(skill, fieldPrefix) {
+      var lang = document.documentElement.getAttribute('lang') || 'vi';
+      if (lang === 'vi') {
+        return skill[fieldPrefix + '_vi'] || skill[fieldPrefix + '_en'] || '';
+      }
+      return skill[fieldPrefix + '_en'] || skill[fieldPrefix + '_vi'] || '';
+    }
+
+    function renderSkillsFromData(skillsList) {
+      var wrapper = swiperEl.querySelector('.swiper-wrapper');
+      if (!wrapper || !skillsList.length) return;
+
+      wrapper.innerHTML = '';
+      skillsList.forEach(function (skill, idx) {
+        var slide = document.createElement('div');
+        slide.className = 'swiper-slide';
+        slide.setAttribute('data-skill-idx', String(idx));
+
+        var col = document.createElement('div');
+        col.className = 'skill-col';
+
+        var lottieWrap = document.createElement('div');
+        lottieWrap.className = 'skill-lottie-wrap';
+
+        var player = document.createElement('dotlottie-player');
+        player.setAttribute('src', skill.icon || 'assets/lottie/Window%20layout.lottie');
+        player.setAttribute('background', 'transparent');
+        player.setAttribute('speed', '1');
+        player.setAttribute('loop', '');
+        player.setAttribute('autoplay', '');
+        lottieWrap.appendChild(player);
+
+        var titleEl = document.createElement('h3');
+        titleEl.className = 'skill-col-title';
+        titleEl.textContent = getLocalizedField(skill, 'title');
+
+        var keywordsEl = document.createElement('p');
+        keywordsEl.className = 'skill-col-keywords';
+        keywordsEl.textContent = getLocalizedField(skill, 'desc');
+
+        col.appendChild(lottieWrap);
+        col.appendChild(titleEl);
+        col.appendChild(keywordsEl);
+        slide.appendChild(col);
+        wrapper.appendChild(slide);
+      });
+
+      createSwiper(skillsList.length);
+    }
+
+    // Khởi tạo ngay với 3 slide tĩnh trong HTML (Instant Fallback)
+    var initialSlides = swiperEl.querySelectorAll('.swiper-slide');
+    createSwiper(initialSlides.length || 3);
+
+    // Đồng bộ động từ Supabase CMS (bảng `skills`)
+    var supabaseUrl = window.SUPABASE_URL || 'https://zsyiznoqbxyezejllqos.supabase.co';
+    var supabaseAnonKey = window.SUPABASE_ANON_KEY || 'sb_publishable_BJVKtPhE6IbpEf5fdyGhUQ_NgjIH9fA';
+    if (window.fetch && supabaseUrl && supabaseAnonKey) {
+      fetch(supabaseUrl + '/rest/v1/skills?is_active=eq.true&order=sort_order.asc', {
+        headers: {
+          apikey: supabaseAnonKey,
+          Authorization: 'Bearer ' + supabaseAnonKey,
+        },
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Skills fetch failed');
+          return res.json();
+        })
+        .then(function (data) {
+          if (Array.isArray(data) && data.length > 0) {
+            syncedSkills = data;
+            renderSkillsFromData(data);
+          }
+        })
+        .catch(function () {
+          // Giữ nguyên 3 slide fallback trong HTML nếu mất mạng hoặc chưa seed DB
+        });
+    }
+
+    document.addEventListener('languageChanged', function () {
+      if (!syncedSkills || !syncedSkills.length) return;
+      var slides = swiperEl.querySelectorAll('.swiper-slide[data-skill-idx]');
+      slides.forEach(function (slide) {
+        var idx = parseInt(slide.getAttribute('data-skill-idx'), 10);
+        var skill = syncedSkills[idx];
+        if (!skill) return;
+        var titleEl = slide.querySelector('.skill-col-title');
+        var keywordsEl = slide.querySelector('.skill-col-keywords');
+        if (titleEl) titleEl.textContent = getLocalizedField(skill, 'title');
+        if (keywordsEl) keywordsEl.textContent = getLocalizedField(skill, 'desc');
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            isVisible = entry.isIntersecting;
+            syncLottieSlides(skillsSwiper);
+            if (skillsSwiper && skillsSwiper.autoplay) {
+              if (isVisible) {
+                skillsSwiper.autoplay.start();
+              } else {
+                skillsSwiper.autoplay.stop();
+              }
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(skillSection);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSkillsOrbitalCarousel);
+  } else {
+    initSkillsOrbitalCarousel();
+  }
+})();
