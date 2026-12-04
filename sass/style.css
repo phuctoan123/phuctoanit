@@ -895,7 +895,7 @@ img {
 
 @media screen and (min-width: 768px) {
   #skill .skills-swiper .swiper-slide {
-    width: 300px;
+    width: 330px;
   }
 }
 
@@ -927,8 +927,8 @@ img {
 }
 
 #skill .skill-lottie-wrap {
-  width: 200px;
-  height: 200px;
+  width: 230px;
+  height: 230px;
   margin: 0 auto 20px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
@@ -936,6 +936,13 @@ img {
   align-items: center;
   justify-content: center;
   transition: transform 0.3s ease, background 0.3s ease;
+}
+
+@media screen and (min-width: 768px) {
+  #skill .skill-lottie-wrap {
+    width: 270px;
+    height: 270px;
+  }
 }
 
 #skill .skill-lottie-wrap dotlottie-player {
