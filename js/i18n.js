@@ -19,8 +19,8 @@
     // ── ENGLISH (TIẾNG ANH) ──────────────────────────────────────────────────
     en: {
       meta: {
-        title: 'Phuc Toan Nguyen – Sales Engineer',
-        og_title: 'Phuc Toan Nguyen – Sales Engineer',
+        title: 'Phuc Toan – Sales Engineer',
+        og_title: 'Phuc Toan – Sales Engineer',
         description: 'Sales Specialist representing a reputable technology company with 15+ years of experience in demo and technology consulting – Website, Hosting, Domain, Mail Server, Enterprise Software – for B2B businesses in Ho Chi Minh City and nationwide.'
       },
       nav: {
@@ -405,8 +405,8 @@
     // ── VIETNAMESE (TIẾNG VIỆT) ──────────────────────────────────────────────
     vi: {
       meta: {
-        title: 'Nguyễn Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
-        og_title: 'Nguyễn Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
+        title: 'Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
+        og_title: 'Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
         description: 'Sales Engineer tư vấn giải pháp công nghệ cho doanh nghiệp SME: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý theo yêu cầu.'
       },
       nav: {
