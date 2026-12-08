@@ -19,9 +19,9 @@
     // ── ENGLISH (TIẾNG ANH) ──────────────────────────────────────────────────
     en: {
       meta: {
-        title: 'Phuc Toan – Sales Engineer',
-        og_title: 'Phuc Toan – Sales Engineer',
-        description: 'Sales Specialist representing a reputable technology company with 15+ years of experience in demo and technology consulting – Website, Hosting, Domain, Mail Server, Enterprise Software – for B2B businesses in Ho Chi Minh City and nationwide.'
+        title: 'Phúc Toàn IT – IT Solutions & Web Design Consulting | Nguyễn Phúc Toàn',
+        og_title: 'Phúc Toàn IT – IT Solutions & Web Design Consulting | Nguyễn Phúc Toàn',
+        description: 'Phúc Toàn IT (Nguyễn Phúc Toàn) – Comprehensive IT solutions consultant for SMEs: high-converting website design, Cloud Hosting, Enterprise Email Server, and custom management software.'
       },
       nav: {
         home: 'Home',
@@ -37,14 +37,14 @@
       },
       banner: {
         designation: 'Sales Engineer',
-        h1: 'Enterprise Technology & Custom Software Solutions Consulting',
+        h1: 'Phúc Toàn IT – Enterprise Technology & High-Converting Website Solutions',
         typed_strings: [
           'Sales Engineer',
           'Solution Consultant',
           'Pre-sales Specialist',
           'Tech Solutions Architect'
         ],
-        tagline: 'Consulting & demoing technology solutions – the bridge between tech teams and enterprise clients.',
+        tagline: 'Nguyễn Phúc Toàn (Phúc Toàn IT) – Comprehensive IT solutions & digital transformation consulting for B2B enterprises.',
         cta_portfolio: 'View Projects',
         cta_contact: 'Send a Request'
       },
@@ -54,7 +54,7 @@
       },
       about: {
         heading: 'About Me',
-        p1: 'I am Phuc Toan – a Sales Specialist representing a reputable technology company with over 15 years of industry experience in Ho Chi Minh City. My role is to bridge the gap between the technical team and enterprise clients, translating business requirements into suitable and effective technology solutions.',
+        p1: 'I am Nguyễn Phúc Toàn – founder of Phúc Toàn IT, an IT Solutions Consultant & Sales Engineer with over 15 years of experience partnering with a reputable technology company in Ho Chi Minh City. My role is to bridge the gap between technical teams and SME enterprises, turning business goals into effective Website, Cloud Hosting, Email Server, and software solutions.',
         // h3: 'Core Competencies',
         // li1: 'Product demo & building POC environments tailored to each client’s specific needs',
         // li2: 'Consulting on Website, Hosting, Mail Server, and multi-industry Management Software solutions',
@@ -331,7 +331,7 @@
         email_label: 'Email:',
         phone_label: 'Phone / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
-        address: 'Ho Chi Minh City, Viet Nam',
+        address: '58/36B Phan Van Tri, Ward 12, Binh Thanh, Ho Chi Minh City',
         phone_note: '(Priority fast support when calling directly by phone)',
         address_note: '(Nationwide support, priority in HCMC area)',
         /* ── Contact Form ── */
@@ -390,8 +390,8 @@
         form_success: 'Thank you for reaching out! I will get back to you as soon as possible.'
       },
       footer: {
-        desc: 'Sales Specialist representing a reputable technology company with 15+ years of experience consulting and demoing technology solutions for B2B enterprises in Ho Chi Minh City and nationwide. Specializing in: Custom Website Design, Hosting, Domain, Mail Server, Multi-industry Management Software.',
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        desc: 'Phúc Toàn IT (Nguyễn Phúc Toàn) – Consulting on conversion-focused Websites, Cloud Hosting, Enterprise Email Server, and Management Software for SMEs in Binh Thanh, Ho Chi Minh City and nationwide.',
+        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: 'online',
         views_label: 'total accesses'
       },
@@ -405,9 +405,9 @@
     // ── VIETNAMESE (TIẾNG VIỆT) ──────────────────────────────────────────────
     vi: {
       meta: {
-        title: 'Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
-        og_title: 'Phúc Toàn – Tư vấn Giải pháp Công nghệ & Phần mềm B2B',
-        description: 'Sales Engineer tư vấn giải pháp công nghệ cho doanh nghiệp SME: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý theo yêu cầu.'
+        title: 'Phúc Toàn IT – Tư vấn Giải pháp Công nghệ & Thiết kế Website | Nguyễn Phúc Toàn',
+        og_title: 'Phúc Toàn IT – Tư vấn Giải pháp Công nghệ & Thiết kế Website | Nguyễn Phúc Toàn',
+        description: 'Phúc Toàn IT (Nguyễn Phúc Toàn) – Chuyên gia tư vấn giải pháp công nghệ toàn diện cho doanh nghiệp SME: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server và Phần mềm quản lý.'
       },
       nav: {
         home: 'Trang chủ',
@@ -423,7 +423,7 @@
       },
       banner: {
         designation: 'Tư vấn Giải pháp',
-        h1: 'Tư vấn Giải pháp Công nghệ & Phần mềm Doanh nghiệp',
+        h1: 'Phúc Toàn IT – Giải Pháp Công Nghệ & Thiết Kế Website Cho Doanh Nghiệp',
         typed_strings: [
           'Tư vấn Giải pháp',
           'Ứng dụng CNTT',
@@ -431,7 +431,7 @@
           'Hỗ trợ chuyển đổi số',
           'Bán hàng đa kênh'
         ],
-        tagline: 'Cầu nối giữa đội kỹ thuật và khách hàng doanh nghiệp.',
+        tagline: 'Thiết kế Website, Cloud Hosting, Email doanh nghiệp và Phần mềm quản lý.',
         cta_portfolio: 'Xem dự án',
         cta_contact: 'Gửi yêu cầu tư vấn'
       },
@@ -441,7 +441,7 @@
       },
       about: {
         heading: 'Giới thiệu',
-        p1: 'Tôi là Phúc Toàn – chuyên viên Sales đại diện cho một công ty công nghệ uy tín có hơn 15 năm kinh nghiệm tại TP. Hồ Chí Minh. Vai trò của tôi là cầu nối giữa đội ngũ kỹ thuật và khách hàng doanh nghiệp, giúp chuyển hoá yêu cầu kinh doanh thành các giải pháp công nghệ phù hợp và hiệu quả.',
+        p1: 'Tôi là Nguyễn Phúc Toàn – người sáng lập Phúc Toàn IT, chuyên viên tư vấn giải pháp công nghệ (Sales Engineer) với hơn 15 năm kinh nghiệm đồng hành cùng công ty công nghệ uy tín tại TP. Hồ Chí Minh. Vai trò của tôi là cầu nối giữa đội ngũ kỹ thuật và doanh nghiệp SME, chuyển hóa bài toán vận hành thành giải pháp Website, Cloud Hosting, Email Server và phần mềm hiệu quả.',
         h3: 'Thế mạnh chuyên môn',
         // li1: 'Demo sản phẩm & dựng môi trường POC theo yêu cầu riêng của từng khách hàng',
         // li2: 'Tư vấn giải pháp Website, Hosting, Mail Server, Phần mềm quản lý đa ngành',
@@ -704,7 +704,7 @@
         step2_title: 'Kiến trúc & Đề xuất giải pháp',
         step2_desc: 'Thiết kế luồng giải pháp, phương án tích hợp/hạ tầng, ước lượng chi phí và lộ trình phù hợp bài toán.',
         step3_tag: 'Kiểm chứng thực tế',
-        step3_title: 'Dựng Demo',
+        step3_title: 'Dựng Demo / POC',
         step3_desc: 'Làm bản mẫu/thử nghiệm trên kịch bản sát thực tế để kiểm chứng tính khả thi trước khi quyết định.',
         step4_title: 'Đồng hành triển khai & Tích hợp',
         step4_desc: 'Phối hợp làm rõ kỹ thuật, cấu hình/tích hợp hoặc triển khai theo phạm vi đã thống nhất.',
@@ -718,7 +718,7 @@
         email_label: 'Email:',
         phone_label: 'Điện thoại / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
-        address: 'TP. Hồ Chí Minh, Việt Nam',
+        address: '58 Phan Văn Trị, Bình Thạnh, TP. Hồ Chí Minh',
         phone_note: '(Ưu tiên hỗ trợ nhanh khi gọi trực tiếp qua điện thoại)',
         address_note: '(Hỗ trợ Toàn Quốc, ưu tiên hơn với khu vực TP.HCM)',
         /* ── Biểu mẫu liên hệ ── */
@@ -777,8 +777,8 @@
         form_success: 'Cảm ơn anh/chị đã yêu cầu! Phúc Toàn sẽ liên hệ lại trong thời gian sớm nhất.'
       },
       footer: {
-        desc: 'Sales Specialist đại diện cho công ty công nghệ uy tín có hơn 15 năm kinh nghiệm tư vấn và demo giải pháp công nghệ cho doanh nghiệp B2B tại TP. Hồ Chí Minh và toàn quốc. Thiết kế Website theo yêu cầu, Hosting, Domain, Mail Server, Phần mềm quản lý đa ngành nghề.',
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        desc: 'Phúc Toàn IT (Nguyễn Phúc Toàn) – Tư vấn giải pháp công nghệ & phần mềm cho doanh nghiệp TP. Hồ Chí Minh và toàn quốc: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý.',
+        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: 'đang xem',
         views_label: 'lượt truy cập'
       },
@@ -938,7 +938,7 @@
         contact_info_heading: '연락처 정보'
       },
       footer: {
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: '접속 중',
         views_label: '총 방문 수'
       },
@@ -1097,7 +1097,7 @@
         contact_info_heading: '連絡先情報'
       },
       footer: {
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: '閲覧中',
         views_label: '累計アクセス'
       },
@@ -1257,7 +1257,7 @@
         contact_info_heading: '联系方式'
       },
       footer: {
-        copyright: 'Copyright &copy; <time datetime="2026">2026</time> Phuc Toan. All rights reserved. Designed by <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phuc Toan Nguyen</a>',
+        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: '当前在线',
         views_label: '总访问量'
       },

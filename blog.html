@@ -7,7 +7,8 @@
   <meta name="description"
     content="Góc Tư Vấn &amp; Giải Pháp Công Nghệ B2B – Chia sẻ kiến thức tối ưu hạ tầng, Mail Server, thiết kế Website và chuyển đổi số thực chiến từ Sales Engineer Nguyễn Phúc Toàn.">
   <link rel="canonical" href="https://www.phuctoanit.id.vn/blog.html">
-  <meta property="og:title" content="Góc Tư Vấn &amp; Giải Pháp Công Nghệ B2B – Nguyễn Phúc Toàn">
+  <meta property="og:site_name" content="Phúc Toàn IT">
+  <meta property="og:title" content="Phúc Toàn IT – Góc Tư Vấn &amp; Giải Pháp Công Nghệ B2B | Nguyễn Phúc Toàn">
   <meta property="og:description"
     content="Kênh chia sẻ kiến thức giải pháp công nghệ, tối ưu chi phí hạ tầng và kiến trúc hệ thống thực tế cho doanh nghiệp B2B.">
   <meta property="og:type" content="website">
@@ -32,59 +33,91 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
-  <title>Góc Tư Vấn & Giải Pháp Công Nghệ B2B – Nguyễn Phúc Toàn</title>
+  <title>Phúc Toàn IT – Góc Tư Vấn &amp; Giải Pháp Công Nghệ B2B | Nguyễn Phúc Toàn</title>
 
-  <!-- LocalBusiness & ProfessionalService Schema SEO -->
+  <!-- Structured Data (JSON-LD) — Entity Graph: ProfessionalService + Person + WebSite -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    "@id": "https://www.phuctoanit.id.vn/#localbusiness",
-    "name": "Phúc Toàn IT",
-    "alternateName": "Nguyễn Phúc Toàn - Tư vấn Giải pháp Công nghệ & Phần mềm B2B",
-    "url": "https://www.phuctoanit.id.vn",
-    "telephone": "+84913365842",
-    "email": "phuctoan4906@gmail.com",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "58/36B Đ. Phan Văn Trị, Phường 12",
-      "addressLocality": "Bình Thạnh",
-      "addressRegion": "Hồ Chí Minh",
-      "postalCode": "84800",
-      "addressCountry": "VN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 10.807417,
-      "longitude": 106.6976315
-    },
-    "hasMap": "https://maps.app.goo.gl/TAUYddLjAR5hUvWf9",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Thành phố Hồ Chí Minh"
-    },
-    "knowsAbout": [
-      "Thiết kế Website",
-      "Hosting",
-      "Domain",
-      "Email Server Doanh nghiệp",
-      "Phát triển phần mềm theo yêu cầu",
-      "Tư vấn giải pháp công nghệ B2B"
+    "@graph": [
+      {
+        "@type": ["ProfessionalService", "LocalBusiness"],
+        "@id": "https://www.phuctoanit.id.vn/#organization",
+        "name": "Phúc Toàn IT",
+        "alternateName": ["Phúc Toàn IT Solutions", "Nguyễn Phúc Toàn IT"],
+        "url": "https://www.phuctoanit.id.vn",
+        "founder": {
+          "@id": "https://www.phuctoanit.id.vn/#person"
+        },
+        "telephone": "+84913365842",
+        "email": "phuctoan4906@gmail.com",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "58/36B Đường Phan Văn Trị, Phường 12",
+          "addressLocality": "Bình Thạnh",
+          "addressRegion": "Hồ Chí Minh",
+          "postalCode": "70000",
+          "addressCountry": "VN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 10.807417,
+          "longitude": 106.6976315
+        },
+        "hasMap": "https://maps.app.goo.gl/TAUYddLjAR5hUvWf9",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Ho Chi Minh City"
+          },
+          {
+            "@type": "Country",
+            "name": "Vietnam"
+          }
+        ],
+        "sameAs": [
+          "https://maps.app.goo.gl/TAUYddLjAR5hUvWf9",
+          "https://www.facebook.com/phuctoanit.id.vn",
+          "https://www.linkedin.com/in/phuc-toan-0729732a2/",
+          "https://github.com/phuctoan123",
+          "https://www.tiktok.com/@phuctoanit"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.phuctoanit.id.vn/#person",
+        "name": "Nguyễn Phúc Toàn",
+        "alternateName": "Phúc Toàn",
+        "jobTitle": "IT Solutions Consultant & Sales Engineer",
+        "url": "https://www.phuctoanit.id.vn/",
+        "worksFor": {
+          "@id": "https://www.phuctoanit.id.vn/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.phuctoanit.id.vn/#website",
+        "name": "Phúc Toàn IT",
+        "url": "https://www.phuctoanit.id.vn/",
+        "publisher": {
+          "@id": "https://www.phuctoanit.id.vn/#organization"
+        }
+      }
     ]
   }
   </script>
@@ -98,7 +131,7 @@
     <div class="nav-logo">
       <a href="index.html">
         <span class="logo-shine">
-          <img src="assets/images/toan-logo.png" alt="Nguyễn Phúc Toàn Logo" width="314" height="60">
+          <img src="assets/images/toan-logo.png" alt="Logo Phúc Toàn IT - Giải pháp công nghệ &amp; Thiết kế Website" width="314" height="60">
         </span>
       </a>
     </div>
@@ -292,15 +325,16 @@
   <footer class="site-footer">
     <div class="content site-footer--content">
       <div class="footer-left">
-        <img src="assets/images/logo-footer.png" alt="Logo Nguyễn Phúc Toàn – Tư vấn Giải pháp Công nghệ" class="footer-logo" width="240" loading="lazy">
-        <p data-i18n="footer.desc">Sales Specialist đại diện công ty công nghệ uy tín có 15+ năm kinh nghiệm tư vấn và đề xuất giải pháp công nghệ cho doanh nghiệp B2B tại TP.HCM và toàn quốc.</p>
+        <img src="assets/images/logo-footer.png" alt="Logo Phúc Toàn IT - Giải pháp công nghệ &amp; Thiết kế Website" class="footer-logo" width="240" loading="lazy">
+        <p data-i18n="footer.desc">Phúc Toàn IT (Nguyễn Phúc Toàn) – Tư vấn giải pháp công nghệ &amp; phần mềm cho doanh nghiệp SME tại Bình Thạnh, TP. Hồ Chí Minh và toàn quốc: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý.</p>
       </div>
       <div class="footer-right">
         <address>
-          <p><i class="fa-solid fa-globe footer-icon" aria-hidden="true"></i> <span>Website:</span> <a href="https://nasani.vn/" target="_blank" rel="noopener noreferrer">nasani.vn</a> / <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">phuctoanit.id.vn</a></p>
+          <p><i class="fa-solid fa-building footer-icon" aria-hidden="true"></i> <strong>Phúc Toàn IT</strong></p>
+          <p><i class="fa-solid fa-globe footer-icon" aria-hidden="true"></i> <span>Website:</span> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">phuctoanit.id.vn</a> / <a href="https://nasani.vn/" target="_blank" rel="noopener noreferrer">nasani.vn</a></p>
           <p><i class="fa-solid fa-envelope footer-icon" aria-hidden="true"></i> <span data-i18n="contact.email_label">Email:</span> <a href="mailto:phuctoan4906@gmail.com">phuctoan4906@gmail.com</a></p>
           <p><i class="fa-solid fa-phone footer-icon" aria-hidden="true"></i> <span data-i18n="contact.phone_label">Phone / Zalo / WhatsApp:</span> <a href="tel:+84913365842">+84 913.365.842</a></p>
-          <p><i class="fa-solid fa-location-dot footer-icon" aria-hidden="true"></i> <a href="https://maps.app.goo.gl/TAUYddLjAR5hUvWf9" target="_blank" rel="noopener noreferrer" data-i18n="contact.address">58/36B Đ. Phan Văn Trị, P.12, Bình Thạnh, TP. Hồ Chí Minh</a></p>
+          <p><i class="fa-solid fa-location-dot footer-icon" aria-hidden="true"></i> <a href="https://maps.app.goo.gl/TAUYddLjAR5hUvWf9" target="_blank" rel="noopener noreferrer" data-i18n="contact.address">58/36B Đường Phan Văn Trị, Bình Thạnh, TP. Hồ Chí Minh</a></p>
         </address>
       </div>
       <div class="footer-map">
@@ -312,6 +346,13 @@
           title="Bản đồ vị trí Phúc Toàn IT tại Bình Thạnh, TP.HCM"
           allowfullscreen></iframe>
       </div>
+    </div>
+    <div class="copyright-notice">
+      <p data-i18n-html="footer.copyright">
+        &copy; <time datetime="2026">2026</time>
+        <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a>
+        - Nguyễn Phúc Toàn. All rights reserved.
+      </p>
     </div>
   </footer>
 
