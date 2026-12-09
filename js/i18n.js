@@ -704,13 +704,13 @@
         step2_title: 'Kiến trúc & Đề xuất giải pháp',
         step2_desc: 'Thiết kế luồng giải pháp, phương án tích hợp/hạ tầng, ước lượng chi phí và lộ trình phù hợp bài toán.',
         step3_tag: 'Kiểm chứng thực tế',
-        step3_title: 'Dựng Demo / POC',
+        step3_title: 'Dựng Demo',
         step3_desc: 'Làm bản mẫu/thử nghiệm trên kịch bản sát thực tế để kiểm chứng tính khả thi trước khi quyết định.',
         step4_title: 'Đồng hành triển khai & Tích hợp',
         step4_desc: 'Phối hợp làm rõ kỹ thuật, cấu hình/tích hợp hoặc triển khai theo phạm vi đã thống nhất.',
         step5_title: 'Chuyển giao & Tối ưu tiếp nối',
         step5_desc: 'Bàn giao tài liệu/hệ thống, đào tạo sử dụng và hỗ trợ tinh chỉnh khi vận hành thực tế.',
-        cta_btn: 'Đặt lịch tư vấn & Dựng Demo'
+        cta_btn: 'Tư vấn'
       },
       contact: {
         heading: 'Liên hệ trao đổi',
