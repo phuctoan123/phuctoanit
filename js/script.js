@@ -562,12 +562,26 @@ if (hamburger && mobileNavs) {
     });
   }
 
-  /* ── MOBILE: FAB toggle ── */
+  /* ── MOBILE: FAB toggle (mở sẵn ngay khi truy cập mobile) ── */
   if (fabTrigger) {
+    var isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    var userClosedFab = false;
+    try {
+      userClosedFab = sessionStorage.getItem('fabClosed') === '1';
+    } catch (e) { }
+
+    if (isMobileViewport && !userClosedFab) {
+      wrapper.classList.add('fab-open');
+      fabTrigger.setAttribute('aria-expanded', 'true');
+    }
+
     fabTrigger.addEventListener('click', function (e) {
       e.stopPropagation();
       var isOpen = wrapper.classList.toggle('fab-open');
       fabTrigger.setAttribute('aria-expanded', String(isOpen));
+      try {
+        sessionStorage.setItem('fabClosed', isOpen ? '0' : '1');
+      } catch (err) { }
     });
 
     // Close when clicking outside
