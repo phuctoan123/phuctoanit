@@ -423,7 +423,7 @@
       },
       banner: {
         designation: 'Tư vấn Giải pháp',
-        h1: 'Phúc Toàn IT – Giải Pháp Công Nghệ & Thiết Kế Website Cho Doanh Nghiệp',
+        h1: 'Phúc Toàn IT – Giải Pháp Công Nghệ & Thiết Kế Website, Chuyển Đổi Số Cho Doanh Nghiệp',
         typed_strings: [
           'Tư vấn Giải pháp',
           'Ứng dụng CNTT',
@@ -431,7 +431,7 @@
           'Hỗ trợ chuyển đổi số',
           'Bán hàng đa kênh'
         ],
-        tagline: 'Thiết kế Website, Cloud Hosting, Email doanh nghiệp và Phần mềm quản lý.',
+        tagline: 'Thiết kế Website, Cloud Hosting, Email Server và Phần mềm quản lý.',
         cta_portfolio: 'Xem dự án',
         cta_contact: 'Gửi yêu cầu tư vấn'
       },
@@ -718,7 +718,7 @@
         email_label: 'Email:',
         phone_label: 'Điện thoại / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
-        address: '58 Phan Văn Trị, Bình Thạnh, TP. Hồ Chí Minh',
+        address: '58/36B Đường Phan Văn Trị, Bình Thạnh, TP. Hồ Chí Minh',
         phone_note: '(Ưu tiên hỗ trợ nhanh khi gọi trực tiếp qua điện thoại)',
         address_note: '(Hỗ trợ Toàn Quốc, ưu tiên hơn với khu vực TP.HCM)',
         /* ── Biểu mẫu liên hệ ── */
@@ -777,7 +777,7 @@
         form_success: 'Cảm ơn anh/chị đã yêu cầu! Phúc Toàn sẽ liên hệ lại trong thời gian sớm nhất.'
       },
       footer: {
-        desc: 'Phúc Toàn IT (Nguyễn Phúc Toàn) – Tư vấn giải pháp công nghệ & phần mềm cho doanh nghiệp TP. Hồ Chí Minh và toàn quốc: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý.',
+        desc: 'Phúc Toàn IT - Tư vấn giải pháp công nghệ & phần mềm cho doanh nghiệp tại TP. Hồ Chí Minh và toàn quốc: Thiết kế Website chuẩn chuyển đổi số, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý.',
         copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: 'đang xem',
         views_label: 'lượt truy cập'
@@ -1331,7 +1331,7 @@
       var el = textNodes[i];
       var key = el.getAttribute('data-i18n');
       var val = getWithFallback(dict, key, fallbackDict);
-      if (val !== null) el.textContent = val;
+      if (val !== null && el.textContent !== val) el.textContent = val;
     }
 
     // 2. HTML content (spans, cite tags…) → data-i18n-html="key.path"
@@ -1340,7 +1340,7 @@
       var hEl = htmlNodes[j];
       var hKey = hEl.getAttribute('data-i18n-html');
       var hVal = getWithFallback(dict, hKey, fallbackDict);
-      if (hVal !== null) hEl.innerHTML = hVal;
+      if (hVal !== null && hEl.innerHTML !== hVal) hEl.innerHTML = hVal;
     }
 
     // 3. Placeholder text  →  data-i18n-placeholder="key.path"

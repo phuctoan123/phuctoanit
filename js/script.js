@@ -1223,10 +1223,36 @@ if (document.readyState === 'loading') {
 })();
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Skills Section — 3D Orbital Coverflow Carousel (Swiper.js + Lottie Sync)
+// Skills Section — 3D Orbital Coverflow Carousel (Lazy DotLottie + Swiper.js)
 // ─────────────────────────────────────────────────────────────────────────────
 (function () {
   'use strict';
+
+  var lottieScriptPromise = null;
+
+  function loadDotLottiePlayerOnce() {
+    if (lottieScriptPromise) return lottieScriptPromise;
+    if (window.customElements && window.customElements.get('dotlottie-player')) {
+      lottieScriptPromise = Promise.resolve();
+      return lottieScriptPromise;
+    }
+
+    lottieScriptPromise = new Promise(function (resolve) {
+      var script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs';
+      script.onload = function () {
+        if (window.customElements && window.customElements.whenDefined) {
+          window.customElements.whenDefined('dotlottie-player').then(resolve).catch(resolve);
+        } else {
+          resolve();
+        }
+      };
+      script.onerror = resolve;
+      document.head.appendChild(script);
+    });
+    return lottieScriptPromise;
+  }
 
   function setPlayerAction(player, action, speedValue) {
     if (!player) return;
@@ -1255,12 +1281,13 @@ if (document.readyState === 'loading') {
     var swiperEl = skillSection ? skillSection.querySelector('.skills-swiper') : null;
     if (!skillSection || !swiperEl || typeof Swiper === 'undefined') return;
 
-    var isVisible = true;
+    var isVisible = false;
     var skillsSwiper = null;
     var syncedSkills = null;
 
     function syncLottieSlides(swiperInstance) {
       if (!swiperInstance || !swiperInstance.slides) return;
+      if (!lottieScriptPromise) return; // Trì hoãn cho đến khi DotLottie Player được nạp
       swiperInstance.slides.forEach(function (slide) {
         var player = slide.querySelector('dotlottie-player');
         if (!player) return;
@@ -1432,7 +1459,13 @@ if (document.readyState === 'loading') {
         function (entries) {
           entries.forEach(function (entry) {
             isVisible = entry.isIntersecting;
-            syncLottieSlides(skillsSwiper);
+            if (isVisible) {
+              loadDotLottiePlayerOnce().then(function () {
+                syncLottieSlides(skillsSwiper);
+              });
+            } else {
+              syncLottieSlides(skillsSwiper);
+            }
             if (skillsSwiper && skillsSwiper.autoplay) {
               if (isVisible) {
                 skillsSwiper.autoplay.start();
@@ -1442,9 +1475,14 @@ if (document.readyState === 'loading') {
             }
           });
         },
-        { threshold: 0.15 }
+        { rootMargin: '200px 0px', threshold: 0.05 }
       );
       observer.observe(skillSection);
+    } else {
+      isVisible = true;
+      loadDotLottiePlayerOnce().then(function () {
+        syncLottieSlides(skillsSwiper);
+      });
     }
   }
 

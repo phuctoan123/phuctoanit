@@ -126,14 +126,32 @@
     });
 
     var searchInput = document.getElementById('blogSearchInput');
+    var clearBtn = document.getElementById('blogSearchClear');
+
+    function syncClearBtn() {
+      if (!clearBtn || !searchInput) return;
+      clearBtn.hidden = searchInput.value.trim() === '';
+    }
+
     if (searchInput) {
       var debounceTimer;
       searchInput.addEventListener('input', function (e) {
+        syncClearBtn();
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(function () {
           searchQuery = e.target.value;
           renderPosts();
         }, 200);
+      });
+    }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchQuery = '';
+        syncClearBtn();
+        renderPosts();
+        searchInput.focus();
       });
     }
 
@@ -143,6 +161,7 @@
         currentCategory = 'all';
         searchQuery = '';
         if (searchInput) searchInput.value = '';
+        syncClearBtn();
         var allTab = document.querySelector('#blogFilterNav .filter-tab[data-category="all"]');
         if (allTab) {
           filterTabs.forEach(function (t) { t.classList.remove('active'); });

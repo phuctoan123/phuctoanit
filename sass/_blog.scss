@@ -91,11 +91,17 @@
 /* ── Blog Grid & Cards ───────────────────────────────────────────────────── */
 .blog-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+
+  @media screen and (max-width: 359px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
   @media screen and (min-width: 768px) {
     grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
   }
 
   @media screen and (min-width: 1024px) {
@@ -249,6 +255,58 @@
       border-radius: 6px;
     }
   }
+
+  @media screen and (max-width: 767px) {
+    border-radius: 12px;
+
+    .blog-card-thumb .blog-badge {
+      top: 8px;
+      left: 8px;
+      padding: 3px 7px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+
+    .blog-card-body {
+      padding: 12px;
+    }
+
+    .blog-card-meta {
+      gap: 6px;
+      font-size: 11px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+
+      .meta-sep {
+        display: none;
+      }
+    }
+
+    .blog-card-title {
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .blog-card-excerpt {
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      -webkit-line-clamp: 2;
+    }
+
+    .blog-card-footer {
+      padding-top: 10px;
+
+      .btn-read-more {
+        font-size: 12px;
+      }
+
+      .blog-service-tag {
+        display: none;
+      }
+    }
+  }
 }
 
 /* Category Badge Colors */
@@ -259,11 +317,15 @@
 
 /* ── Listing Page Specifics (blog.html) ──────────────────────────────────── */
 .blog-listing-header {
-  padding: 130px 20px 50px;
+  padding: 96px 16px 36px;
   background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%);
   color: #FFFFFF;
   text-align: center;
   position: relative;
+
+  @media screen and (min-width: 768px) {
+    padding: 130px 20px 50px;
+  }
 
   .listing-header-content {
     max-width: 860px;
@@ -271,20 +333,29 @@
   }
 
   h1 {
-    font-size: 38px;
+    font-size: 26px;
     font-weight: 800;
-    margin: 0 0 16px;
+    margin: 0 0 12px;
     color: #FFFFFF;
+    line-height: 1.25;
 
     @media screen and (min-width: 768px) {
-      font-size: 48px;
+      font-size: 46px;
+      margin-bottom: 16px;
     }
   }
 
   p {
-    font-size: 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
     color: #CBD5E1;
-    margin-bottom: 30px;
+    margin: 0 auto 22px;
+    max-width: 680px;
+
+    @media screen and (min-width: 768px) {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
   }
 
   .blog-search-bar {
@@ -294,15 +365,21 @@
 
     input {
       width: 100%;
-      padding: 16px 20px 16px 50px;
+      box-sizing: border-box;
+      padding: 13px 46px 13px 44px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
       color: #FFFFFF;
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
       transition: all 0.3s ease;
+
+      @media screen and (min-width: 768px) {
+        padding: 16px 48px 16px 50px;
+        font-size: 16px;
+      }
 
       &::placeholder {
         color: #94A3B8;
@@ -318,12 +395,44 @@
 
     i.search-icon {
       position: absolute;
-      left: 20px;
+      left: 16px;
       top: 50%;
       transform: translateY(-50%);
       color: #94A3B8;
-      font-size: 18px;
+      font-size: 16px;
       pointer-events: none;
+
+      @media screen and (min-width: 768px) {
+        left: 20px;
+        font-size: 18px;
+      }
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.25);
+      color: #E2E8F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+
+      &[hidden] {
+        display: none;
+      }
+
+      &:hover {
+        background: rgba(148, 163, 184, 0.45);
+        color: #FFFFFF;
+      }
     }
   }
 }
@@ -332,27 +441,36 @@
   background: #FFFFFF;
   border-bottom: 1px solid #E2E8F0;
   position: sticky;
-  top: 70px;
+  top: 60px;
   z-index: 40;
   box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+
+  @media screen and (min-width: 768px) {
+    top: 70px;
+  }
 
   .filter-container {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 12px 20px;
+    padding: 10px 14px;
     display: flex;
-    gap: 10px;
+    gap: 8px;
     overflow-x: auto;
     scrollbar-width: none;
     &::-webkit-scrollbar { display: none; }
 
+    @media screen and (min-width: 768px) {
+      padding: 12px 20px;
+      gap: 10px;
+    }
+
     .filter-tab {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: #475569;
       background: #F1F5F9;
@@ -360,6 +478,12 @@
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
+
+      @media screen and (min-width: 768px) {
+        gap: 8px;
+        padding: 10px 18px;
+        font-size: 14px;
+      }
 
       &:hover {
         background: #E2E8F0;
@@ -371,6 +495,32 @@
         color: #FFFFFF;
         box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
       }
+    }
+  }
+}
+
+.blog-listing-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 14px 64px;
+  box-sizing: border-box;
+
+  @media screen and (min-width: 768px) {
+    padding: 44px 20px 80px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    padding: 56px 84px 90px 24px; // Safe clearance from Floating Social Dock
+  }
+
+  .blog-result-meta {
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    color: #64748B;
+
+    @media screen and (min-width: 768px) {
+      margin-bottom: 24px;
+      font-size: 14px;
     }
   }
 }
