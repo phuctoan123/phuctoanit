@@ -26,7 +26,7 @@
         return window.BLOG_POSTS[i];
       }
     }
-    return window.BLOG_POSTS[0];
+    return null;
   }
 
   function renderPostDetail(post) {
@@ -240,7 +240,14 @@
   function init() {
     var slug = getSlugFromUrl();
     var post = findPostBySlug(slug);
-    renderPostDetail(post);
+    if (post) {
+      renderPostDetail(post);
+    } else {
+      var titleEl = document.getElementById('articleTitle');
+      if (titleEl) {
+        titleEl.textContent = getCurrentLang() === 'vi' ? 'Đang tải bài viết...' : 'Loading article...';
+      }
+    }
 
     // Live Sync from Supabase
     var supabaseUrl = window.SUPABASE_URL || 'https://zsyiznoqbxyezejllqos.supabase.co';
