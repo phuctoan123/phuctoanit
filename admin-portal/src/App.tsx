@@ -3,6 +3,7 @@ import { AuthContext, useAuthState } from './hooks/useAuth'
 import { ToastProvider } from './components/admin/ui/Toast'
 import { AdminShell } from './components/admin/layout/AdminShell'
 import { LoginPage } from './pages/LoginPage'
+import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { LeadsPage } from './pages/LeadsPage'
 import { LeadDetailPage } from './pages/LeadDetailPage'
@@ -33,8 +34,9 @@ function App() {
           {/* Redirect root */}
           <Route path="/" element={<Navigate to="/admin" replace />} />
 
-          {/* Login */}
+          {/* Login & Password Recovery */}
           <Route path="/admin/login" element={<LoginPage />} />
+          <Route path="/admin/reset-password" element={<ResetPasswordPage />} />
 
           {/* Admin protected */}
           <Route path="/admin" element={<AdminShell />}>

@@ -18,8 +18,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ success: false, error: 'Method Not Allowed' });
   }
 
-  const SUPABASE_URL = process.env.SUPABASE_URL || 'https://zsyiznoqbxyezejllqos.supabase.co';
-  const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_BJVKtPhE6IbpEf5fdyGhUQ_NgjIH9fA';
+  const SUPABASE_URL = process.env.SUPABASE_URL;
+  const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    console.error('[API Lead] Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variable.');
+    return res.status(500).json({
+      success: false,
+      error: 'Cấu hình máy chủ chưa hoàn tất (thiếu biến môi trường Supabase).'
+    });
+  }
 
   try {
     const body = req.body || {};
