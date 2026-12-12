@@ -342,10 +342,35 @@
               </div>
             </div>
 
+            <!-- Sidebar Related Posts (Desktop >= 1024px) -->
+            <div class="sidebar-related-card" id="sidebarRelatedCard" style="display: none;">
+              <h4 class="sidebar-related-title">
+                <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+                <span data-i18n="blog.sidebar_related">Bài viết nên đọc thêm</span>
+              </h4>
+              <div class="sidebar-related-list" id="sidebarRelatedList">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
           </div>
         </aside>
 
       </div>
+
+      <!-- Related Posts Grid (Bottom of Article) -->
+      <section class="related-posts-section" id="relatedPostsSection" aria-labelledby="relatedPostsHeading" style="display: none;">
+        <div class="related-posts-header">
+          <h2 id="relatedPostsHeading" data-i18n="blog.related_heading">Bài viết liên quan &amp; Gợi ý cho bạn</h2>
+          <a href="blog.html" class="related-view-all" data-i18n="blog.view_all">
+            <span>Xem tất cả bài viết</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="blog-grid" id="relatedPostsGrid">
+          <!-- Rendered dynamically by js/blog-detail.js -->
+        </div>
+      </section>
     </div>
   </div>
 
