@@ -9,27 +9,17 @@ import {
   Columns,
   Upload,
   Sparkles,
-  AlertCircle,
-  Lightbulb,
-  FileCode,
-  Table,
-  Bold,
-  Italic,
-  List,
-  ListOrdered,
   Copy,
   ExternalLink,
   Loader2,
-  Image as ImageIcon,
   BookTemplate,
   RotateCcw,
-  Maximize2,
-  Minimize2,
-  X,
 } from 'lucide-react'
 import { Button } from '../components/admin/ui/Button'
 import { Badge } from '../components/admin/ui/Badge'
+import { Tabs } from '../components/admin/ui/Tabs'
 import { Modal } from '../components/admin/ui/Modal'
+import { RichTextEditor, type RichTextEditorHandle } from '../components/admin/cms/RichTextEditor'
 import { getPostById, upsertPost, uploadToCloudinary, uploadMedia } from '../lib/cms'
 import type { Post } from '../types/admin'
 import { useToast } from '../hooks/useToast'
@@ -47,10 +37,10 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-function calculateReadTime(text: string): string {
+function calculateReadTime(text: string, lang: 'vi' | 'en' = 'vi'): string {
   const words = text.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length
   const minutes = Math.max(1, Math.ceil(words / 200))
-  return `${minutes} phút đọc`
+  return lang === 'en' ? `${minutes} min read` : `${minutes} phút đọc`
 }
 
 function countWords(text: string): number {
@@ -212,17 +202,20 @@ export function PostEditorPage() {
   const [saving, setSaving] = useState(false)
   const [langTab, setLangTab] = useState<'vi' | 'en'>('vi')
 
-  // 3 Editor Modes: 'write' | 'split' | 'preview'
-  const [editorMode, setEditorMode] = useState<'write' | 'split' | 'preview'>('split')
+  // Editor Modes: 'write' (WYSIWYG mặc định) | 'split' | 'preview'
+  const [editorMode, setEditorMode] = useState<'write' | 'split' | 'preview'>('write')
   const [autoSlug, setAutoSlug] = useState(!isEdit)
   const [uploadingImage, setUploadingImage] = useState(false)
 
-  // In-content image modal
+  // In-content image & video modals
   const [imgModalOpen, setImgModalOpen] = useState(false)
   const [inContentImgUrl, setInContentImgUrl] = useState('')
   const [inContentImgCaption, setInContentImgCaption] = useState('')
   const [inContentImgAlt, setInContentImgAlt] = useState('')
   const [uploadingContentImg, setUploadingContentImg] = useState(false)
+
+  const [videoModalOpen, setVideoModalOpen] = useState(false)
+  const [videoUrlInput, setVideoUrlInput] = useState('')
 
   // Template modal
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
@@ -230,12 +223,9 @@ export function PostEditorPage() {
   // Local draft recovery state
   const [hasDraft, setHasDraft] = useState(false)
 
-  // Fullscreen editor
-  const [isFullscreen, setIsFullscreen] = useState(false)
-
   const fileInputRef = useRef<HTMLInputElement>(null)
   const contentFileInputRef = useRef<HTMLInputElement>(null)
-  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const richEditorRef = useRef<RichTextEditorHandle>(null)
 
   // Form State
   const [formData, setFormData] = useState<Partial<Post>>({
@@ -245,10 +235,10 @@ export function PostEditorPage() {
     excerpt_vi: '',
     excerpt_en: '',
     category: 'tu-van-giai-phap',
-    thumbnail: '',
+    thumbnail: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&h=675&q=80',
     thumbnail_alt: '',
-    read_time_vi: '',
-    read_time_en: '',
+    read_time_vi: '5 phút đọc',
+    read_time_en: '5 min read',
     published_at: new Date().toISOString().split('T')[0],
     key_takeaways_vi: ['', '', ''],
     key_takeaways_en: ['', '', ''],
@@ -258,7 +248,7 @@ export function PostEditorPage() {
     author_name: 'Nguyễn Phúc Toàn',
     author_role_vi: 'Sales Engineer & Solution Consultant',
     is_featured: false,
-    status: 'draft',
+    status: 'published',
   })
 
   // Load existing post if in edit mode
@@ -333,15 +323,6 @@ export function PostEditorPage() {
     }
   }
 
-  // Escape key to close fullscreen
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isFullscreen) setIsFullscreen(false)
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isFullscreen])
-
   // Handle title change & auto slug
   const handleTitleChange = (val: string) => {
     setFormData((prev) => {
@@ -363,34 +344,6 @@ export function PostEditorPage() {
     })
   }
 
-  // Smart Selection Wrapper (B, I, H2, H3, Code, Quotes)
-  const wrapSelection = (before: string, after: string = '', defaultText = 'văn bản') => {
-    const textarea = textareaRef.current
-    if (!textarea) return
-
-    const start = textarea.selectionStart
-    const end = textarea.selectionEnd
-    const content = (langTab === 'vi' ? formData.content_vi : formData.content_en) || ''
-    const selectedText = content.substring(start, end)
-    const textToInsert = selectedText || defaultText
-
-    const replacement = before + textToInsert + after
-    const newContent = content.substring(0, start) + replacement + content.substring(end)
-    const field = langTab === 'vi' ? 'content_vi' : 'content_en'
-
-    setFormData((prev) => ({
-      ...prev,
-      [field]: newContent,
-      read_time_vi: langTab === 'vi' ? calculateReadTime(newContent) : prev.read_time_vi,
-    }))
-
-    setTimeout(() => {
-      textarea.focus()
-      const newCursorPos = start + before.length + textToInsert.length + after.length
-      textarea.setSelectionRange(newCursorPos, newCursorPos)
-    }, 15)
-  }
-
   // Direct In-content image inserter
   const handleInsertContentImage = () => {
     if (!inContentImgUrl.trim()) {
@@ -398,18 +351,33 @@ export function PostEditorPage() {
       return
     }
 
-    const captionHtml = inContentImgCaption.trim()
-      ? `\n  <figcaption style="font-size: 13.5px; color: #64748B; text-align: center; margin-top: 8px; font-style: italic;">${inContentImgCaption.trim()}</figcaption>`
-      : ''
+    if (richEditorRef.current) {
+      richEditorRef.current.insertImage(
+        inContentImgUrl.trim(),
+        inContentImgAlt.trim() || 'Hình ảnh minh họa',
+        inContentImgCaption.trim(),
+      )
+    }
 
-    const figureHtml = `\n<figure style="margin: 28px 0; border-radius: 12px; overflow: hidden; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 12px;">\n  <img src="${inContentImgUrl.trim()}" alt="${inContentImgAlt.trim() || 'Hình ảnh minh họa'}" style="width: 100%; border-radius: 8px; display: block;" />${captionHtml}\n</figure>\n`
-
-    wrapSelection(figureHtml, '', '')
     setImgModalOpen(false)
     setInContentImgUrl('')
     setInContentImgCaption('')
     setInContentImgAlt('')
     showToast('Đã chèn hình ảnh vào bài viết!', 'success')
+  }
+
+  // Direct In-content video inserter (YouTube / MP4)
+  const handleInsertVideo = () => {
+    if (!videoUrlInput.trim()) {
+      showToast('Vui lòng nhập đường dẫn YouTube hoặc file video (.mp4)', 'error')
+      return
+    }
+    if (richEditorRef.current) {
+      richEditorRef.current.insertVideo(videoUrlInput.trim())
+    }
+    setVideoModalOpen(false)
+    setVideoUrlInput('')
+    showToast('Đã chèn video vào bài viết!', 'success')
   }
 
   // Image Upload handler (for thumbnail)
@@ -475,6 +443,7 @@ export function PostEditorPage() {
     if (overrideStatus === 'published') {
       const errors: string[] = []
       if (!formData.excerpt_vi?.trim()) errors.push('Tóm tắt (Excerpt)')
+      if (!formData.thumbnail?.trim()) errors.push('Ảnh đại diện (Thumbnail)')
       const bodyText = (formData.content_vi || '').replace(/<[^>]*>/g, '').trim()
       if (bodyText.length < 100) errors.push('Nội dung bài viết (tối thiểu 100 ký tự)')
       const currentSlugCheck = formData.slug?.trim() || slugify(formData.title_vi)
@@ -495,13 +464,20 @@ export function PostEditorPage() {
 
     // Strip legacy or non-column 'featured' attribute
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { featured: _legacyFeatured, ...cleanFormData } = formData as unknown as { featured?: boolean; [key: string]: unknown }
+    const { featured: _legacyFeatured, ...cleanFormData } = formData as unknown as { featured?: boolean;[key: string]: unknown }
+
+    const cleanedTakeawaysVi = (formData.key_takeaways_vi || []).map((t) => t.trim()).filter(Boolean)
+    const cleanedTakeawaysEn = (formData.key_takeaways_en || []).map((t) => t.trim()).filter(Boolean)
 
     const payload: Partial<Post> = {
       ...(cleanFormData as Partial<Post>),
+      key_takeaways_vi: cleanedTakeawaysVi,
+      key_takeaways_en: cleanedTakeawaysEn,
+      read_time_vi: formData.read_time_vi?.trim() || calculateReadTime(formData.content_vi || '', 'vi'),
+      read_time_en: formData.read_time_en?.trim() || (formData.content_en ? calculateReadTime(formData.content_en, 'en') : undefined),
       is_featured: Boolean(formData.is_featured ?? (formData as unknown as { featured?: boolean }).featured ?? false),
       slug: currentSlug,
-      status: overrideStatus || formData.status || 'draft',
+      status: overrideStatus || formData.status || 'published',
       updated_at: new Date().toISOString(),
     }
 
@@ -586,7 +562,7 @@ export function PostEditorPage() {
 
         {isEdit && formData.slug && (
           <a
-            href={`/blog-detail.html?slug=${formData.slug}`}
+            href={`https://www.phuctoanit.id.vn/blog-detail.html?slug=${encodeURIComponent(formData.slug)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs text-[#4F46E5] hover:text-[#3730A3] font-medium"
@@ -661,43 +637,15 @@ export function PostEditorPage() {
           <div className="bg-white rounded-xl border border-[#EDEDED] p-4 shadow-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-[#6A6A6A] uppercase tracking-wider">Ngôn ngữ:</span>
-              <div className="flex items-center gap-1">
-                {/* VI tab */}
-                <button
-                  type="button"
-                  onClick={() => setLangTab('vi')}
-                  className={`relative px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
-                    langTab === 'vi'
-                      ? 'bg-[#FA520F] text-white shadow-sm'
-                      : 'bg-[#EDEDED]/80 text-[#6A6A6A] hover:text-[#1F1F1F]'
-                  }`}
-                >
-                  🇻🇳 Tiếng Việt (Chính)
-                </button>
-                {/* EN tab with filled indicator */}
-                <button
-                  type="button"
-                  onClick={() => setLangTab('en')}
-                  className={`relative px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
-                    langTab === 'en'
-                      ? 'bg-[#FA520F] text-white shadow-sm'
-                      : 'bg-[#EDEDED]/80 text-[#6A6A6A] hover:text-[#1F1F1F]'
-                  }`}
-                >
-                  🇬🇧 Tiếng Anh
-                  {formData.content_en?.trim() ? (
-                    <span
-                      className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white"
-                      title="Đã có nội dung tiếng Anh"
-                    />
-                  ) : (
-                    <span
-                      className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-gray-300 border-2 border-white"
-                      title="Chưa có nội dung tiếng Anh"
-                    />
-                  )}
-                </button>
-              </div>
+              <Tabs
+                tabs={[
+                  { id: 'vi', label: '🇻🇳 Tiếng Việt (Chính)' },
+                  { id: 'en', label: '🇬🇧 Tiếng Anh (Tùy chọn)' },
+                ]}
+                activeTab={langTab}
+                onChange={(id) => setLangTab(id as 'vi' | 'en')}
+                variant="pill"
+              />
             </div>
             <button
               type="button"
@@ -803,10 +751,7 @@ export function PostEditorPage() {
           </div>
 
           {/* Interactive Rich Content Editor */}
-          <div className={isFullscreen
-            ? "fixed inset-0 z-[9999] bg-white flex flex-col overflow-hidden shadow-2xl"
-            : "bg-white rounded-xl border border-[#EDEDED] overflow-hidden shadow-sm"
-          }>
+          <div className="bg-white rounded-xl border border-[#EDEDED] overflow-hidden shadow-sm">
             {/* Editor Top Bar & Snippet Toolbar */}
             <div className="p-3 border-b border-[#EDEDED] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-3">
 
@@ -850,146 +795,32 @@ export function PostEditorPage() {
                 </button>
               </div>
 
-              {/* Formatting Toolbar + Fullscreen toggle */}
-              <div className="flex items-center gap-1 flex-wrap">
-                <button
-                  type="button"
-                  title="Mở đầu ấn tượng (Lead Paragraph)"
-                  onClick={() => wrapSelection('<p class="lead">', '</p>', 'Đoạn văn mở đầu nổi bật')}
-                  className="px-2 py-1 rounded hover:bg-[#EAEAEA] text-[#4A4A4A] text-xs font-bold"
-                >
-                  Lead
-                </button>
-                <button
-                  type="button"
-                  title="Tiêu đề mục lớn H2 (Tự sinh vào Mục lục TOC)"
-                  onClick={() => wrapSelection('\n<h2>', '</h2>\n', 'Tiêu đề mục lớn')}
-                  className="px-2 py-1 rounded hover:bg-[#EAEAEA] text-[#4A4A4A] text-xs font-bold"
-                >
-                  H2
-                </button>
-                <button
-                  type="button"
-                  title="Tiêu đề phụ H3"
-                  onClick={() => wrapSelection('\n<h3>', '</h3>\n', 'Tiêu đề phụ')}
-                  className="px-2 py-1 rounded hover:bg-[#EAEAEA] text-[#4A4A4A] text-xs font-bold"
-                >
-                  H3
-                </button>
-                <div className="h-4 w-px bg-[#E0E0E0] mx-0.5" />
-                <button
-                  type="button"
-                  title="In đậm văn bản đã chọn"
-                  onClick={() => wrapSelection('<strong>', '</strong>', 'chữ in đậm')}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#4A4A4A]"
-                >
-                  <Bold className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  title="In nghiêng văn bản đã chọn"
-                  onClick={() => wrapSelection('<em>', '</em>', 'chữ in nghiêng')}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#4A4A4A]"
-                >
-                  <Italic className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  title="Chèn danh sách chấm tròn"
-                  onClick={() => wrapSelection('\n<ul>\n  <li>', '</li>\n  <li>Ý tiếp theo</li>\n</ul>\n', 'Ý thứ nhất')}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#4A4A4A]"
-                >
-                  <List className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  title="Chèn danh sách đánh số bước (Step List)"
-                  onClick={() => wrapSelection('\n<ol class="step-list">\n  <li><strong>Bước 1:</strong> ', '</li>\n  <li><strong>Bước 2:</strong> Thực hiện tiếp...</li>\n</ol>\n', 'Khởi tạo')}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#4A4A4A]"
-                >
-                  <ListOrdered className="w-3.5 h-3.5" />
-                </button>
-                <div className="h-4 w-px bg-[#E0E0E0] mx-0.5" />
-                <button
-                  type="button"
-                  title="Hộp ghi chú Lời khuyên (Tip)"
-                  onClick={() => wrapSelection('\n<div class="callout callout-tip">\n  <div class="callout-icon"><i class="fa-solid fa-lightbulb"></i></div>\n  <div class="callout-body"><strong>Lời khuyên:</strong> ', '</div>\n</div>\n', 'Nội dung tư vấn thực tế')}
-                  className="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold flex items-center gap-1 border border-emerald-200"
-                >
-                  <Lightbulb className="w-3 h-3 text-emerald-600" /> Tip
-                </button>
-                <button
-                  type="button"
-                  title="Hộp ghi chú Cảnh báo (Warning)"
-                  onClick={() => wrapSelection('\n<div class="callout callout-warning">\n  <div class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>\n  <div class="callout-body"><strong>Cảnh báo:</strong> ', '</div>\n</div>\n', 'Lưu ý kỹ thuật quan trọng')}
-                  className="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold flex items-center gap-1 border border-amber-200"
-                >
-                  <AlertCircle className="w-3 h-3 text-amber-600" /> Cảnh báo
-                </button>
-                <button
-                  type="button"
-                  title="Khối Code hoặc Cấu hình DNS"
-                  onClick={() => wrapSelection('\n<pre><code>', '</code></pre>\n', 'v=spf1 include:_spf.google.com ~all')}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#4A4A4A]"
-                >
-                  <FileCode className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  title="Bảng so sánh"
-                  onClick={() => wrapSelection('\n<div class="table-responsive">\n  <table class="comparison-table">\n    <thead>\n      <tr><th>Tiêu chí</th><th>Tự làm</th><th>Thuê ngoài</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Chi phí</td><td>Thấp</td><td>Tối ưu</td></tr>\n    </tbody>\n  </table>\n</div>\n', '', '')}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#4A4A4A]"
-                >
-                  <Table className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  title="Chèn ảnh minh họa vào nội dung bài viết"
-                  onClick={() => setImgModalOpen(true)}
-                  className="px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold flex items-center gap-1 border border-blue-200"
-                >
-                  <ImageIcon className="w-3.5 h-3.5 text-blue-600" /> Chèn ảnh
-                </button>
-                <div className="h-4 w-px bg-[#E0E0E0] mx-0.5" />
-                <button
-                  type="button"
-                  onClick={() => setIsFullscreen(f => !f)}
-                  className="p-1.5 rounded hover:bg-[#EAEAEA] text-[#6A6A6A] hover:text-[#1F1F1F]"
-                  title={isFullscreen ? 'Thu nhỏ (Esc)' : 'Mở rộng toàn màn hình'}
-                >
-                  {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-                </button>
+              <div className="text-xs text-[#6A6A6A]">
+                <span>{wordsTotal} từ · {activeContent.length} ký tự</span>
+                <span className="ml-2 font-medium text-[#4F46E5]">{calculateReadTime(activeContent, langTab)}</span>
               </div>
-
             </div>
 
             {/* Editor Workspace */}
             {editorMode === 'split' ? (
-              /* SPLIT VIEW: Left Editor & Right Live Preview */
+              /* SPLIT VIEW: Left WYSIWYG Editor & Right Live Preview */
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EDEDED] min-h-[550px]">
-                {/* Left: Input Textarea */}
-                <div className="p-3 flex flex-col">
-                  <textarea
-                    ref={textareaRef}
-                    rows={24}
+                <div className="flex flex-col">
+                  <RichTextEditor
+                    ref={richEditorRef}
                     value={activeContent}
-                    onChange={(e) => {
-                      const val = e.target.value
+                    onChange={(val) => {
                       const field = langTab === 'vi' ? 'content_vi' : 'content_en'
                       setFormData((prev) => ({
                         ...prev,
                         [field]: val,
-                        read_time_vi: langTab === 'vi' ? calculateReadTime(val) : prev.read_time_vi,
+                        read_time_vi: langTab === 'vi' ? calculateReadTime(val, 'vi') : prev.read_time_vi,
+                        read_time_en: langTab === 'en' ? calculateReadTime(val, 'en') : prev.read_time_en,
                       }))
                     }}
-                    placeholder="Nhập nội dung bài viết..."
-                    className="w-full flex-1 font-mono text-xs sm:text-sm leading-relaxed p-3.5 border border-[#EDEDED] rounded-xl outline-none focus:border-[#FA520F] transition-colors bg-[#FCFCFD] resize-y"
+                    onRequestInsertImage={() => setImgModalOpen(true)}
+                    onRequestInsertVideo={() => setVideoModalOpen(true)}
                   />
-                  {/* Live Stats */}
-                  <div className="mt-2 flex items-center justify-between text-xs text-[#6A6A6A] px-1">
-                    <span>{wordsTotal} từ · {activeContent.length} ký tự</span>
-                    <span className="font-medium text-[#4F46E5]">{calculateReadTime(activeContent)}</span>
-                  </div>
                 </div>
 
                 {/* Right: Live Preview Panel */}
@@ -998,37 +829,31 @@ export function PostEditorPage() {
                     XEM TRƯỚC THỰC TẾ (REALTIME PREVIEW):
                   </div>
                   <div
-                    className="bg-white p-5 rounded-xl border border-[#EDEDED] shadow-2xs space-y-4 text-sm text-[#334155] leading-relaxed"
+                    className="article-preview bg-white p-5 rounded-xl border border-[#EDEDED] shadow-2xs"
                     dangerouslySetInnerHTML={{
-                      __html: activeContent || '<p class="text-gray-400 italic">Nội dung xem trước sẽ hiển thị ở đây ngay khi bạn gõ...</p>',
+                      __html: activeContent || '<p class="text-gray-400 italic">Nội dung xem trước sẽ hiển thị ở đây ngay khi bạn gõ hoặc dán từ Word...</p>',
                     }}
                   />
                 </div>
               </div>
             ) : editorMode === 'write' ? (
-              /* WRITE ONLY VIEW */
-              <div className="p-4">
-                <textarea
-                  ref={textareaRef}
-                  rows={22}
-                  value={activeContent}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    const field = langTab === 'vi' ? 'content_vi' : 'content_en'
-                    setFormData((prev) => ({
-                      ...prev,
-                      [field]: val,
-                      read_time_vi: langTab === 'vi' ? calculateReadTime(val) : prev.read_time_vi,
-                    }))
-                  }}
-                  placeholder="<p class='lead'>Đoạn mở đầu ấn tượng...</p>&#10;&#10;<h2>1. Phân tích nguyên nhân kỹ thuật</h2>"
-                  className="w-full font-mono text-sm leading-relaxed p-4 border border-[#EDEDED] rounded-xl outline-none focus:border-[#FA520F] transition-colors bg-[#FCFCFD]"
-                />
-                <div className="mt-2 flex items-center justify-between text-xs text-[#6A6A6A] px-1">
-                  <span>{wordsTotal} từ · {activeContent.length} ký tự</span>
-                  <span className="font-medium text-[#4F46E5]">{calculateReadTime(activeContent)}</span>
-                </div>
-              </div>
+              /* WRITE ONLY VIEW (WYSIWYG giống Word) */
+              <RichTextEditor
+                ref={richEditorRef}
+                value={activeContent}
+                onChange={(val) => {
+                  const field = langTab === 'vi' ? 'content_vi' : 'content_en'
+                  setFormData((prev) => ({
+                    ...prev,
+                    [field]: val,
+                    read_time_vi: langTab === 'vi' ? calculateReadTime(val, 'vi') : prev.read_time_vi,
+                    read_time_en: langTab === 'en' ? calculateReadTime(val, 'en') : prev.read_time_en,
+                  }))
+                }}
+                onRequestInsertImage={() => setImgModalOpen(true)}
+                onRequestInsertVideo={() => setVideoModalOpen(true)}
+                minHeightClass="min-h-[520px]"
+              />
             ) : (
               /* FULL PREVIEW VIEW */
               <div className="p-6 bg-[#FAFAFA] min-h-[450px]">
@@ -1037,7 +862,7 @@ export function PostEditorPage() {
                     {(langTab === 'vi' ? formData.title_vi : formData.title_en) || 'Tiêu đề xem trước'}
                   </h1>
                   <div
-                    className="text-base leading-relaxed text-[#334155] space-y-4"
+                    className="article-preview"
                     dangerouslySetInnerHTML={{
                       __html: activeContent || '<p class="text-gray-400 italic">Chưa có nội dung soạn thảo...</p>',
                     }}
@@ -1063,7 +888,7 @@ export function PostEditorPage() {
             <div>
               <label className="text-xs font-semibold text-[#4A4A4A] block mb-1">Trạng thái bài viết</label>
               <select
-                value={formData.status || 'draft'}
+                value={formData.status || 'published'}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
                 className="w-full text-sm border border-[#EDEDED] rounded-lg px-3 py-2 outline-none focus:border-[#FA520F] bg-white font-medium"
               >
@@ -1127,8 +952,8 @@ export function PostEditorPage() {
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <p className="text-[11px] text-[#8A8A8A] mt-1 font-mono">
-                /blog/{formData.slug || 'slug-bai-viet'}
+              <p className="text-[11px] text-[#8A8A8A] mt-1 font-mono break-all">
+                /blog-detail.html?slug={formData.slug || 'slug-bai-viet'}
               </p>
             </div>
 
@@ -1148,10 +973,10 @@ export function PostEditorPage() {
               <label className="text-xs font-semibold text-[#4A4A4A] block mb-1">Thời gian đọc ước tính</label>
               <input
                 type="text"
-                value={formData.read_time_vi || (formData.content_vi ? calculateReadTime(formData.content_vi) : '')}
+                value={formData.read_time_vi || '5 phút đọc'}
                 onChange={(e) => setFormData({ ...formData, read_time_vi: e.target.value })}
                 className="w-full text-xs border border-[#EDEDED] rounded-lg px-3 py-2 outline-none focus:border-[#FA520F]"
-                placeholder="Tự động tính theo số từ..."
+                placeholder="VD: 6 phút đọc"
               />
             </div>
           </div>
@@ -1212,30 +1037,16 @@ export function PostEditorPage() {
             </h3>
 
             {/* Preview */}
-            <div className="w-full aspect-video rounded-lg overflow-hidden bg-[#F4F4F5] border-2 border-dashed border-[#DADADA] relative group">
+            <div className="w-full aspect-video rounded-lg overflow-hidden bg-[#EDEDED] border border-[#E0E0E0] relative group">
               {formData.thumbnail ? (
-                <>
-                  <img
-                    src={formData.thumbnail}
-                    alt={formData.thumbnail_alt || formData.title_vi || 'Thumbnail'}
-                    className="w-full h-full object-cover"
-                    onError={(e) => { e.currentTarget.style.display = 'none' }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setFormData(prev => ({ ...prev, thumbnail: '' }))}
-                    className="absolute top-2 right-2 bg-black/60 hover:bg-black/80 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                    title="Xóa ảnh bìa"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded font-mono">16:9</span>
-                </>
+                <img
+                  src={formData.thumbnail}
+                  alt={formData.thumbnail_alt || formData.title_vi || 'Thumbnail'}
+                  className="w-full h-full object-cover"
+                />
               ) : (
-                <div className="flex flex-col items-center justify-center h-full gap-2 text-[#A8A8A8]">
-                  <ImageIcon className="w-8 h-8" />
-                  <span className="text-xs font-medium">Chưa có ảnh bìa (16:9)</span>
-                  <span className="text-[11px]">Tải lên Cloudinary hoặc dán URL bên dưới</span>
+                <div className="w-full h-full flex flex-col items-center justify-center text-xs text-[#A8A8A8]">
+                  <span>Chưa có ảnh bìa</span>
                 </div>
               )}
             </div>
@@ -1363,6 +1174,34 @@ export function PostEditorPage() {
           <div className="flex justify-end gap-2 pt-3 border-t border-[#EDEDED]">
             <Button variant="secondary" onClick={() => setImgModalOpen(false)}>Hủy</Button>
             <Button variant="primary" onClick={handleInsertContentImage}>Chèn vào bài viết</Button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* ── Modal: Chèn Video (YouTube / MP4) ───────────────────────────── */}
+      <Modal
+        open={videoModalOpen}
+        onClose={() => setVideoModalOpen(false)}
+        title="Chèn Video vào bài viết"
+        description="Dán link YouTube hoặc URL file video MP4 để nhúng trực tiếp vào nội dung"
+        size="md"
+      >
+        <div className="space-y-4">
+          <div>
+            <label className="text-xs font-semibold text-[#4A4A4A] block mb-1">
+              Đường dẫn Video (YouTube hoặc .mp4) <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="url"
+              value={videoUrlInput}
+              onChange={(e) => setVideoUrlInput(e.target.value)}
+              placeholder="https://www.youtube.com/watch?v=... hoặc https://.../video.mp4"
+              className="w-full text-sm px-3 py-2 border border-[#EDEDED] rounded-lg outline-none focus:border-[#FA520F]"
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#EDEDED]">
+            <Button variant="secondary" onClick={() => setVideoModalOpen(false)}>Hủy</Button>
+            <Button variant="primary" onClick={handleInsertVideo}>Chèn Video</Button>
           </div>
         </div>
       </Modal>

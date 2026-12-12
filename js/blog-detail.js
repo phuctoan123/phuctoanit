@@ -107,22 +107,41 @@
     // 5. Cover Image
     var coverImg = document.getElementById('articleCoverImg');
     if (coverImg) {
-      coverImg.src = post.thumbnail;
+      coverImg.src = post.thumbnail || 'https://www.phuctoanit.id.vn/assets/images/social-media-thumbnail.jpg';
       coverImg.alt = title;
     }
 
     // 6. Key Takeaways Box
+    var cleanTakeaways = (Array.isArray(takeaways) ? takeaways : [])
+      .map(function (point) { return typeof point === 'string' ? point.trim() : ''; })
+      .filter(Boolean);
     var takeawaysList = document.getElementById('articleTakeawaysList');
+    var takeawaysBox = takeawaysList ? takeawaysList.closest('.key-takeaways-box') : null;
     if (takeawaysList) {
-      takeawaysList.innerHTML = takeaways.map(function (point) {
-        return '<li>' + point + '</li>';
-      }).join('\n');
+      if (cleanTakeaways.length === 0) {
+        if (takeawaysBox) takeawaysBox.style.display = 'none';
+      } else {
+        if (takeawaysBox) takeawaysBox.style.display = '';
+        takeawaysList.innerHTML = cleanTakeaways.map(function (point) {
+          return '<li>' + point + '</li>';
+        }).join('\n');
+      }
     }
 
     // 7. Rich Article Body
     var bodyEl = document.getElementById('articleBody');
     if (bodyEl) {
       bodyEl.innerHTML = content;
+      // Tự động bọc mọi <table> dán từ Word vào .table-responsive để không vỡ khung mobile
+      var tables = bodyEl.querySelectorAll('table');
+      tables.forEach(function (tbl) {
+        if (!tbl.closest('.table-responsive')) {
+          var wrapper = document.createElement('div');
+          wrapper.className = 'table-responsive';
+          tbl.parentNode.insertBefore(wrapper, tbl);
+          wrapper.appendChild(tbl);
+        }
+      });
       generateTableOfContents(bodyEl);
     }
 
