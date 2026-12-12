@@ -1,23 +1,97 @@
 .promo {
   background-color: #DEF0FF;
+
   .content {
     h2 {
       font-size: 36px;
       font-weight: 300;
       color: #222;
       text-shadow: 0 1px 2px #222;
+
       @media screen and (min-width: 768px) {
         font-size: 70px;
       }
+
       span.orange {
         font-weight: 700;
       }
     }
+
     p {
       font-size: 22px;
+
       @media screen and (min-width: 768px) {
         font-size: 36px;
       }
     }
+    .marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      padding: 8px 0;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 6%,
+        #000 94%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 6%,
+        #000 94%,
+        transparent 100%
+      );
+      &:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: promo-marquee-scroll 26s linear infinite;
+      @media (max-width: 767px) {
+        animation-duration: 20s;
+      }
+    }
+    .marquee-item {
+      flex-shrink: 0;
+      white-space: nowrap;
+      margin: 0;
+      padding-right: 4rem;
+      font-size: clamp(20px, 2.4vw, 34px);
+      font-weight: 400;
+      color: #1e293b;
+      @media (max-width: 767px) {
+        padding-right: 2.5rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-wrapper {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .marquee-track {
+        width: 100%;
+        animation: none;
+      }
+      .marquee-item {
+        white-space: normal;
+        padding-right: 0;
+        &[aria-hidden="true"] {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@keyframes promo-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }

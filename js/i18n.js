@@ -333,7 +333,7 @@
         email_label: 'Email:',
         phone_label: 'Phone / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
-        address: '58/36B Phan Van Tri, Ward 12, Binh Thanh, Ho Chi Minh City',
+        address: '58 Phan Van Tri, Binh Thanh, Ho Chi Minh City',
         phone_note: '(Priority fast support when calling directly by phone)',
         address_note: '(Nationwide support, priority in HCMC area)',
         /* ── Contact Form ── */
@@ -439,7 +439,7 @@
       },
       promo: {
         heading: 'Đại diện công ty uy tín có <span class="bold">15+ năm kinh nghiệm</span> giải pháp công nghệ<span class="black">.</span>',
-        sub: 'Thiết kế Website, Hosting, Domain, Mail Server & Phần mềm quản lý cho hộ kinh doanh, doanh nghiệp.'
+        sub: 'Thiết kế Website | Hosting | Tên miền | Email Server & Phần mềm quản lý cho hộ kinh doanh, doanh nghiệp.'
       },
       about: {
         heading: 'Giới thiệu',
@@ -722,7 +722,7 @@
         email_label: 'Email:',
         phone_label: 'Điện thoại / Zalo / WhatsApp:',
         linkedin_label: 'LinkedIn:',
-        address: '58/36B Đường Phan Văn Trị, Bình Thạnh, TP. Hồ Chí Minh',
+        address: '58 Phan Văn Trị, Bình Thạnh, TP. Hồ Chí Minh',
         phone_note: '(Ưu tiên hỗ trợ nhanh khi gọi trực tiếp qua điện thoại)',
         address_note: '(Hỗ trợ Toàn Quốc, ưu tiên hơn với khu vực TP.HCM)',
         /* ── Biểu mẫu liên hệ ── */
