@@ -1,0 +1,49 @@
+# Phúc Toàn IT – Nguyễn Phúc Toàn (Sales Engineer & IT Solutions Consultant)
+
+> Website chính thức của **Phúc Toàn IT** (`https://www.phuctoanit.id.vn`), sáng lập bởi **Nguyễn Phúc Toàn** – Chuyên viên tư vấn giải pháp công nghệ B2B (Sales Engineer) với hơn 15 năm kinh nghiệm đồng hành cùng doanh nghiệp SME và hộ kinh doanh tại TP. Hồ Chí Minh và toàn quốc.
+
+## Thông tin định danh & Liên hệ (NAP)
+- **Thương hiệu:** Phúc Toàn IT
+- **Người sáng lập:** Nguyễn Phúc Toàn (Sales Engineer & Solution Consultant)
+- **Website:** https://www.phuctoanit.id.vn
+- **Email:** phuctoan4906@gmail.com
+- **Điện thoại / Zalo / WhatsApp:** +84 913 365 842
+- **Địa chỉ:** 58 Đ. Phan Văn Trị, Phường 12, Quận Bình Thạnh, TP. Hồ Chí Minh, Việt Nam
+- **Phạm vi hỗ trợ:** Tư vấn trực tiếp trong 24h tại TP.HCM; tư vấn & demo trực tuyến 1-1 toàn quốc và quốc tế.
+
+## Dịch vụ cung cấp
+1. **Thiết kế Website:** Giao diện UX/UI hiện đại, tối ưu SEO, tốc độ tải nhanh, chuẩn di động, tích hợp API mượt mà.
+2. **Hosting:** Cloud/Web Hosting tốc độ cao NVMe, cam kết Uptime 99.9%, miễn phí SSL, tường lửa và sao lưu hằng ngày.
+3. **Tên miền (Domain):** Đăng ký đầy đủ tên miền `.VN` & quốc tế, kích hoạt nhanh, quản trị DNS linh hoạt và bảo vệ thương hiệu.
+4. **Email Server doanh nghiệp:** Hạ tầng mail tên miền riêng, IP sạch, cấu hình chuẩn SPF / DKIM / DMARC / PTR giúp email vào Inbox ổn định.
+5. **Dịch vụ phát triển phần mềm (Software Outsourcing):** Phát triển phần mềm may đo theo nghiệp vụ doanh nghiệp, bảo trì dài hạn & SLA 24/7.
+6. **Phần mềm ứng dụng đa ngành:**
+   - Quản lý bán hàng & chuỗi cửa hàng (POS / Retail / F&B)
+   - Quản lý lưu trú & đặt chỗ (PMS / Booking)
+   - Quản lý phòng khám, trung tâm đào tạo, spa/salon & dịch vụ chuyên ngành
+   - Quản lý vận tải & giao nhận (WMS / TMS)
+   - Công cụ giao tiếp & hỗ trợ tương tác (ChatBox, Chat nhóm nội bộ)
+
+## Kỹ năng & Chuyên môn cốt lõi
+- **Kỹ thuật & Tích hợp:** REST API, Cloud Hosting, SQL
+- **Sản phẩm & Giải pháp:** Kiến trúc hệ thống, POC / Demo, RFP / Proposal
+- **Thuyết trình & Tư vấn:** Tư vấn B2B, Demo kỹ thuật, C-Level Pitch
+
+## Các trang trọng yếu
+- **Trang chủ (Giới thiệu, Dịch vụ, Dự án & Liên hệ):** https://www.phuctoanit.id.vn/
+- **Blog & Chia sẻ kiến thức công nghệ B2B:** https://www.phuctoanit.id.vn/blog.html
+- **Sitemap XML:** https://www.phuctoanit.id.vn/sitemap.xml
+- **Bài viết tiêu biểu:**
+  - Quy trình dựng POC 7 ngày kiểm chứng giải pháp công nghệ: https://www.phuctoanit.id.vn/blog-detail.html?slug=quy-trinh-dung-poc-7-ngay-kiem-chung-giai-phap-cong-nghe
+  - Tại sao Email doanh nghiệp hay rơi vào Spam & cách cấu hình SPF/DKIM/DMARC: https://www.phuctoanit.id.vn/blog-detail.html?slug=tai-sao-email-doanh-nghiep-hay-vao-spam-cau-hinh-spf-dkim-dmarc
+  - Bài toán chi phí F&B – Website đặt món riêng hay app giao hàng: https://www.phuctoanit.id.vn/blog-detail.html?slug=bai-toan-chi-phi-fnb-website-dat-mon-rieng-hay-app-giao-hang
+
+## Dự án & Case Studies tiêu biểu
+1. **Nhíp Bạc – Website Dịch Vụ Thư Giãn & Đặt Hẹn Tự Động:** Website giới thiệu dịch vụ tại Phú Mỹ Hưng, tối ưu SEO Local và đặt lịch qua Zalo/Hotline.
+2. **Ánh Sáng Sau Màn Hình – Web App Tương Tác Kể Chuyện Sinh Tồn:** Visual Novel tương tác chạy mượt 60fps trên Vercel Edge CDN (`https://hautanthe.vercel.app/`).
+3. **Hệ Thống Quản Lý Bán Lẻ & Đồng Bộ Tồn Kho Đa Chi Nhánh (Bán lẻ):** POS tập trung cho 15 cửa hàng, đồng bộ tồn kho real-time, giảm 90% lệch tồn.
+4. **Website Đặt Món Trực Tuyến & Hạ Tầng Mail Server Doanh Nghiệp (F&B):** Đặt món trực tiếp, menu QR tại bàn, Mail Server chuẩn SPF/DKIM tiết kiệm 18% hoa hồng sàn.
+5. **Nền Tảng Quản Lý Học Viên, Lịch Học & Cổng Thông Tin Đào Tạo (Giáo dục):** Xếp lịch chống trùng phòng, điểm danh & nhắc học phí qua Zalo/Email, giảm 70% thời gian hành chính.
+6. **Hệ Thống Quản Lý Kho Bãi (WMS) & Điều Phối Giao Nhận (Logistics):** Sơ đồ kho 2D/3D, quét mã barcode và GPS tracking đội xe.
+7. **Cổng Dự Án Chuẩn SEO, Sa Bàn 360° & CRM Quản Lý Giỏ Hàng (Bất động sản):** Khóa căn thời gian thực, phân bổ lead tự động trong 60 giây.
+8. **Giải Pháp ERP Quản Trị Sản Xuất, Định Mức Vật Tư & Giám Sát Chuyền (Sản xuất):** BOM đa cấp, Kiosk barcode tại xưởng, giảm 15% hao hụt vật tư.
