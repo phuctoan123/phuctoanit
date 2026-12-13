@@ -103,11 +103,13 @@ export function sanitizeWordPastedHtml(rawHtml: string): string {
     }
   })
 
-  // 7. Loại bỏ đoạn <p> rỗng chỉ chứa khoảng trắng / &nbsp;
+  // 7. Loại bỏ thẻ <hr> thừa và đoạn <p> rỗng hoặc chỉ chứa ký tự gạch ngang/phân cách thừa (-, –, —, _, *)
+  body.querySelectorAll('hr').forEach((hr) => hr.remove())
   body.querySelectorAll('p').forEach((p) => {
     const text = (p.textContent || '').replace(/\u00a0/g, '').trim()
     const hasMedia = p.querySelector('img, br, iframe, video')
-    if (!text && !hasMedia) {
+    const isStraySeparator = /^[-–—_*•·\s]+$/.test(text)
+    if ((!text || isStraySeparator) && !hasMedia) {
       p.remove()
     }
   })

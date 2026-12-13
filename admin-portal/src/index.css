@@ -57,8 +57,6 @@ html, body {
   font-weight: 800;
   color: #0F172A;
   margin: 28px 0 12px;
-  padding-top: 10px;
-  border-top: 1px dashed #E2E8F0;
 }
 .article-preview h3 { font-size: 17px; font-weight: 700; color: #1E293B; margin: 20px 0 10px; }
 .article-preview ul { list-style: disc; padding-left: 22px; margin: 0 0 18px; }

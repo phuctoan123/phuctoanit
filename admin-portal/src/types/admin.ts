@@ -100,7 +100,7 @@ export interface Post {
   title_en?: string | null
   excerpt_vi: string
   excerpt_en?: string | null
-  category: 'tu-van-giai-phap' | 'ha-tang-bao-mat' | 'case-study' | 'chuyen-doi-so'
+  category: string
   thumbnail: string
   thumbnail_alt?: string | null
   read_time_vi?: string | null

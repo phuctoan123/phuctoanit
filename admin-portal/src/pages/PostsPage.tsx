@@ -70,6 +70,17 @@ export function PostsPage() {
     fetchPosts()
   }, [fetchPosts])
 
+  const customCategories = useMemo(() => {
+    const presetKeys = new Set(Object.keys(CATEGORY_MAP))
+    const extras = new Set<string>()
+    posts.forEach((p) => {
+      if (p.category && !presetKeys.has(p.category)) {
+        extras.add(p.category)
+      }
+    })
+    return Array.from(extras)
+  }, [posts])
+
   // Filtered list
   const filtered = useMemo(() => {
     return posts.filter((post) => {
@@ -225,6 +236,9 @@ export function PostsPage() {
               <option value="ha-tang-bao-mat">Hạ tầng &amp; Bảo mật</option>
               <option value="case-study">Case Study</option>
               <option value="chuyen-doi-so">Chuyển đổi số</option>
+              {customCategories.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
             </select>
           </div>
 

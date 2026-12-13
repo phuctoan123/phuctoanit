@@ -222,6 +222,7 @@ export function PostEditorPage() {
 
   // Local draft recovery state
   const [hasDraft, setHasDraft] = useState(false)
+  const [isOtherCategory, setIsOtherCategory] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const contentFileInputRef = useRef<HTMLInputElement>(null)
@@ -438,6 +439,10 @@ export function PostEditorPage() {
       showToast('Vui lòng nhập Tiêu đề bài viết tiếng Việt (H1)', 'error')
       return
     }
+    if (!formData.category?.trim()) {
+      showToast('Vui lòng chọn hoặc nhập Chuyên mục trụ cột', 'error')
+      return
+    }
 
     // ── Validation trước khi Publish ──
     if (overrideStatus === 'published') {
@@ -471,6 +476,7 @@ export function PostEditorPage() {
 
     const payload: Partial<Post> = {
       ...(cleanFormData as Partial<Post>),
+      category: formData.category.trim(),
       key_takeaways_vi: cleanedTakeawaysVi,
       key_takeaways_en: cleanedTakeawaysEn,
       read_time_vi: formData.read_time_vi?.trim() || calculateReadTime(formData.content_vi || '', 'vi'),
@@ -992,15 +998,45 @@ export function PostEditorPage() {
               <label className="text-xs font-semibold text-[#4A4A4A] block mb-1">
                 Chuyên mục trụ cột <span className="text-red-500">*</span>
               </label>
-              <select
-                value={formData.category || 'tu-van-giai-phap'}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value as any })}
-                className="w-full text-sm border border-[#EDEDED] rounded-lg px-3 py-2 outline-none focus:border-[#FA520F] bg-white"
-              >
-                {CATEGORY_OPTIONS.map((c) => (
-                  <option key={c.value} value={c.value}>{c.label}</option>
-                ))}
-              </select>
+              {(() => {
+                const isPreset = CATEGORY_OPTIONS.some((c) => c.value === formData.category)
+                const showCustomInput = isOtherCategory || (!isPreset && Boolean(formData.category))
+                return (
+                  <>
+                    <select
+                      value={showCustomInput ? 'other' : (formData.category || 'tu-van-giai-phap')}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        if (val === 'other') {
+                          setIsOtherCategory(true)
+                          setFormData((prev) => ({
+                            ...prev,
+                            category: CATEGORY_OPTIONS.some((c) => c.value === prev.category) ? '' : (prev.category || ''),
+                          }))
+                        } else {
+                          setIsOtherCategory(false)
+                          setFormData((prev) => ({ ...prev, category: val }))
+                        }
+                      }}
+                      className="w-full text-sm border border-[#EDEDED] rounded-lg px-3 py-2 outline-none focus:border-[#FA520F] bg-white"
+                    >
+                      {CATEGORY_OPTIONS.map((c) => (
+                        <option key={c.value} value={c.value}>{c.label}</option>
+                      ))}
+                      <option value="other">Khác (Tự nhập)</option>
+                    </select>
+                    {showCustomInput && (
+                      <input
+                        type="text"
+                        value={formData.category || ''}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, category: e.target.value }))}
+                        placeholder="Nhập tên chuyên mục tùy chỉnh..."
+                        className="mt-2 w-full text-sm border border-[#EDEDED] rounded-lg px-3 py-2 outline-none focus:border-[#FA520F] bg-white placeholder:text-[#A8A8A8]"
+                      />
+                    )}
+                  </>
+                )
+              })()}
             </div>
 
             {/* Related Service (Contextual CTA) */}

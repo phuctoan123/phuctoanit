@@ -270,6 +270,13 @@
     var bodyEl = document.getElementById('articleBody');
     if (bodyEl) {
       bodyEl.innerHTML = content;
+      // Dọn các đoạn <p> chỉ chứa dấu gạch ngang/phân cách thừa nếu có trong dữ liệu cũ (không ảnh hưởng ul/li)
+      bodyEl.querySelectorAll('p').forEach(function (p) {
+        var txt = (p.textContent || '').replace(/\u00a0/g, '').trim();
+        if (txt && /^[-–—_]{1,}$/.test(txt) && !p.querySelector('img, iframe, video')) {
+          p.remove();
+        }
+      });
       // Tự động bọc mọi <table> dán từ Word vào .table-responsive để không vỡ khung mobile
       var tables = bodyEl.querySelectorAll('table');
       tables.forEach(function (tbl) {
