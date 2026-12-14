@@ -122,12 +122,12 @@ if (hamburger && mobileNavs) {
 
   // ── Audio notification for successful submission ──
   var audioEl = document.getElementById('formSuccessAudio');
-  var successAudio = audioEl || (typeof Audio !== 'undefined' ? new Audio('assets/sounds/sucess_sound.m4a') : null);
+  var successAudio = audioEl || (typeof Audio !== 'undefined' ? new Audio('assets/sounds/success_notification.m4a') : null);
 
   function playSuccessSound() {
     try {
       if (!successAudio) {
-        successAudio = new Audio('assets/sounds/sucess_sound.m4a');
+        successAudio = new Audio('assets/sounds/success_notification.m4a');
       }
       successAudio.currentTime = 0;
       var playPromise = successAudio.play();
