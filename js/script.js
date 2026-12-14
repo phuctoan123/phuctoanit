@@ -84,6 +84,22 @@ if (hamburger && mobileNavs) {
   if (!form || !successBox || !submitBtn) return;
 
   var currentStep = 1;
+  var trackedFormSteps = {};
+
+  function trackFormStep(stepNum, stepName) {
+    if (trackedFormSteps[stepNum]) return;
+    trackedFormSteps[stepNum] = true;
+    if (typeof window.trackGaEvent === 'function') {
+      window.trackGaEvent('form_step_' + stepNum, {
+        step_number: stepNum,
+        step_name: stepName
+      });
+    }
+  }
+
+  form.addEventListener('click', function () {
+    trackFormStep(1, 'select_services');
+  }, { once: true });
   var totalSteps = 3;
 
   var progressBar = document.getElementById('wizardProgressBar');
@@ -227,6 +243,9 @@ if (hamburger && mobileNavs) {
   // ── 4. Multi-Step Wizard Navigation
   function goToStep(step) {
     currentStep = step;
+
+    if (step === 2) trackFormStep(2, 'contact_details');
+    else if (step === 3) trackFormStep(3, 'project_requirements');
 
     // Progress bar width
     if (progressBar) {
