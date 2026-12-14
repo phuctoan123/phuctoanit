@@ -430,6 +430,14 @@ if (hamburger && mobileNavs) {
         // Play celebration / success sound
         playSuccessSound();
 
+        if (typeof window.trackGaEvent === 'function') {
+          window.trackGaEvent('generate_lead', {
+            currency: 'VND',
+            value: 1,
+            services: Array.isArray(payload.services) ? payload.services.join(', ') : ''
+          });
+        }
+
         var lang = document.documentElement.lang || 'vi';
         var msg = (lang === 'vi')
           ? 'Cảm ơn bạn đã kết nối! Kỹ sư Phúc Toàn sẽ phản hồi trong 30 phút làm việc.'
@@ -451,6 +459,13 @@ if (hamburger && mobileNavs) {
               successBox.hidden = false;
               successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
               playSuccessSound();
+              if (typeof window.trackGaEvent === 'function') {
+                window.trackGaEvent('generate_lead', {
+                  currency: 'VND',
+                  value: 1,
+                  services: Array.isArray(payload.services) ? payload.services.join(', ') : ''
+                });
+              }
               var lang = document.documentElement.lang || 'vi';
               showToast((lang === 'vi')
                 ? 'Cảm ơn bạn đã kết nối! Kỹ sư Phúc Toàn sẽ phản hồi trong 30 phút làm việc.'
@@ -1184,7 +1199,7 @@ if (document.readyState === 'loading') {
     try {
       document.execCommand('copy');
       onSuccess();
-    } catch (e) {}
+    } catch (e) { }
     document.body.removeChild(textarea);
   }
 

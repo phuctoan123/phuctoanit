@@ -1321,7 +1321,8 @@
   // ═══════════════════════════════════════════════════════════════════════════
   // APPLY TRANSLATIONS (CẬP NHẬT GIAO DIỆN KHI CHUYỂN NGÔN NGỮ)
   // ═══════════════════════════════════════════════════════════════════════════
-  function applyTranslations(lang) {
+  function applyTranslations(lang, options) {
+    options = options || {};
     var dict = translations[lang];
     if (!dict) {
       console.warn('i18n: unknown language "' + lang + '"');
@@ -1406,10 +1407,15 @@
       opt.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     }
 
-    // 8. Persist to localStorage
-    try {
-      localStorage.setItem('preferred-lang', lang);
-    } catch (e) { }
+    // 8. Persist to localStorage (only when manually chosen or explicitly persisting)
+    if (options.persist !== false) {
+      try {
+        localStorage.setItem('preferred-lang', lang);
+        if (options.manual) {
+          localStorage.setItem('preferred-lang-manual', '1');
+        }
+      } catch (e) { }
+    }
 
     // 9. Update dynamic typewriter if active
     if (window.updateTypedText && typeof window.updateTypedText === 'function') {
@@ -1472,7 +1478,7 @@
 
     var initial = (saved && supported.indexOf(saved) !== -1) ? saved : 'vi';
 
-    applyTranslations(initial);
+    applyTranslations(initial, { persist: Boolean(saved) });
 
     // 1. Toggle dropdown on trigger click
     document.addEventListener('click', function (e) {
@@ -1491,7 +1497,7 @@
         e.preventDefault();
         var targetLang = opt.getAttribute('data-lang');
         if (targetLang && translations[targetLang]) {
-          applyTranslations(targetLang);
+          applyTranslations(targetLang, { manual: true, persist: true });
         }
         closeAllDropdowns();
         return;
