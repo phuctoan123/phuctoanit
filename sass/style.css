@@ -8134,3 +8134,45 @@ html[lang="vi"] body {
   color: #3730A3;
   gap: 9px;
 }
+
+
+/* ==========================================================================
+   Lighthouse CLS, Accessibility & Touch Target Enhancements
+   ========================================================================== */
+.promo .content .marquee-wrapper {
+  min-height: 46px;
+}
+
+.floating-dock-wrapper {
+  contain: layout style;
+}
+
+.swiper-pagination-bullet {
+  position: relative;
+}
+
+.swiper-pagination-bullet::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+}
+
+.site-footer .copyright-notice,
+.site-footer .copyright-notice p,
+.site-footer .copyright-notice time {
+  color: #e2e8f0;
+}
+
+.site-footer .copyright-notice a {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer .copyright-notice a:hover {
+  color: #ffffff;
+}

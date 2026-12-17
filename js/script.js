@@ -1082,7 +1082,9 @@ if (document.readyState === 'loading') {
       });
 
       var readMoreMap = { 'vi': 'Đọc tiếp', 'ko': '더 보기', 'ja': '続きを読む', 'zh': '阅读更多', 'en': 'Read more' };
-      var readMoreText = readMoreMap[currentLang] || 'Read more';
+      var readMoreBase = readMoreMap[currentLang] || 'Read more';
+      var shortTitle = title.length > 42 ? title.slice(0, 42).trim() + '...' : title;
+      var readMoreText = readMoreBase + ': ' + shortTitle;
 
       return [
         '<article class="blog-card" data-aos="fade-up" data-aos-duration="700">',

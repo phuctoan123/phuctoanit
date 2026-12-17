@@ -260,8 +260,9 @@
     </div>
   </nav><!-- .site-header -->
 
+  <main id="main-content">
   <section class="banner" id="banner">
-    <video class="banner-video" autoplay loop muted playsinline preload="auto">
+    <video class="banner-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
       <source src="assets/videos/chip.mp4" type="video/mp4">
     </video>
     <div class="banner--content" data-aos="fade-in" data-aos-duration="2000">
@@ -325,13 +326,13 @@
             align with their budget and growth roadmap.
           </p> -->
 
-          <h4 data-i18n="about.h4">Phương châm làm việc:</h4>
+          <h3 data-i18n="about.h4">Phương châm làm việc:</h3>
           <p data-i18n="about.p3">"Lắng nghe bài toán của khách hàng, đề xuất giải pháp thực tế – không bán những gì
             khách không cần, chỉ tư vấn những gì thực sự tạo ra giá trị cho doanh nghiệp."</p>
         </div>
         <div class="about-container-right" data-aos="fade-up-left" data-aos-duration="1500">
           <!-- TODO: Thay headshot.jpg bằng ảnh chân dung thật của bạn -->
-          <img src="assets/images/headshot.jpg" alt="Nguyễn Phúc Toàn - Founder Phúc Toàn IT" loading="lazy">
+          <img src="assets/images/headshot.jpg" alt="Nguyễn Phúc Toàn - Founder Phúc Toàn IT" width="704" height="1008" loading="lazy">
         </div>
       </div>
     </div>
@@ -659,7 +660,8 @@
                     <span data-i18n="portfolio.item7_badge">DỊCH VỤ • Web Đặt Lịch &amp; Nhận Diện</span>
                   </span>
                   <a href="https://nhipbac.com/" target="_blank" rel="noopener noreferrer"
-                    class="project-status-tag project-status-tag--live" title="Mở trang web nhipbac.com">
+                    class="project-status-tag project-status-tag--live" title="Mở trang web nhipbac.com"
+                    aria-label="Xem bản demo trực tiếp website Nhíp Bạc tại nhipbac.com">
                     <span class="live-dot"></span> LIVE DEMO ↗
                   </a>
                 </div>
@@ -688,7 +690,8 @@
                     <span data-i18n="portfolio.item8_badge">WEB APP • Game Visual Novel Tương Tác</span>
                   </span>
                   <a href="https://hautanthe.vercel.app/" target="_blank" rel="noopener noreferrer"
-                    class="project-status-tag project-status-tag--live" title="Mở web app hautanthe.vercel.app">
+                    class="project-status-tag project-status-tag--live" title="Mở web app hautanthe.vercel.app"
+                    aria-label="Xem bản demo trực tiếp web app Ánh Sáng Sau Màn Hình tại hautanthe.vercel.app">
                     <span class="live-dot"></span> LIVE DEMO ↗
                   </a>
                 </div>
@@ -1418,7 +1421,7 @@
           </form>
 
           <!-- Audio notification for successful form submission -->
-          <audio id="formSuccessAudio" preload="auto">
+          <audio id="formSuccessAudio" preload="none">
             <source src="assets/sounds/success_notification.m4a" type="audio/mp4">
           </audio>
         </div><!-- .contact-form-wrap -->
@@ -1426,6 +1429,7 @@
       </div><!-- .contact-layout -->
     </div>
   </section>
+  </main>
 
   <!-- Floating Social Dock -->
   <div class="floating-dock-wrapper" id="floatingDock">
@@ -1524,7 +1528,7 @@
       <div class="footer-left">
         <!-- TODO: Thay logo-footer.png bằng logo/ảnh thật của bạn -->
         <img src="assets/images/logo-footer.png" alt="Logo Phúc Toàn IT - Giải pháp công nghệ &amp; Thiết kế Website"
-          class="footer-logo" width="240" loading="lazy">
+          class="footer-logo" width="240" height="70" loading="lazy">
         <p data-i18n="footer.desc">Phúc Toàn IT (Nguyễn Phúc Toàn) – Tư vấn giải pháp công nghệ &amp; phần mềm cho doanh
           nghiệp SME tại Bình Thạnh, TP. Hồ Chí Minh và toàn quốc: Thiết kế Website chuẩn chuyển đổi, Cloud Hosting,
           Email Server doanh nghiệp và Phần mềm quản lý.</p>
