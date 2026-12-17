@@ -1,11 +1,11 @@
 # Phúc Toàn IT – Nguyễn Phúc Toàn (Sales Engineer & IT Solutions Consultant)
 
-> Website chính thức của **Phúc Toàn IT** (`https://www.phuctoanit.id.vn`), sáng lập bởi **Nguyễn Phúc Toàn** – Chuyên viên tư vấn giải pháp công nghệ B2B (Sales Engineer) với hơn 15 năm kinh nghiệm đồng hành cùng doanh nghiệp SME và hộ kinh doanh tại TP. Hồ Chí Minh và toàn quốc.
+> Website chính thức của **Phúc Toàn IT** ([https://www.phuctoanit.id.vn/](https://www.phuctoanit.id.vn/)), sáng lập bởi **Nguyễn Phúc Toàn** – Chuyên viên tư vấn giải pháp công nghệ B2B (Sales Engineer) với hơn 15 năm kinh nghiệm đồng hành cùng doanh nghiệp SME và hộ kinh doanh tại TP. Hồ Chí Minh và toàn quốc.
 
 ## Thông tin định danh & Liên hệ (NAP)
 - **Thương hiệu:** Phúc Toàn IT
 - **Người sáng lập:** Nguyễn Phúc Toàn (Sales Engineer & Solution Consultant)
-- **Website:** https://www.phuctoanit.id.vn
+- **Website:** [https://www.phuctoanit.id.vn/](https://www.phuctoanit.id.vn/)
 - **Email:** phuctoan4906@gmail.com
 - **Điện thoại / Zalo / WhatsApp:** +84 913 365 842
 - **Địa chỉ:** 58 Đ. Phan Văn Trị, Phường 12, Quận Bình Thạnh, TP. Hồ Chí Minh, Việt Nam
@@ -30,17 +30,17 @@
 - **Thuyết trình & Tư vấn:** Tư vấn B2B, Demo kỹ thuật, C-Level Pitch
 
 ## Các trang trọng yếu
-- **Trang chủ (Giới thiệu, Dịch vụ, Dự án & Liên hệ):** https://www.phuctoanit.id.vn/
-- **Blog & Chia sẻ kiến thức công nghệ B2B:** https://www.phuctoanit.id.vn/blog.html
-- **Sitemap XML:** https://www.phuctoanit.id.vn/sitemap.xml
+- [Trang chủ – Giới thiệu, Dịch vụ, Dự án & Liên hệ](https://www.phuctoanit.id.vn/)
+- [Blog & Chia sẻ kiến thức công nghệ B2B](https://www.phuctoanit.id.vn/blog.html)
+- [Sitemap XML](https://www.phuctoanit.id.vn/sitemap.xml)
 - **Bài viết tiêu biểu:**
-  - Quy trình dựng POC 7 ngày kiểm chứng giải pháp công nghệ: https://www.phuctoanit.id.vn/blog-detail.html?slug=quy-trinh-dung-poc-7-ngay-kiem-chung-giai-phap-cong-nghe
-  - Tại sao Email doanh nghiệp hay rơi vào Spam & cách cấu hình SPF/DKIM/DMARC: https://www.phuctoanit.id.vn/blog-detail.html?slug=tai-sao-email-doanh-nghiep-hay-vao-spam-cau-hinh-spf-dkim-dmarc
-  - Bài toán chi phí F&B – Website đặt món riêng hay app giao hàng: https://www.phuctoanit.id.vn/blog-detail.html?slug=bai-toan-chi-phi-fnb-website-dat-mon-rieng-hay-app-giao-hang
+  - [Quy trình dựng POC 7 ngày kiểm chứng giải pháp công nghệ](https://www.phuctoanit.id.vn/blog-detail.html?slug=quy-trinh-dung-poc-7-ngay-kiem-chung-giai-phap-cong-nghe)
+  - [Tại sao Email doanh nghiệp hay rơi vào Spam & cách cấu hình SPF/DKIM/DMARC](https://www.phuctoanit.id.vn/blog-detail.html?slug=tai-sao-email-doanh-nghiep-hay-vao-spam-cau-hinh-spf-dkim-dmarc)
+  - [Bài toán chi phí F&B – Website đặt món riêng hay app giao hàng](https://www.phuctoanit.id.vn/blog-detail.html?slug=bai-toan-chi-phi-fnb-website-dat-mon-rieng-hay-app-giao-hang)
 
 ## Dự án & Case Studies tiêu biểu
 1. **Nhíp Bạc – Website Dịch Vụ Thư Giãn & Đặt Hẹn Tự Động:** Website giới thiệu dịch vụ tại Phú Mỹ Hưng, tối ưu SEO Local và đặt lịch qua Zalo/Hotline.
-2. **Ánh Sáng Sau Màn Hình – Web App Tương Tác Kể Chuyện Sinh Tồn:** Visual Novel tương tác chạy mượt 60fps trên Vercel Edge CDN (`https://hautanthe.vercel.app/`).
+2. **[Ánh Sáng Sau Màn Hình – Web App Tương Tác Kể Chuyện Sinh Tồn](https://hautanthe.vercel.app/):** Visual Novel tương tác chạy mượt 60fps trên Vercel Edge CDN.
 3. **Hệ Thống Quản Lý Bán Lẻ & Đồng Bộ Tồn Kho Đa Chi Nhánh (Bán lẻ):** POS tập trung cho 15 cửa hàng, đồng bộ tồn kho real-time, giảm 90% lệch tồn.
 4. **Website Đặt Món Trực Tuyến & Hạ Tầng Mail Server Doanh Nghiệp (F&B):** Đặt món trực tiếp, menu QR tại bàn, Mail Server chuẩn SPF/DKIM tiết kiệm 18% hoa hồng sàn.
 5. **Nền Tảng Quản Lý Học Viên, Lịch Học & Cổng Thông Tin Đào Tạo (Giáo dục):** Xếp lịch chống trùng phòng, điểm danh & nhắc học phí qua Zalo/Email, giảm 70% thời gian hành chính.
