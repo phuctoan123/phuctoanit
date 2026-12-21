@@ -825,6 +825,8 @@ if (document.readyState === 'loading') {
         slideToClickedSlide: true,
         speed: 550,
         touchAngle: 45,
+        preventClicks: false,
+        preventClicksPropagation: false,
         preventInteractionOnTransition: false,
         touchStartPreventDefault: false,
         keyboard: {
@@ -956,29 +958,31 @@ if (document.readyState === 'loading') {
       }
 
       var statusTag = item.demo_url
-        ? '<a href="' + item.demo_url + '" target="_blank" rel="noopener noreferrer" class="project-status-tag project-status-tag--live" title="Xem demo">' +
-        '<span class="live-dot"></span> LIVE DEMO ↗' +
-        '</a>'
-        : '<span class="project-status-tag">' +
-        '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đã triển khai thực tế' +
-        '</span>';
+        ? '<span class="project-status-tag project-status-tag--live"><span class="live-dot" aria-hidden="true"></span> Đã triển khai</span>'
+        : '<span class="project-status-tag">Đã triển khai thực tế</span>';
+
+      var demoLinkHtml = item.demo_url
+        ? '<a href="' + item.demo_url + '" target="_blank" rel="noopener noreferrer" class="project-action-link project-action-link--demo" aria-label="Xem bản demo trực tiếp ' + title + '">Live Demo <span aria-hidden="true">↗</span></a>'
+        : '';
 
       return (
         '<div class="swiper-slide project-card-slide" data-category="' + cat + '" data-project-id="' + item.id + '">' +
         '<article class="project-card">' +
-        '<div class="project-card__header">' +
-        '<span class="project-badge project-badge--live">' +
-        '<i class="fa-solid fa-layer-group" aria-hidden="true"></i> ' +
-        '<span>' + industry + '</span>' +
-        '</span>' +
-        statusTag +
-        '</div>' +
         '<div class="project-card__media">' +
+        '<div class="project-browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>' +
         '<img src="' + img + '" alt="' + title + '" loading="lazy" onerror="this.src=\'assets/images/project-one.jpg\'">' +
         '</div>' +
         '<div class="project-card__body">' +
+        '<div class="project-card__meta">' +
+        '<span class="project-badge">' + industry + '</span>' +
+        statusTag +
+        '</div>' +
         '<h3 class="project-card__title">' + title + '</h3>' +
         '<p class="project-card__desc">' + desc + '</p>' +
+        '<div class="project-card__actions">' +
+        '<button type="button" class="project-action-link project-detail-trigger">Xem chi tiết <span aria-hidden="true">&rarr;</span></button>' +
+        demoLinkHtml +
+        '</div>' +
         '</div>' +
         '</article>' +
         '</div>'
@@ -994,6 +998,239 @@ if (document.readyState === 'loading') {
       } catch (e) { }
     }
     initFilterTabs();
+    initCaseStudyModal();
+  }
+
+  // 5. Case Study Detail Modal (Editorial Brief + Focus Trap + Image Zoom)
+  function initCaseStudyModal() {
+    var modal = document.getElementById('caseStudyModal');
+    if (!modal || modal.dataset.bound === '1') return;
+    modal.dataset.bound = '1';
+
+    var imgEl = document.getElementById('csModalImg');
+    var mediaWrap = document.getElementById('csModalMediaWrap');
+    var zoomBtn = document.getElementById('csModalZoomBtn');
+    var industryEl = document.getElementById('csModalIndustry');
+    var statusLabelEl = document.getElementById('csModalStatusLabel');
+    var titleEl = document.getElementById('csModalTitle');
+    var specIndustryEl = document.getElementById('csSpecIndustry');
+    var specScopeEl = document.getElementById('csSpecScope');
+    var specStatusEl = document.getElementById('csSpecStatus');
+    var problemEl = document.getElementById('csModalProblem');
+    var solutionEl = document.getElementById('csModalSolution');
+    var resultListEl = document.getElementById('csModalResultList');
+    var demoBtn = document.getElementById('csModalDemoBtn');
+    var contactBtn = document.getElementById('csModalContactBtn');
+    var contactBtnLabel = document.getElementById('csContactBtnLabel');
+    var closeBtn = document.getElementById('csModalCloseBtn');
+    var lastFocusedEl = null;
+
+    function setZoom(zoomed) {
+      if (!mediaWrap || !zoomBtn) return;
+      mediaWrap.classList.toggle('is-zoomed', zoomed);
+      var icon = zoomBtn.querySelector('i');
+      if (icon) {
+        icon.className = zoomed ? 'fa-solid fa-magnifying-glass-minus' : 'fa-solid fa-magnifying-glass-plus';
+      }
+      zoomBtn.setAttribute('aria-label', zoomed ? 'Thu nhỏ ảnh' : 'Phóng to ảnh minh họa');
+    }
+
+    function closeModal() {
+      setZoom(false);
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    }
+
+    function renderResultBullets(resultText) {
+      if (!resultListEl) return;
+      resultListEl.innerHTML = '';
+      var raw = (resultText || 'Tối ưu vận hành và nâng cao hiệu quả kinh doanh.').trim();
+      var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (parts.length === 0) parts = [raw];
+      parts.forEach(function (part) {
+        var li = document.createElement('li');
+        li.textContent = part;
+        resultListEl.appendChild(li);
+      });
+    }
+
+    function applyModalLabels(lang) {
+      var isVi = lang === 'vi';
+      var map = isVi ? {
+        status: 'Đã triển khai thực tế',
+        indLabel: 'Lĩnh vực',
+        scopeLabel: 'Hạng mục / Stack',
+        statLabel: 'Trạng thái',
+        h1: '01 / Bài toán & Thách thức',
+        h2: '02 / Giải pháp triển khai',
+        h3: '03 / Kết quả đo lường',
+        cta: 'Tư vấn giải pháp tương tự'
+      } : {
+        status: 'Deployed in Production',
+        indLabel: 'Industry',
+        scopeLabel: 'Scope / Stack',
+        statLabel: 'Status',
+        h1: '01 / Business Challenge',
+        h2: '02 / Technical Solution',
+        h3: '03 / Measurable Impact',
+        cta: 'Request Similar Solution'
+      };
+      if (statusLabelEl) statusLabelEl.textContent = map.status;
+      if (specStatusEl) specStatusEl.textContent = map.status;
+      if (contactBtnLabel) contactBtnLabel.textContent = map.cta;
+      var indDt = document.getElementById('csSpecIndustryLabel');
+      var scopeDt = document.getElementById('csSpecScopeLabel');
+      var statDt = document.getElementById('csSpecStatusLabel');
+      var h1El = document.getElementById('csProblemHeading');
+      var h2El = document.getElementById('csSolutionHeading');
+      var h3El = document.getElementById('csResultHeading');
+      if (indDt) indDt.textContent = map.indLabel;
+      if (scopeDt) scopeDt.textContent = map.scopeLabel;
+      if (statDt) statDt.textContent = map.statLabel;
+      if (h1El) h1El.textContent = map.h1;
+      if (h2El) h2El.textContent = map.h2;
+      if (h3El) h3El.textContent = map.h3;
+    }
+
+    function openModal(detail) {
+      if (!detail) return;
+      var lang = document.documentElement.getAttribute('lang') || 'vi';
+      applyModalLabels(lang);
+      setZoom(false);
+
+      if (imgEl) {
+        imgEl.src = detail.image || 'assets/images/project-one.jpg';
+        imgEl.alt = detail.title || 'Case Study';
+      }
+      if (industryEl) industryEl.textContent = detail.industry || 'B2B Case Study';
+      if (specIndustryEl) specIndustryEl.textContent = detail.industry || 'Giải pháp doanh nghiệp';
+      if (specScopeEl) specScopeEl.textContent = detail.scope || 'Web / Software / Cloud';
+      if (titleEl) titleEl.textContent = detail.title || '';
+      if (problemEl) problemEl.textContent = detail.problem || 'Đang cập nhật thông tin bài toán.';
+      if (solutionEl) solutionEl.textContent = detail.solution || 'Đang cập nhật chi tiết giải pháp kỹ thuật.';
+      renderResultBullets(detail.result);
+
+      if (demoBtn) {
+        if (detail.demoUrl) {
+          demoBtn.href = detail.demoUrl;
+          demoBtn.hidden = false;
+        } else {
+          demoBtn.hidden = true;
+        }
+      }
+
+      lastFocusedEl = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+
+      var scrollBox = modal.querySelector('.case-study-modal__scroll');
+      if (scrollBox) scrollBox.scrollTop = 0;
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function getStaticDetail(slideEl, projectId) {
+      var lang = document.documentElement.getAttribute('lang') || 'vi';
+      var dict = (window.i18nTranslations && (window.i18nTranslations[lang] || window.i18nTranslations.vi)) || null;
+      var pDict = dict && dict.portfolio ? dict.portfolio : {};
+      var keyPrefix = 'item' + projectId + '_';
+
+      var domImg = slideEl.querySelector('.project-card__media img');
+      var domBadge = slideEl.querySelector('.project-badge');
+      var domTitle = slideEl.querySelector('.project-card__title');
+      var domDesc = slideEl.querySelector('.project-card__desc');
+      var domDemo = slideEl.querySelector('.project-action-link--demo');
+
+      return {
+        image: domImg ? domImg.getAttribute('src') : '',
+        industry: (domBadge ? domBadge.textContent.trim() : '') || pDict[keyPrefix + 'badge'] || '',
+        scope: pDict[keyPrefix + 'modal_tech'] || pDict[keyPrefix + 'tag2'] || 'Website, Cloud & Software',
+        title: (domTitle ? domTitle.textContent.trim() : '') || pDict[keyPrefix + 'title'] || '',
+        problem: pDict[keyPrefix + 'modal_challenge'] || pDict[keyPrefix + 'problem'] || (domDesc ? domDesc.textContent.trim() : ''),
+        solution: pDict[keyPrefix + 'modal_solution'] || pDict[keyPrefix + 'solution'] || 'Thiết kế và triển khai hệ thống chuẩn B2B tối ưu theo quy trình vận hành thực tế của doanh nghiệp.',
+        result: pDict[keyPrefix + 'modal_impact'] || pDict[keyPrefix + 'result'] || 'Vận hành ổn định, nâng cao hiệu suất xử lý và tỷ lệ chuyển đổi.',
+        demoUrl: domDemo ? domDemo.getAttribute('href') : ''
+      };
+    }
+
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', function () {
+        if (!mediaWrap) return;
+        setZoom(!mediaWrap.classList.contains('is-zoomed'));
+      });
+    }
+
+    if (imgEl) {
+      imgEl.addEventListener('click', function () {
+        if (!mediaWrap) return;
+        setZoom(!mediaWrap.classList.contains('is-zoomed'));
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cs-close]')) {
+        closeModal();
+        return;
+      }
+
+      var cardSlide = e.target.closest('#portfolio .project-card-slide');
+      if (!cardSlide) return;
+      if (e.target.closest('a')) return;
+
+      var projectId = cardSlide.getAttribute('data-project-id');
+      var lang = document.documentElement.getAttribute('lang') || 'vi';
+
+      if (Array.isArray(cachedStudies)) {
+        var matched = cachedStudies.find(function (s) { return String(s.id) === String(projectId); });
+        if (matched) {
+          openModal({
+            image: matched.image_url || (cardSlide.querySelector('img') ? cardSlide.querySelector('img').getAttribute('src') : ''),
+            industry: (lang === 'vi' ? matched.industry_vi : matched.industry_en) || matched.industry_vi,
+            scope: (lang === 'vi' ? matched.industry_vi : matched.industry_en) || 'B2B Solution Architecture',
+            title: (lang === 'vi' ? matched.title_vi : matched.title_en) || matched.title_vi,
+            problem: (lang === 'vi' ? matched.problem_vi : matched.problem_en) || matched.problem_vi,
+            solution: (lang === 'vi' ? matched.solution_vi : matched.solution_en) || matched.solution_vi,
+            result: (lang === 'vi' ? matched.result_vi : matched.result_en) || matched.result_vi,
+            demoUrl: matched.demo_url || ''
+          });
+          return;
+        }
+      }
+
+      openModal(getStaticDetail(cardSlide, projectId));
+    });
+
+    if (contactBtn) {
+      contactBtn.addEventListener('click', function () {
+        closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusable = Array.prototype.slice.call(
+          modal.querySelectorAll('a[href]:not([hidden]), button:not([disabled]):not([hidden])')
+        );
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
   }
 
   function loadDynamicProjects() {
@@ -1032,11 +1269,13 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initSwiper();
       initFilterTabs();
+      initCaseStudyModal();
       loadDynamicProjects();
     });
   } else {
     initSwiper();
     initFilterTabs();
+    initCaseStudyModal();
     loadDynamicProjects();
   }
 })();
