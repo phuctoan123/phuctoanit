@@ -233,6 +233,38 @@
     }
   }
 
+  .nav-links ul li a {
+    position: relative;
+
+    &.is-active {
+      color: #5d358a;
+      font-weight: 700;
+      background-color: rgba(127, 83, 172, 0.1);
+
+      @media screen and (min-width: 1250px) {
+        background-color: rgba(127, 83, 172, 0.08);
+        border-radius: 6px;
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 10px;
+          right: 10px;
+          bottom: 4px;
+          height: 3px;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, #7f53ac, #647dee);
+          box-shadow: 0 0 10px rgba(127, 83, 172, 0.45);
+        }
+      }
+
+      @media screen and (max-width: 1249px) {
+        background-color: #efe0ff;
+        border-left: 3px solid #7f53ac;
+      }
+    }
+  }
+
   // Hamburger button with smooth icon rotation
   button.hamburger {
     cursor: pointer;

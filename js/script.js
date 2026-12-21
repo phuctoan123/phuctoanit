@@ -1767,3 +1767,82 @@ if (document.readyState === 'loading') {
     initSkillsOrbitalCarousel();
   }
 })();
+
+
+// =========================================================================
+// Header Navigation Scrollspy (Sáng mục tương ứng khi cuộn trang)
+// =========================================================================
+(function initHeaderScrollspy() {
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll('.site-header .nav-links ul li a')
+  );
+  if (!navLinks.length) return;
+
+  var homeLink = null;
+  var sectionEntries = [];
+
+  navLinks.forEach(function (link) {
+    var href = (link.getAttribute('href') || '').trim();
+    if (href === 'index.html' || href === '/' || href === '#banner') {
+      homeLink = link;
+      return;
+    }
+    if (href.charAt(0) === '#' && href.length > 1) {
+      var targetEl = document.getElementById(href.slice(1));
+      if (targetEl) {
+        sectionEntries.push({ link: link, el: targetEl });
+      }
+    }
+  });
+
+  if (!sectionEntries.length) return;
+
+  function setActiveLink(activeLink) {
+    navLinks.forEach(function (link) {
+      var isCurrent = link === activeLink;
+      link.classList.toggle('is-active', isCurrent);
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  var ticking = false;
+  function updateActiveOnScroll() {
+    ticking = false;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    if (scrollY < 160 && homeLink) {
+      setActiveLink(homeLink);
+      return;
+    }
+
+    var nearBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 40);
+    if (nearBottom) {
+      setActiveLink(sectionEntries[sectionEntries.length - 1].link);
+      return;
+    }
+
+    var headerOffset = 140;
+    var current = homeLink || sectionEntries[0].link;
+    for (var i = 0; i < sectionEntries.length; i++) {
+      var rect = sectionEntries[i].el.getBoundingClientRect();
+      if (rect.top <= headerOffset) {
+        current = sectionEntries[i].link;
+      }
+    }
+    setActiveLink(current);
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateActiveOnScroll);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateActiveOnScroll();
+})();
