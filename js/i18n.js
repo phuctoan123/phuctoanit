@@ -663,9 +663,9 @@
         item6_modal_tech: 'Python Django, PostgreSQL, Docker, Vue.js Industrial Dashboard, Redis, MQTT IoT'
       },
       blog: {
-        eyebrow: '<i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Góc Tư Vấn & Giải Pháp',
+        eyebrow: '<i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Góc Tư Vấn & Giải Pháp & Chia sẻ kiến thức',
         heading: 'Bài viết & chia sẻ kiến thức',
-        sub: 'Chia sẻ kiến thức giải pháp công nghệ, tối ưu chi phí hạ tầng và bài học thực chiến cho doanh nghiệp B2B từ Sales Engineer.',
+        sub: 'Chia sẻ kiến thức kinh tế, giải pháp công nghệ, tối ưu chi phí hạ tầng và bài học thực chiến cho doanh nghiệp B2B từ Sales Engineer.',
         view_all: 'Xem tất cả bài viết',
         related_heading: 'Bài viết liên quan & Gợi ý cho bạn',
         sidebar_related: 'Bài viết nên đọc thêm',

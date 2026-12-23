@@ -231,15 +231,15 @@
        ══════════════════════════════════════════════════════════════ -->
   <header class="blog-listing-header">
     <div class="listing-header-content" data-aos="fade-up">
-      <span class="blog-eyebrow" style="background: rgba(255,255,255,0.12); color: #C7D2FE; border-color: rgba(255,255,255,0.25);" data-i18n-html="blog.eyebrow">
-        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Insights &amp; Solutions
+      <span class="blog-eyebrow" style="background: rgba(255,255,255,0.12); color: #ebc507; border-color: rgba(255,255,255,0.25);" data-i18n-html="blog.eyebrow">
+        <i class="fa-solid fa-lightbulb" aria-hidden="true" style="color: yellow;"></i> Insights &amp; Solutions
       </span>
-      <h1 data-i18n="blog.heading">Góc Tư Vấn &amp; Giải Pháp</h1>
+      <h1 data-i18n="blog.heading">Góc Tư Vấn &amp; Giải Pháp & Chia sẻ kiến thức </h1>
       <p data-i18n="blog.sub">Chia sẻ kiến thức giải pháp công nghệ, tối ưu chi phí hạ tầng và bài học thực chiến cho doanh nghiệp B2B từ Sales Engineer.</p>
       
       <div class="blog-search-bar">
         <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-        <input type="text" id="blogSearchInput" placeholder="Tìm kiếm bài viết giải pháp, hạ tầng, SPF/DKIM..." aria-label="Tìm kiếm bài viết" />
+        <input type="text" id="blogSearchInput" placeholder="Tìm kiếm bài viết giải pháp, hạ tầng" aria-label="Tìm kiếm bài viết" />
         <button type="button" id="blogSearchClear" class="search-clear-btn" aria-label="Xóa từ khóa tìm kiếm" hidden>
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
@@ -287,6 +287,9 @@
     <div class="blog-grid" id="blogListingGrid">
       <!-- Rendered dynamically by js/blog-list.js -->
     </div>
+
+    <!-- Pagination -->
+    <nav id="blogPagination" class="blog-pagination" aria-label="Phân trang bài viết" hidden></nav>
 
     <!-- Empty State -->
     <div id="blogEmptyState" style="display: none; text-align: center; padding: 70px 20px; background: #FFFFFF; border-radius: 16px; border: 1px dashed #CBD5E1;">
