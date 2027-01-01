@@ -316,6 +316,67 @@
   }
     // 9. Related Posts
     renderRelatedPosts(post);
+    // 10. Click-to-zoom Lightbox for Article Images
+    initArticleImageLightbox(bodyEl);
+  }
+
+  function initArticleImageLightbox(bodyEl) {
+    if (!bodyEl || bodyEl.dataset.lightboxBound === '1') return;
+    bodyEl.dataset.lightboxBound = '1';
+
+    var lightbox = document.getElementById('articleLightbox');
+    if (!lightbox) {
+      lightbox = document.createElement('div');
+      lightbox.id = 'articleLightbox';
+      lightbox.className = 'article-lightbox';
+      lightbox.setAttribute('role', 'dialog');
+      lightbox.setAttribute('aria-modal', 'true');
+      lightbox.setAttribute('aria-label', 'Xem ảnh phóng to');
+      lightbox.hidden = true;
+      lightbox.innerHTML =
+        '<button type="button" class="article-lightbox__close" aria-label="Đóng ảnh">' +
+        '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' +
+        '</button>' +
+        '<img class="article-lightbox__img" src="" alt="" />' +
+        '<p class="article-lightbox__caption" hidden></p>';
+      document.body.appendChild(lightbox);
+    }
+
+    var lbImg = lightbox.querySelector('.article-lightbox__img');
+    var lbCaption = lightbox.querySelector('.article-lightbox__caption');
+    var lbClose = lightbox.querySelector('.article-lightbox__close');
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    bodyEl.addEventListener('click', function (e) {
+      var img = e.target && e.target.tagName === 'IMG' ? e.target : null;
+      if (!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      var fig = img.closest('figure');
+      var capEl = fig ? fig.querySelector('figcaption') : null;
+      var capText = (capEl ? capEl.textContent.trim() : '') || img.alt || '';
+      if (capText) {
+        lbCaption.textContent = capText;
+        lbCaption.hidden = false;
+      } else {
+        lbCaption.hidden = true;
+      }
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lbClose) lbClose.focus();
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
   }
 
   // 9. Generate Dynamic Table of Contents (TOC) with Active ScrollSpy

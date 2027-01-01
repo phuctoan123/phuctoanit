@@ -71,7 +71,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         }),
         Image.configure({
           HTMLAttributes: {
-            style: 'max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 16px auto;',
+            style: 'width: 100%; max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 20px auto;',
           },
         }),
         TextAlign.configure({
@@ -126,7 +126,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         insertImage(url: string, alt?: string, caption?: string) {
           if (!editor) return
           if (caption?.trim()) {
-            const figureHtml = `<figure style="margin: 24px 0; border-radius: 12px; overflow: hidden; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 12px;"><img src="${url}" alt="${alt || 'Hình ảnh minh họa'}" style="width: 100%; border-radius: 8px; display: block;" /><figcaption style="font-size: 13.5px; color: #64748B; text-align: center; margin-top: 8px; font-style: italic;">${caption.trim()}</figcaption></figure><p></p>`
+            const figureHtml = `<figure style="margin: 24px 0;"><img src="${url}" alt="${alt || 'Hình ảnh minh họa'}" style="width: 100%; height: auto; border-radius: 10px; display: block;" /><figcaption style="font-size: 13.5px; color: #64748B; text-align: center; margin-top: 8px; font-style: italic;">${caption.trim()}</figcaption></figure><p></p>`
             editor.chain().focus().insertContent(figureHtml).run()
           } else {
             editor.chain().focus().setImage({ src: url, alt: alt || 'Hình ảnh minh họa' }).run()

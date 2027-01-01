@@ -125,9 +125,29 @@ html, body {
   color: #0F172A;
 }
 .article-preview img {
+  width: 100%;
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+.article-preview figure {
+  width: 100%;
+  margin: 24px 0;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.article-preview figure img {
+  margin: 0;
+}
+.article-preview figcaption {
+  font-size: 13.5px;
+  color: #64748B;
+  text-align: center;
+  margin-top: 8px;
+  font-style: italic;
 }
 .article-preview .video-embed-wrap,
 .article-preview div[data-youtube-video] {
