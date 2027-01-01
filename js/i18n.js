@@ -393,7 +393,7 @@
       },
       footer: {
         desc: 'Phúc Toàn IT (Nguyễn Phúc Toàn) – Consulting on conversion-focused Websites, Cloud Hosting, Enterprise Email Server, and Management Software for SMEs in Binh Thanh, Ho Chi Minh City and nationwide.',
-        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
+        copyright: '&copy; <time datetime="2027">2027</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: 'online',
         views_label: 'total accesses'
       },
@@ -782,7 +782,7 @@
       },
       footer: {
         desc: 'Phúc Toàn IT - Tư vấn giải pháp công nghệ & phần mềm cho doanh nghiệp tại TP. Hồ Chí Minh và toàn quốc: Thiết kế Website chuẩn chuyển đổi số, Cloud Hosting, Email Server doanh nghiệp và Phần mềm quản lý.',
-        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
+        copyright: '&copy; <time datetime="2027">2027</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: 'đang xem',
         views_label: 'lượt truy cập'
       },
@@ -942,7 +942,7 @@
         contact_info_heading: '연락처 정보'
       },
       footer: {
-        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
+        copyright: '&copy; <time datetime="2027">2027</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: '접속 중',
         views_label: '총 방문 수'
       },
@@ -1101,7 +1101,7 @@
         contact_info_heading: '連絡先情報'
       },
       footer: {
-        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
+        copyright: '&copy; <time datetime="2027">2027</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: '閲覧中',
         views_label: '累計アクセス'
       },
@@ -1261,7 +1261,7 @@
         contact_info_heading: '联系方式'
       },
       footer: {
-        copyright: '&copy; <time datetime="2026">2026</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
+        copyright: '&copy; <time datetime="2027">2027</time> <a href="https://www.phuctoanit.id.vn/" target="_blank" rel="noopener noreferrer">Phúc Toàn IT</a> - Nguyễn Phúc Toàn. All rights reserved.',
         online_label: '当前在线',
         views_label: '总访问量'
       },
